@@ -31,7 +31,7 @@ ffmpeg -ss <second> -i "<video address>" -frames:v 1 look.png
 ## Bevel, app 0012
 - **Look for:** Labels and dashes from 0 s, numbers at about 3.9 s.
 - **Picture:** [104 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Bevel/shots/0012-bevel-energy-bank-indicator/image-0.png). An empty battery and real labels, with a grey dash where each number will be.
-- **Video:** [0.3 MB, 6 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Bevel/shots/0012-bevel-energy-bank-indicator/video.mp4). Seconds **0, 4**: Empty battery and dashes. Then 69% and real numbers in the same places.
+- **Video:** [0.3 MB, 6 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Bevel/shots/0012-bevel-energy-bank-indicator/video.mp4). Seconds **0, 4**: Empty battery and dashes. Then 69% and real numbers in the same cards, which have moved up.
 
 ## Must, app 0046
 - **Look for:** Counts that read 0 just after the page opens.

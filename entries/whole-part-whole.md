@@ -5,7 +5,7 @@
 
 ## What you see
 - **Works, Real Food.** A picture made of many foods stands complete. On scroll the view moves in until one group is left, and that group's text comes in above it. Two more groups follow. At the end the view pulls back, and all the foods stand together again. Every chapter is a closer look at something you already know.
-- **Works for the idea, Tendril (a brand film).** A closed plant pot lifts apart in one straight column: a dark top, green wicks, an inner pot, a base. It rests open for a moment and closes along the same path. The view never turns, so you can follow each part home. But no part has a name, and the top one is cut off by the frame.
+- **Works for the idea, Tendril (a brand film).** A closed plant pot lifts apart in one straight column: a dark top, green wicks, an inner pot, a tray, a base. It rests open for a moment and closes along the same path. The view never turns, so you can follow each part home. But no part has a name, and the top and the base are cut off by the frame.
 - **Fails, Real Food's first view.** The names of the groups lie on top of the food, so they are hard to read.
 - **Fails on the way, Apple HomeView.** The view moves in on the speaker, and the text about sound comes just below it. That is a good end. But for about a second of scrolling no words are on the screen. The recording ends on the part, so a way back to the whole was not seen.
 

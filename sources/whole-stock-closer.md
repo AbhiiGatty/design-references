@@ -20,7 +20,7 @@ ffmpeg -ss <second> -i "<video address>" -frames:v 1 look.png
 - **Video:** [1.6 MB, 12 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/SeatGeek/shots/0310-seatgeek-ticket-and-section-picker/video.mp4). Seconds **5.5, 6.2, 10.5**: The plan with all listings. Then one section lit with its price and list, then another section.
 
 ## Rooms, app 0124
-- **Look for:** A room opens at about 4.5 s and closes at about 7.4 s.
+- **Look for:** A room opens at about 4.1 to 4.4 s and closes at about 7.0 to 7.25 s.
 - **Picture:** [374 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Rooms/shots/0124-rooms-canvas-explore/image-0.png). Many small rooms side by side, none with a name. The opened room is missing.
 - **Video:** [6.7 MB, 9 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Rooms/shots/0124-rooms-canvas-explore/video.mp4). Seconds **2, 5, 7.6**: The field of rooms, one room open alone, then the same room back among its neighbors.
 

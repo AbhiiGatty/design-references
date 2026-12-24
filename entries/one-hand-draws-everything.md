@@ -4,7 +4,7 @@
 **In one line:** without photos, one way of drawing holds the site together. It comes from the trade: line, cut paper, stamp, silhouette, woodcut, technical drawing. One highlight marks what matters.
 
 ## What you see
-- **Works, Likeweiss, a wine (a brand film).** Three scenes: a picker, a cellar, a table. The same thick black line, dotted grey and one green in all of them, on the same ground line. You know at once they belong together.
+- **Works, Likeweiss, a wine (a brand film).** Three scenes: a picker, a cellar, a table. The same thick black line, dotted grey and one green in all of them, each on a simple drawn floor. You know at once they belong together.
 - **Half works, Likeweiss again.** The green is on the grapes, but also on the picker's shorts and on a tablecloth. It makes a set. It does not show where to look.
 - **Works, Mailchimp (a brand film).** Dull email features, each with one ink drawing that has an idea. Joining apps is two heads that share one braid. The hand is the same, though some drawings are much denser than others.
 - **Fails, Gentler Streak (an app).** A page with its own soft, flat runner then shows about fifty glossy food signs from the phone. Two hands, and the second belongs to nobody.

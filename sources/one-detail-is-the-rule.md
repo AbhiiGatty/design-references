@@ -22,7 +22,7 @@ ffmpeg -ss <second> -i "<video address>" -frames:v 1 look.png
 
 ## Avril Supermarché, brand film 084
 - **Look for:** The three products at the bottom left. The loop across the words at about 0.6 s.
-- **Picture:** [480 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Avril%20Supermarch%C3%A9/motion/084-avril-supermarche-by-caserne/image-2.png). Bottom left, one curling line runs behind bananas, a can and a bag of chips, each on its own color.
+- **Picture:** [480 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Avril%20Supermarch%C3%A9/motion/084-avril-supermarche-by-caserne/image-2.png). Bottom left, curling lines run behind a can and a bag of chips, and across the front of bananas, each on its own color.
 - **Video:** [1.2 MB, 8 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Avril%20Supermarch%C3%A9/motion/084-avril-supermarche-by-caserne/video.mp4). Seconds **0.6, 1.0**: The loop crosses the front of a green bottle. Then loops join bananas, a can and chips.
 - **The site itself:** [caserne.com/en/projects/refresh-avril-supermarket](https://caserne.com/en/projects/refresh-avril-supermarket). It may have changed since.
 

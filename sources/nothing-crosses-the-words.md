@@ -9,7 +9,7 @@ ffmpeg -ss <second> -i "<video address>" -frames:v 1 look.png
 ```
 
 ## Jesko Jets, website 061
-- **Look for:** The jet covers text and headline from about 0.5 to 1.6 s of the recording.
+- **Look for:** The jet covers the text from about 0.3 to 1.4 s and the headline from about 0.7 to 1.9 s.
 - **Picture:** [118 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Jesko%20Jets/appsites/061-jesko-jets-3d-flight-overlay-scroll-interaction/image-1.png). Not the point: the page with all words free. The jet is missing.
 - **Video:** [0.9 MB, 3 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Jesko%20Jets/appsites/061-jesko-jets-3d-flight-overlay-scroll-interaction/video.mp4). Seconds **0.0, 0.6, 1.1**: Free words, the jet over the details, the jet over details and headline.
 - **The site itself:** [jeskojets.com](https://jeskojets.com). It may have changed since.

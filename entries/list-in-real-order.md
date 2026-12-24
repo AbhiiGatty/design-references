@@ -4,7 +4,7 @@
 **In one line:** write the list in the order the thing is built, stacked or done. Then the list is the picture.
 
 ## What you see
-- **Works for the idea, Byron (a brand film).** The word for beef stands alone. Then cheese, onions, lettuce, pickles and sauce land on top of it, one line at a time. Five lines join in about half a second (from frames). You read a burger made of words. But a handwritten word crosses the first and the last line.
+- **Works for the idea, Byron (a brand film).** The word for beef stands alone. Then cheese, onions, lettuce, pickles and sauce land on top of it, one line at a time. Five lines join in about half a second (from frames). You read a burger made of words. But two handwritten words lie on the first and the last line.
 - **Half works, Likeweiss (a brand film).** Three drawings tell where wine comes from: the vine, the cellar, the table. The order is true, and each rests for more than 2 s. But they slide through one window, so you never see the whole way at once.
 - **Half works, Atlys (an app).** Six numbered steps to a visa hang on one line, in the order they happen, with a mark at "You are here". But the line draws itself, and the Continue button comes only after about 7.5 s.
 - **Fails, Duolingo (an app).** Numbers 1, 2 and 3 run along the top. The first two are benefits: no ads, and no limit on mistakes. Change places, and nothing breaks. The third is something to switch on. The numbers promise an order that is not there.

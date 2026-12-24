@@ -5,8 +5,8 @@
 
 ## What you see
 - **Works, Neveo (a brand film).** Nothing moves in the 5 s we saw (measured). A heavy name lies on three family photos. Beside it are one short line, four tilted snapshots with small handwritten notes, and much empty space. The photos carry the feeling. Movement would only take attention from them.
-- **Works for the idea, Weekend (a brand film).** One line drawing, a bird in the rain, is drawn again about every 0.13 s (measured), so its lines tremble. The big name, the photos and even a second bird stand still. The little bird looks alive because nothing else is. But it never rests.
-- **Half works, Ample (a brand film).** A drawn room with a chair and a heater. In 5 s only the light changes, from cool to warm. For a business about warm homes, that is the right thing to let live. But the change is so soft, and has no words, that many would miss it.
+- **Works for the idea, Weekend (a brand film).** One line drawing, a bird in the rain, is drawn again about every 0.13 s (measured), so its lines tremble, its legs walk and its eye blinks. The big name, the photos and even a second bird stand still. The little bird looks alive because nothing else is. But it never rests.
+- **Half works, Ample (a brand film).** A drawn room with a chair and a heater. In 5 s the light changes from cool to warm, and the view moves in a very little. For a business about warm homes, that is the right thing to let live. But the change is so soft, and has no words, that many would miss it.
 - **Fails, Rube.** Clouds of color drift behind the page while the headline above keeps changing. Two things ask for the eye at once, and the clouds say nothing about the business.
 
 Three of these are films made to show a brand, not pages.

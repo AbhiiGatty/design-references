@@ -4,8 +4,8 @@
 **In one line:** the place that was pressed waits with one true word, then says yes or no. Then the page shows where the thing went, repeats the facts, and leaves a way back.
 
 ## What you see
-- **Works while waiting, Bevel (an app).** The page has its final shape from the start: a drawn battery without a level, and real labels with a blank bar where each number will be. After about 3.9 s the numbers take those places. No false zero is shown.
-- **Fails while waiting, Must (an app).** While a film's page loads it says 0 want, 0 watching, 0 reviews. A moment later it says 7524, 5237 and 412. The match says "n/a" in the same second, so the page could have been honest.
+- **Half works while waiting, Bevel (an app).** A drawn battery without a level, and real labels with a blank bar where each number will be. No false zero is shown. But when the numbers come at about 3.9 s, the loading card leaves and everything below jumps up.
+- **Fails while waiting, Must (an app).** While a series' page loads it says 0 want, 0 watching, 0 reviews. A moment later it says 7524, 5237 and 412. The match says "n/a" in the same second, so the page could have been honest.
 - **Works, Opal (an app).** People tap an invite code to copy it. The code's own letter tiles turn into the word COPIED in about 0.55 s (measured). The eye never has to move. It stays for about a second, which is short.
 - **Works, Family (an app).** Three pictures are picked for the trash. The same three stand in a drawn bin, and the button says "Trash 3 Collectibles". Small text says they can be recovered later, but it is too pale.
 - **Half works, Shop (an app).** A small copy of the photo drops to the cart sign. But it lands more than a second before the button says "Added to cart".

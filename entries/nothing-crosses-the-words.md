@@ -4,9 +4,9 @@
 **In one line:** pictures and words have separate places. What moves goes beside the words or behind something solid, never over them.
 
 ## What you see
-- **Fails, Jesko Jets.** While you scroll, a jet as wide as the screen rises over the text and then over the headline. For about a second of scrolling (0.5 to 1.6 s) the details cannot be read. **Cure:** give the jet a stretch of page to itself, between two blocks of text.
+- **Fails, Jesko Jets.** While you scroll, a jet as wide as the screen rises over the text and then over the headline. For about a second of scrolling (0.3 to 1.4 s) the details cannot be read. **Cure:** give the jet a stretch of page to itself, between two blocks of text.
 - **Fails, Framer.** A ring of banknotes turns around "$10K". Its front passes over the K, so the prize looks like ten dollars most of the time. Only the small grey text gives the true sum. **Cure:** the ring goes behind the number.
-- **Fails, CRED (an app).** A white headline lies on a film. The film cuts to pale metal and pale sky, and the headline almost vanishes, near 2 s and 7 s. **Cure:** put the words on a solid card, or off the film.
+- **Fails, CRED (an app).** A white headline lies on a film. The film cuts to pale metal and pale sky, and the headline almost vanishes, near 2 s and from about 7.4 s. **Cure:** put the words on a solid card, or off the film.
 - **Fails, Plasma (an app).** A floating button lies on the third benefit of the plan it sells. **Cure:** let the button stand on its own bar, and keep free space below the last line.
 - **Works, Apple iPhone Air.** The phone turns between the claim and the price. A hand comes up from behind the price card. Nothing touches a word.
 - **Works for the idea, Real Food.** Words stand at the top, food at the bottom. When the food must cross the screen, the words fade out first. But then the page has no text for over a second.

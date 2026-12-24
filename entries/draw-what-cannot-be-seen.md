@@ -5,9 +5,9 @@
 
 ## What you see
 - **Works, Nike (an app).** How hard was the run? Each number gets a name and a plain line about the body. Four is like a slow jog, when you are able to talk. Nine is almost worn out, with no talking. Nobody can see effort, but everybody knows what talking feels like.
-- **Works for the idea, District (an app).** Why do some cinema seats cost more? One drawing answers. Sound waves reach the marked seats. Then the sound goes and a cone of sight covers the same seats. At the end both reasons stand together. But it lies over the seat map for about 12 s, dark blue on black.
-- **Half works, Ample (a brand film).** A drawn living room slowly turns from cool to warm light. Nothing else in it changes. For a business about warm homes, that is the right thing to show. But the change is so soft, and has no words, that many would miss it.
-- **Fails, Finma (an app).** To show that data stays private, a list of payments shrinks into a phone that becomes a padlock. The lock is almost black on black. And a lock says "safe". It does not say why.
+- **Works for the idea, District (an app).** What makes some cinema seats the best ones? One drawing answers. Sound waves reach the marked seats. Then the sound goes and a cone of sight covers the same seats. At the end both reasons stand together. But it lies over the seat map for about 12 s, dark blue on black.
+- **Half works, Ample (a brand film).** A drawn living room slowly turns from cool to warm light. The view also moves in a little, hardly enough to notice. For a business about warm homes, that is the right thing to show. But the change is so soft, and has no words, that many would miss it.
+- **Fails, Finma (an app).** To show that data stays private, a list of payments shrinks into a phone that becomes a padlock. The lock is almost black on black. And a lock says "safe". Only the words below say why.
 
 ## Why it works
 People do not believe a word like "quiet". They believe a cause. The drawing shows where the sound goes and what stops it. The comparison borrows something the reader has already felt.

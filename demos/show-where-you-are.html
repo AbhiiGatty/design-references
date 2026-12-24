@@ -32,6 +32,7 @@
   @media (prefers-reduced-motion: no-preference) { .done { transition: clip-path .25s ease-out; } }
   @media (max-width: 699px) { .way .book { position: fixed; inset: auto 16px 12px; box-shadow: 0 0 0 16px #eee; } body { padding-bottom: 80px; } }
   @media (min-width: 700px) { article { grid-template-columns: 1.2fr 1fr; align-items: center; } article svg { max-height: 56svh; } }
+  .demo-end { max-width: 960px; margin: 0 auto; padding: 0 24px 90px; }
 </style>
 <div class="top">
   <h1>One hill, five stops, home by dark</h1>
@@ -49,6 +50,7 @@
 <article id="chapel"><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M110 150V92l50-34 50 34v58Z"/><path d="M92 150V60l18-34 18 34v90Z"/><path fill="#bbb" d="M148 150v-30q12-16 24 0v30Z"/><path d="M30 150H270"/></svg><div><h2>The chapel</h2><p>4 km. Half an hour to eat under the roof. The last tap for water before the top.</p></div></article>
 <article id="top"><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M20 160 120 60l22 18 28-40 110 122Z"/><path fill="#bbb" d="M160 52l8-14 14 14-8 4Z"/><path fill="none" d="M170 38V12l24 8-24 8"/></svg><div><h2>The top</h2><p>6 km and 412 m up. On a clear day you see the sea. In fog we stop at the wall below.</p></div></article>
 <article id="inn"><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M80 150V88h140v62ZM66 88l28-40h112l28 40Z"/><path fill="#bbb" d="M138 150v-36h24v36ZM98 104h22v20H98ZM180 104h22v20h-22Z"/><path fill="none" d="M190 48V30M190 30q-8-8 0-16M30 150H270"/></svg><div><h2>The inn</h2><p>9 km, about 4 in the afternoon. Soup, dry socks, and a bus back to the mill every half hour.</p></div></article>
+<p id="book" class="demo-end">Call 555 0100 to book. This is a demo.</p>
 <script>
   const done = document.querySelector(".done"), links = [...document.querySelectorAll("nav a")];
   // The stop that lies across the middle of the screen is where you are.
@@ -58,7 +60,7 @@
     links.forEach((a, i) => {
       if (a.hash !== "#" + now.target.id) return a.removeAttribute("aria-current");
       a.setAttribute("aria-current", "step");
-      done.style.setProperty("--at", i * 20 + 10);
+      done.style.setProperty("--at", i === 4 ? 100 : i * 20 + 10);
     });
   }, { rootMargin: "-55% 0px -45% 0px" });
   done.style.setProperty("--at", 0);

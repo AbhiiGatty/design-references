@@ -5,7 +5,7 @@
 
 ## What you see
 - **Works, Steve Jobs Archive.** A long book. A press on the menu shrinks the reading page into a narrow strip, in about 0.47 s (measured). Beside it stands a line with the chapter names, filled up to where you are. You can drag through, spot a dark picture page by its shape, and press it. The chapter name stays at the top all the time.
-- **Works for the idea, Monogram (an app).** Four cards in a row, with a thin line of months above them. When a card arrives, its month turns bold. You know how many there are and in which order. But three of the four cards carry the same picture, and at the start the last month is cut off at the edge.
+- **Works for the idea, Monogram (an app).** Four cards in a row, with a thin line of months above them. When a card arrives, its month turns bold. You know how many there are and in which order. But three of the four cards carry the same picture, and at the start the last month touches the edge of the screen.
 - **Half works, Zero.** A story of about 100 s, told by scrolling and small tasks. From about 8 s a join button stays at the bottom, and a line at the top shows how much is left. That is right for a long story. But the product itself is introduced only at about 72 s, and the line has no names.
 - **Fails, Rivian.** Eight driving modes, one at a time, with eight dots below. The name of the mode you see is there. The other seven names are nowhere. To find "Snow" you must swipe until it comes.
 

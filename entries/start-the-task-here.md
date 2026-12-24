@@ -4,7 +4,7 @@
 **In one line:** the first screen is the first step of the real task. The result is already half written, so the visitor only fills in their part.
 
 ## What you see
-- **Works for the idea, Spoil Me (an app).** The field already holds the start of a web address. Type a name after it and you are looking at your own finished link. Field and button stand ready at about 0.4 s. The field explains the product better than a paragraph would. But the button is pale on a pale ground and looks switched off.
+- **Works for the idea, Spoil Me (an app).** The field already holds the start of a web address. A name typed after it would finish your own link. Typing was not seen. Field and button stand ready at about 0.4 s. The field explains the product better than a paragraph would. But the button is pale on a pale ground and looks switched off.
 - **Works for the idea, Wabi (an app).** An empty box asks what to make. Above it lie example wishes, each with "Try it". One tap puts the whole sentence in the box with the cursor at its end. It is not sent, so you can still change it. But only one example can be read at a time.
 - **Half works, Swiggy (an app).** The code that friends must scan is there at 0 s, with the words that say so. The scene above it plays beside the task and never holds it up. But the headline, which says what you gain, comes only at about 1.7 s.
 - **Fails, Sabbath (an app).** Candle, pictures and lines of text run for about 28 s before the first button. It says only "Continue", and what the app does comes later still.

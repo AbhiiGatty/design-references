@@ -15,8 +15,8 @@ ffmpeg -ss <second> -i "<video address>" -frames:v 1 look.png
 - **The site itself:** [book.stevejobsarchive.com](https://book.stevejobsarchive.com). It may have changed since.
 
 ## Monogram, app 2042
-- **Look for:** The months above the cards, and the bold one, from 0 s. The last month is cut off at 0 s.
-- **Picture:** [128 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Monogram/shots/2042-monogram-rich-chat-response-card-swipe-interaction/image-0.png). Four months in a line above the cards, with Jan bold. The last month is cut at the edge.
+- **Look for:** The last month touches the edge at 0 s.
+- **Picture:** [128 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Monogram/shots/2042-monogram-rich-chat-response-card-swipe-interaction/image-0.png). Four months in a line above the cards, with Jan bold. The last month touches the edge.
 - **Video:** [1.6 MB, 8 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Monogram/shots/2042-monogram-rich-chat-response-card-swipe-interaction/video.mp4). Seconds **0, 1.5, 7**: Jan bold with the first card, Jun-Jul bold with the third, Aug-Sep bold with the last.
 
 ## Zero, website 084

@@ -5,9 +5,9 @@
 
 ## What you see
 All four are films about a brand, not live pages.
-- **Works, Mews.** The logo is three beads joined by thin necks. The film goes close to one neck. Then the same neck joins the two parts of a button. Only the neck is used, never the whole logo.
+- **Works, Mews.** The logo is three beads joined by thin necks. The film goes close to one neck. Then the same neck joins the two parts of a button. On the buttons only the neck is used, not the whole logo.
 - **Works, Paul Smith.** The founder says on film that he collects stamps. The toothed edge of a stamp then frames his portrait, the colors and the pictures of the shops. The detail has a reason.
-- **Half works, Avril, a grocer.** The curl on the i in the name grows into long loops behind a can, a celery and a sauce. Unlike goods become one shop. But the loops run in front of the goods, and one touches the end of a line on a label.
+- **Half works, Avril, a grocer.** The curl on the i in the name grows into long loops behind a can, a celery and a bottle of drink mix. Unlike goods become one shop. But the loops run in front of the goods, and one touches the end of a line on a label.
 - **Fails, Owner.** The mark becomes a thick shiny object that turns all the time. Edge on, at about 2.8 s, nobody can read it. Beside it run words like Optimize and Accelerate. Put in another logo and nothing changes.
 
 ## Why it works

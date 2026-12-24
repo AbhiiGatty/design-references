@@ -4,9 +4,9 @@
 **In one line:** the movement does exactly what the sentence says, with the thing itself: what comes in, the work, what goes out. Then it rests on the result.
 
 ## What you see
-- **Works for the idea, Microsoft Teams (an app).** The sentence says you can swipe through unread messages. A grey sketch does it: a touch dot opens a tile, throws one card left, throws one right, and a tick is left. The words and both buttons are there from 0 s and never move. The scene takes about 6.5 s, which is long.
-- **Half works, Kayak (an app).** The whole job in one small phone: a picture is chosen, its price is read, a lower price comes back. Only the prices are readable, the rest is grey bars, so the eye knows where to look. But about 2 s of it is only checking, and then paper scraps fall over the result.
-- **Works for the idea, Saily (an app).** The promise is that you never run out. The number falls from 10 to 0, ten more arrive, and the bar fills. The bad moment comes first, so the help has a meaning. But it starts again about every 6 s, and no pause was seen.
+- **Works for the idea, Microsoft Teams (an app).** The sentence says you can swipe through unread messages. A grey sketch does it: a touch dot opens a tile, throws one card left, throws one right, and a tick comes. But the tick fades after about a second, and the scene seems to start again. The words and both buttons are there from 0 s and never move. The scene takes about 6.5 s, which is long.
+- **Half works, Kayak (an app).** The whole job in one small phone: a picture is chosen, its price is read, a lower price comes back. Only the prices, the flight times and the airport codes are readable, the rest is grey bars, so the eye knows where to look. But about 2 s of it is only checking, and then paper scraps fall over the result.
+- **Works for the idea, Saily (an app).** The promise is that you never run out. The number falls from 10 to 0, ten more arrive, and the bar fills. The bad moment comes first, so the help has a meaning. But it starts again about every 6 s, and no pause button was seen.
 - **Fails, Agentic UI.** The sentence is about a design system. A striped solid turns above it and shows nothing of that. It also covers part of the line that says when it is coming, and later touches the place name.
 
 ## Why it works

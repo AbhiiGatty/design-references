@@ -38,3 +38,13 @@ Not taken: moving the demos to a live website. That needs a repository setting, 
 **What the user test said.** The page after reading was shorter, showed the work on one object, and proved its claim. It also lost a playful part and pushed the main button down. Both are now warnings in the entry that caused it.
 
 Not taken: linking only to the makers' own sites instead of the owner's copy of Open UI. The owner chose the copy, so that the addresses stay. We link, and we store nothing.
+
+## Round 3: every fact and every demo
+**Two fresh fact checkers** split the 28 entries. They compared about 370 sentences, all cited pictures and all named seconds with the frames, and used every demo with its own card.
+
+| They found | We did |
+| --- | --- |
+| All 16 numbers marked "(measured)" hold | Kept |
+| 24 sentences said a little too much: "nothing else changes" when the view also drifts, "no names" when some show inside | Corrected with their wording |
+| Two demos failed one of their own Stop questions, one had no button to judge, and some main buttons did nothing | Fixed and tested again |
+| With less movement on, three "Show again" buttons did nothing | They are hidden then |

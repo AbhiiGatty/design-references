@@ -7,7 +7,7 @@
 - **Works, Onest (a brand film).** The name of a drink stands still while colors slide up behind it, one for each flavor. Each flavor has one light and one dark tone, so the letters stay easy to read each time. The edge between two flavors is clean. Nothing fades into mud.
 - **Works for the idea, Blank Street (a brand film).** One cup, always the same size, on a card. Behind the red card are strawberries, behind the lilac card are purple flowers. You guess the taste before you read. But the name comes late: for about half a second the new card has none.
 - **Half works, Stripe Press.** Seven books pass. Each lands in the same tilted pose, with the title in the same place and its own page color. A change takes about 0.5 to 0.6 s (measured).
-- **Fails, Stripe Press again.** On two of the books the words are violet or orange on deep blue. That is hard to read. Every pair must be tested, not only the first.
+- **Fails, Stripe Press again.** On two of the books the words are violet or orange on deep blue. The contrast just passes, at about 5 to 1 (measured), but such bright words on blue tire the eye. Every pair must be tested, not only the first.
 - **Fails, Swiggy (an app).** Drinks change inside one frame, which is good. But the Add button jumps up when a drink has no sizes to choose from, and one drink shows grey blocks where the facts should be.
 
 ## Why it works

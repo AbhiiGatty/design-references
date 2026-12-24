@@ -32,6 +32,8 @@
   input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   @media (min-width: 640px) { .honey { grid-template-columns: 3fr 2fr; } .words { padding: 20px 28px 20px 0; } }
   @media (prefers-reduced-motion: reduce) { .moved .on { animation: none; } }
+  .go { display: grid; place-items: center; min-height: 48px; margin-top: 12px; border-radius: 24px; background: #222; color: #fff; text-decoration: none; }
+  .go:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="jar" viewBox="0 0 320 240">
@@ -75,6 +77,7 @@
     <label><input type="radio" name="honey" value="1" checked>Heather</label>
     <label><input type="radio" name="honey" value="2">Chestnut</label>
   </fieldset>
+  <a class="go" href="#order">Order this honey</a>
 </main>
 <script>
   const all = document.querySelectorAll(".honey");

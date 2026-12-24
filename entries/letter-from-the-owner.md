@@ -8,7 +8,7 @@ We found only two recordings of this, both apps made by one or two people. So th
 
 - **Works for the idea, Biscuit Camera.** The introduction is a letter. The maker says why they built it, how it is different, and that no personal data is taken. It ends with their full name and a small portrait. Get started stays in view all the time.
 - **Fails for reading, the same screen.** Thin, slanted letters on black, and a dark button on black that is easy to miss. The row of photos above moves slowly by itself while people try to read. The letter is about six short paragraphs, so the name shows only after scrolling.
-- **Works, Whistle.** On the page with the prices, below the table of features, a card shows a drawing of two friends on a bench. Three short paragraphs: we are two people, your subscription pays for this, and we will never sell your data. Signed with two first names. It answers "why does it cost money?" at the right place.
+- **Works, Whistle.** On the page with the prices, below the table of features, a card shows a drawing of two friends on a bench. Three short paragraphs: we are two people. Your subscription pays for this, and we will never sell your data. We hope you enjoy it. Signed with two first names. It answers "why does it cost money?" at the right place.
 - **Half works, Whistle again.** Its two largest lines have a spelling mistake. In a letter this feels human, in a headline it looks careless. The text is pale grey on grey.
 
 ## Why it works

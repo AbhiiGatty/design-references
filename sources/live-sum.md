@@ -20,7 +20,7 @@ ffmpeg -ss <second> -i "<video address>" -frames:v 1 look.png
 
 ## Swiggy, app 1783
 - **Look for:** The button changes at about 1.2 s, the large bill at about 1.8 to 2.1 s, banknotes at about 2.4 s.
-- **Picture:** [138 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Swiggy/shots/1783-swiggy-dineout-dinecash-toggle-interaction/image-0.png). Not the point: the bill before the switch. Every amount still agrees.
+- **Picture:** [138 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Swiggy/shots/1783-swiggy-dineout-dinecash-toggle-interaction/image-0.png). Not the point: the bill before the switch. The large bill says 4,500 and the button 4,545, because a fee is added.
 - **Video:** [1.0 MB, 7 s](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Swiggy/shots/1783-swiggy-dineout-dinecash-toggle-interaction/video.mp4). Seconds **0.8, 1.3, 2.7**: The old amounts, a new button below the old bill, banknotes over the new bill.
 
 ## Plasma, app 2167

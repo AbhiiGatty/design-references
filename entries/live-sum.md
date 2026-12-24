@@ -4,9 +4,9 @@
 **In one line:** turn one control and see what it means: the lines of the sum, the real dates and the total, changed everywhere in the same moment.
 
 ## What you see
-- **Works, Revolut (an app).** A ring sets a number from 1 to 10. Below it a real example works itself out: you spend 1.10, it is rounded up by 0.90, times the number, so you get these points. Each line follows the finger. Save stays pale until something has really changed. A weak point: near the top of the ring, 9 and 10 are hard to tell apart.
+- **Works, Revolut (an app).** A ring sets a number from 1 to 10. Below it a real example works itself out: you spend 1.10, it is rounded up by 0.90, times the number, so you get these points. The last two lines follow the finger. Save stays pale until something has really changed. A weak point: near the top of the ring, 9 and 10 are hard to tell apart.
 - **Works, AllTrails (an app).** Choose one of two plans and it opens its own story: today it starts, day 5 a reminder, day 7 you pay this amount. The marked column in the table below moves with it. But the lines are blank for a moment, and the button does not name the plan.
-- **Half works, Swiggy (an app).** One switch uses a credit of 200. The saving, the bill and the amount on the button all change. But the button has the new amount at about 1.2 s, and the large bill only at about 2 s. Then drawn banknotes fall over the price.
+- **Half works, Swiggy (an app).** One switch uses a credit of 200. The saving, the bill and the amount on the button all change. But the button has the new amount at about 1.2 s, and the large bill only at about 2 s. Even then they differ, 4,300 and 4,375, because of a fee. Then drawn banknotes fall over the price.
 - **Fails, Plasma (an app).** After a payment the balance counts up from a low number, such as 1,964 on the way to 2,650. The card below already shows 2,650. For about two and a half seconds the page shows two balances, and one is wrong.
 
 ## Why it works

@@ -35,11 +35,12 @@
   @media (min-width: 480px) { .box { bottom: -5rem; grid-template-columns: auto minmax(0, 1fr); } .box .do { grid-column: 1 / -1; } }
   @media (min-height: 700px), (min-width: 700px) and (min-height: 480px) { .box { bottom: 0; } }
   @media (min-width: 700px) { ul { grid-template-columns: repeat(3, 1fr); } li { align-items: start; } .do { min-height: 72px; align-content: start; } .box { grid-template-columns: auto minmax(0, 1fr) auto; padding: 20px; } .box .do { grid-column: auto; min-height: 0; display: grid; } .box p { min-height: 4.2em; } }
+  :disabled { opacity: .45; }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="packet" d="M5 3h50v74H5zM5 14h50"/></defs></svg>
 <main>
   <h1>Seeds to sow in March</h1>
-  <p>Put a packet in your box. Nothing is ordered yet.</p>
+  <p>Put a packet in your box, then send it.</p>
   <ul></ul>
   <div class="box">
     <div class="slots" aria-hidden="true"></div>
@@ -58,8 +59,10 @@
   let timers = [];
   const say = (head, more) => { says.innerHTML = `<strong>${head}</strong>${more}`; };
   const count = () => `${box.size} ${box.size > 1 ? "packets" : "packet"}, £${[...box].reduce((n, i) => n + seeds[i][2], 0)}`;
-  // A change stops a running wait, so an old answer never lands on a new box.
+  // A change stops a running wait.
+  const lock = (on) => document.querySelectorAll("li button").forEach((b) => { b.disabled = on; });
   const tell = () => {
+    lock(false);
     timers.forEach(clearTimeout);
     send.textContent = "Send my box";
     box.size ? say(count(), `${[...box].map((i) => seeds[i][0]).join(", ")}. Not sent yet.`) : say("Your box is empty", "There is room for three.");
@@ -69,10 +72,10 @@
     tell();
     if (back) return;
     if (!box.size) return say("Your box is empty", "Add a packet first.");
-    // The waiting word comes only after 0.4 s.
-    timers = [setTimeout(say, 400, "Asking the seed room", `${count()}. It takes a few seconds.`), setTimeout(() => {
+    timers = [setTimeout(say, 400, "Asking the seed room", `${count()}. A few seconds.`), setTimeout(() => {
       if (fail.checked) return say("The seed room did not answer", "Nothing was sent. Your packets are here. Press Send my box again.");
       send.textContent = "Call it back";
+      lock(true);
       say(`Sent: ${count()}`, "It leaves on Tuesday. You pay when it comes.");
     }, 2400)];
   });
@@ -96,7 +99,6 @@
       copy.classList.add("fly");
       copy.style.cssText = `left:${from.x}px;top:${from.y}px;width:${from.width}px`;
       document.body.append(copy);
-      // First down its own column, then along the box, so it never crosses a word.
       const down = to.y - from.y, size = `scale(${to.width / from.width})`, at = (x) => `translate(${x}px, ${down}px) ${size}`;
       flying = copy.animate([{ transform: "none" }, { transform: at(0), offset: .7 }, { transform: at(to.x - from.x) }], { duration: 500, easing: "ease-in-out" });
       flying.oncancel = () => copy.remove();

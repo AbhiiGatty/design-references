@@ -7,7 +7,7 @@
 - **Works for the idea, Airbnb (an app).** A small check sign sits on a host's photo, and a line below says the identity is verified. A press opens it: the name, the month of the check, what is compared, and a plain sentence that this is no guarantee that people are who they say. The text is there after about 0.7 s (measured). But the shiny card above it is much larger than the honest sentence.
 - **Half works, Push (an app).** Before the phone asks for the camera, a small sheet says why it is needed and that pictures are not stored. For the location it says "entirely optional". But we saw only a Continue button there, and no way to say "not now".
 - **Fails, Ahead (an app).** Three famous university names, a chart with no numbers on its side, and "70% fewer". No source was on any screen we saw. The trial button shows no price. The price comes only on the last screen.
-- **Fails, CRED (an app).** A bar fills by itself and says a reward is already yours. Beside it runs a line of names who "just joined". It starts again every few seconds, so it cannot be news.
+- **Fails, CRED (an app).** A bar fills by itself and says a reward is already yours. The bar starts again every few seconds, so it cannot be news. Further down runs a line of names who are "here now" or "just joined".
 
 ## Why it works
 Everyone says "trusted". Few say what they looked at on Tuesday. A detail can be checked, so it is a risk to lie about. A limit is even stronger: nobody invents a weakness, so people believe the rest.

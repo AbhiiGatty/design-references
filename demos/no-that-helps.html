@@ -63,7 +63,7 @@
     const { n, kind } = check();
     for (const part of says.children) part.classList.toggle("on", part.classList.contains(kind));
     input.setAttribute("aria-invalid", kind !== "ok");
-    says.querySelector(".ok p").textContent = `${n} sacks fit on ${vans === 1 ? "one van" : "two vans"}. ${n * 9} crowns.`;
+    says.querySelector(".ok p").textContent = `${n} sacks fit on ${vans === 1 ? "one van" : "two vans. The picture shows the first"}. ${n * 9} crowns.`;
     says.querySelector(".many span").textContent = `You asked for ${n}.`;
     says.querySelector(".two").hidden = n > 80;
     order.textContent = kind === "ok" ? `Order ${n} sacks for ${n * 9} crowns` : "Order firewood";
@@ -71,7 +71,7 @@
   };
   // While someone types, a good number is welcomed at once. A no waits until they stop.
   let later;
-  input.addEventListener("input", () => { vans = 1; sent.textContent = ""; clearTimeout(later); if (check().kind === "ok") show(); else later = setTimeout(show, 700); });
+  input.addEventListener("input", () => { vans = 1; sent.textContent = ""; clearTimeout(later); if (check().kind === "ok") show(); else { order.textContent = "Order firewood"; later = setTimeout(show, 700); } });
   says.addEventListener("click", (e) => {
     if (e.target.dataset.to) input.value = e.target.dataset.to; else if (e.target.className === "two") vans = 2; else return;
     show();
