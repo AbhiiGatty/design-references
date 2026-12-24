@@ -23,12 +23,13 @@ You have three to five steps that happen to one thing: a tooth, a coat, a roof, 
 ## Laptop and phone
 - **Phone (seen):** the object on top, the steps below. Our advice: it takes less than half the screen, and no words pass under it.
 - **Laptop (not seen):** our advice is the object on one side and all the steps on the other, both in view.
+- The steps do not replace the main button. Keep it in the first screen.
 
 ## Time
 The visitor sets the pace, by a press or by scroll. Each change takes 0.2 to 0.3 s. That is our advice. Never run the steps on a timer.
 
 ## Less movement
-The same steps, with no travel. Each part is simply there or not there.
+The same steps, with no travel. A short fade may stay.
 
 ## Weight
 Light. One SVG with a layer for each step, or a few pictures of equal size. Change only `opacity` or `transform`.
@@ -50,4 +51,4 @@ Three far-apart answers: a tailor keeps one jacket on its stand, from chalk line
 ## Look closer
 - Demo, ours. Save it, then open it in a browser: [one-object-all-the-way.html](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/one-object-all-the-way.html)
 - Sites and recordings, only if the words are not enough: [sources/one-object-all-the-way.md](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/sources/one-object-all-the-way.md)
-- **Goes with:** `carry-the-thing` when the object also travels between places, `draw-what-cannot-be-seen` when a step hides inside.
+- **Goes with:** `draw-what-cannot-be-seen` when a step hides inside, `button-says-it` for the main button.

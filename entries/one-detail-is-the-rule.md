@@ -1,13 +1,13 @@
 # One detail becomes the rule
 
-**Job:** character. **Feels:** any, it comes from the trade. **Moves:** one small thing.
+**Job:** character. **Feels:** calm, exact, warm, playful or bold. The trade decides. **Moves:** one small thing.
 **In one line:** take one true detail of the tool, the product or the mark, and let it decide the buttons, frames, lines, pattern and movement.
 
 ## What you see
 All four are films about a brand, not live pages.
 - **Works, Mews.** The logo is three beads joined by thin necks. The film goes close to one neck. Then the same neck joins the two parts of a button. Only the neck is used, never the whole logo.
 - **Works, Paul Smith.** The founder says on film that he collects stamps. The toothed edge of a stamp then frames his portrait, the colors and the pictures of the shops. The detail has a reason.
-- **Half works, Avril, a grocer.** The curl on the i in the name grows into long loops behind a can, a celery and a sauce. Unlike goods become one shop. But at about 0.6 s a loop crosses the words on a bottle.
+- **Half works, Avril, a grocer.** The curl on the i in the name grows into long loops behind a can, a celery and a sauce. Unlike goods become one shop. But the loops run in front of the goods, and one touches the end of a line on a label.
 - **Fails, Owner.** The mark becomes a thick shiny object that turns all the time. Edge on, at about 2.8 s, nobody can read it. Beside it run words like Optimize and Accelerate. Put in another logo and nothing changes.
 
 ## Why it works
@@ -45,13 +45,13 @@ Nothing to speak of. A `clip-path`, a mask or one SVG symbol, used again and aga
 Three far-apart answers: a barrel maker's hoops tighten when you press. An archive has the cut corner of its cards on every frame. A bell ringer's lines hang like ropes, heavier at the end.
 
 ## Card: yes or no
-1. **Stop.** Cover the name. Does the detail still point to the real work of this business, and would it look wrong on the shop two doors away?
-2. **Stop.** Do buttons still look like buttons, and is all text free of it?
-3. Can you find the detail in at least three different jobs on the page?
-4. Can you say in one sentence what it is in real life and what it does there?
+1. **Stop.** Cover the name. Can you say in one sentence which real tool, part or act of this business the detail comes from?
+2. Would it look wrong on the shop two doors away?
+3. **Stop.** Do buttons still look like buttons, and is all text free of it?
+4. Can you find the detail in at least three different jobs on the page?
 5. If something moves, is it how the real thing moves?
 
 ## Look closer
 - Demo, ours. Save it, then open it in a browser: [one-detail-is-the-rule.html](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/one-detail-is-the-rule.html)
 - Sites and recordings, only if the words are not enough: [sources/one-detail-is-the-rule.md](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/sources/one-detail-is-the-rule.md)
-- **Goes with:** `one-hand-draws-everything` for the pictures. `carry-the-thing` if the object itself should travel.
+- **Goes with:** `one-hand-draws-everything` for the pictures. `one-object-all-the-way` if the thing itself should explain the work.

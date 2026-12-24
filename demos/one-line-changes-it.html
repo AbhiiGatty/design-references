@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo: one line, before and after</title>
 <!-- Our own demo with a made-up laundry. The range stops at 10 and 90, so the iron never leaves the frame. Plain and grey on purpose: take the idea, not the look.
-     The edge is the iron. A range input does the work, so fingers, mouse and arrow keys all move it. -->
+     The edge is the iron. A sideways drag or a tap moves it. A swipe up still scrolls the page. The range input is there for the keys. -->
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
   main { max-width: 900px; margin: auto; padding: 32px 24px; }
-  h1 { font-size: clamp(1.8rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; }
+  h1 { font-size: clamp(1.8rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
   p { margin: 10px 0 20px; max-width: 44ch; }
-  .iron { --at: 50; position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #fff; touch-action: pan-y; }
+  .iron { --at: 50; position: relative; aspect-ratio: 4 / 3; width: 100%; min-height: 200px; max-height: calc(100svh - 170px); border-radius: 12px; overflow: hidden; background: #fff; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
   .iron svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .done { clip-path: inset(0 calc(100% - var(--at) * 1%) 0 0); background: #fff; }
   .name { position: absolute; top: 12px; padding: 2px 10px; border-radius: 99px; background: #222; color: #fff; font-size: .875rem; transition: opacity .15s; }
@@ -19,7 +19,7 @@
   .edge { position: absolute; inset: 0 auto 0 calc(var(--at) * 1%); width: 0; pointer-events: none; }
   .edge i { position: absolute; bottom: 12%; left: -30px; width: 60px; height: 96px; background: #444; border-radius: 30px 30px 8px 8px / 60px 60px 8px 8px; }
   .edge i::after { content: ""; position: absolute; left: 22px; top: 34px; width: 16px; height: 46px; border-radius: 8px; background: #ccc; }
-  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
   .iron:has(:focus-visible) { outline: 3px solid #222; outline-offset: 4px; }
 </style>
 <main>
@@ -44,6 +44,17 @@
     input.setAttribute("aria-valuetext", `${at}% ironed`);
   };
   input.addEventListener("input", show);
+  // The picture takes the finger, not the input. The browser ends the drag by itself when the swipe goes up or down.
+  let from = null;
+  const move = (e) => { const r = box.getBoundingClientRect(); input.value = (e.clientX - r.left) / r.width * 100; show(); };
+  box.addEventListener("pointerdown", (e) => { from = e.clientX; });
+  box.addEventListener("pointermove", (e) => {
+    if (from === null || (!box.hasPointerCapture(e.pointerId) && Math.abs(e.clientX - from) < 6)) return;
+    box.setPointerCapture(e.pointerId);
+    move(e);
+  });
+  for (const end of ["pointerup", "pointercancel", "pointerleave"]) box.addEventListener(end, () => { from = null; });
+  box.addEventListener("click", (e) => { if (e.detail) move(e); input.focus({ preventScroll: true }); });
   show();
 </script>
 </html>

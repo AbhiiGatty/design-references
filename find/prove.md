@@ -1,6 +1,6 @@
 # Proof: 21 recordings
 
-Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [explain](explain.md).
 
 - **Sequence**, website 014. A small pile of team photos opens to captioned pictures over blurred text, then closes to the same spot.
   [picture, 190 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Sequence/appsites/014-sequence-polaroid-photos-expand-interaction/image-1.png) · [video, 1.9 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Sequence/appsites/014-sequence-polaroid-photos-expand-interaction/video.mp4)

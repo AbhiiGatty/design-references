@@ -1664,7 +1664,7 @@ id	code	name	seen	decision	job	why
 1688	1549992735	Suno	frames	keep	first-screen	Moving user covers show the product; a dark lower half keeps headline and button readable all through.
 1689	1598591177	FocusFlight	frames	maybe	explain	Four update screens; white heading over a pale map at 8 s is barely readable, dark ones are fine.
 1690	1749517155	Brilliant	frames	maybe	prove	A one-against-twenty bar chart makes the claim, but the sentence that explains it comes only after 2 s.
-1691	1541220078	Exoplan	frames	keep	choose	One trial switch changes both the price, 499 to 999, and the words on the button.
+1691	1541220078	Exoplan	frames	keep	choose	Trial switch changes price and button in one moment; turning the trial on doubles the price and the page does not say why
 1692	1192965054	Toss	text	skip	wait	Spinning logo becomes a scanned head before the app opens; delay plus phone face unlock.
 1693	1988063869	Brilliant	text	skip	brand	Mascot pops from a suitcase at app opening; character moment only.
 1694	1363581504	Brilliant	frames	maybe	choose	Swiping a course changes title, lesson list, dots and button colour together; the button stays in one place.

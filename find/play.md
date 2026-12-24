@@ -1,6 +1,6 @@
 # Things to play with: 3 recordings
 
-Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [show-product](show-product.md).
 
 - **Lando Norris**, website 001. A labelled button swaps between touch play and page scroll, so the portrait effect never traps the thumb. In `play-has-a-door`.
   [picture, 272 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Lando%20Norris/appsites/001-lando-norris-helmet-reveal-swipe-interaction/image-1.png) · [video, 4.2 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Lando%20Norris/appsites/001-lando-norris-helmet-reveal-swipe-interaction/video.mp4)

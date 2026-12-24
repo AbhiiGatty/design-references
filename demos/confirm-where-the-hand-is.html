@@ -2,88 +2,105 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo: say yes where the hand is</title>
+<title>Demo: wait and answer where the hand is</title>
 <!-- Our own demo with a made-up seed shop. Plain and grey on purpose: take the idea, not the look.
-     The button that was pressed answers, a copy flies to its place in the box, and the box repeats the facts. -->
+     The pressed button answers and a copy flies to its place in the box. The waiting word, the yes and the no all stand in one place. -->
 <style>
-  * { box-sizing: border-box; margin: 0; }
+  * { box-sizing: border-box; margin: 0 }
   body { font: 1rem/1.4 system-ui, sans-serif; color: #222; background: #eee; }
   main { max-width: 860px; margin: auto; padding: 32px 24px 0; }
-  h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.05; letter-spacing: -.02em; }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.05; }
   main > p { margin: 8px 0 24px; }
   ul { list-style: none; padding: 0; display: grid; gap: 12px; }
   li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 14px; border-radius: 16px; background: #fff; }
-  svg { display: block; width: 100%; fill: none; stroke: #333; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  svg { display: block; width: 100%; fill: none; stroke: #333; stroke-width: 3; stroke-linejoin: round }
   li > svg { grid-row: span 2; }
   strong { display: block; }
   .do { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-  button { min-width: 112px; min-height: 44px; padding: 0 16px; border: 1px solid #222; border-radius: 22px; background: #222; color: #fff; font: inherit; transition: background-color .14s, color .14s; }
-  [aria-pressed="true"] { background: #fff; color: #222; }
+  button { min-width: 112px; min-height: 44px; padding: 0 16px; border: 1px solid #222; border-radius: 22px; background: #222; color: #fff; font: inherit; }
+  .in button { background: #fff; color: #222; }
+  button:active { transform: scale(.97); }
   :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
-  .yes { visibility: hidden; font-weight: 600; }
-  .in .yes { visibility: visible; }
-  .box { position: sticky; bottom: 0; display: grid; gap: 8px 16px; align-items: center; margin-top: 20px; padding: 14px; border-radius: 16px 16px 0 0; background: #ddd; }
-  .box p { min-height: 4.2em; align-content: center; }
+  li:not(.in) .yes { visibility: hidden; }
+  /* On low phones only the packets stay in sight. */
+  .box { position: sticky; bottom: -12rem; display: grid; gap: 8px 16px; align-items: center; margin-top: 20px; padding: 14px; border-radius: 16px 16px 0 0; background: #ddd; }
+  /* Space for the longest answer. */
+  .box p { min-height: 5.6em; align-content: center; }
+  label { display: flex; gap: 8px; align-items: center; min-height: 44px; } input { width: 20px; height: 20px; }
   .slots { display: flex; gap: 6px; }
   .slot { width: 38px; height: 51px; padding: 2px; border: 2px dashed #888; border-radius: 6px; }
-  .slot svg { opacity: 0; }
-  .slot.full svg { opacity: 1; }
-  .slot.full { border-style: solid; border-color: #333; background: #fff; }
+  .slot:not(.full) svg { opacity: 0; }
+  .full { border-style: solid; border-color: #333; background: #fff; }
   .fly { position: fixed; z-index: 2; transform-origin: 0 0; pointer-events: none; background: #fff; }
-  @media (min-width: 480px) { .box { grid-template-columns: auto minmax(0, 1fr); } }
-  @media (min-width: 700px) { ul { grid-template-columns: repeat(3, 1fr); } li { align-items: start; } .do { min-height: 72px; align-content: start; } .box { grid-template-columns: 1fr; } .slots { grid-column: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .box p { min-height: 0; } }
+  @media (min-width: 480px) { .box { bottom: -5rem; grid-template-columns: auto minmax(0, 1fr); } .box .do { grid-column: 1 / -1; } }
+  @media (min-height: 700px), (min-width: 700px) and (min-height: 480px) { .box { bottom: 0; } }
+  @media (min-width: 700px) { ul { grid-template-columns: repeat(3, 1fr); } li { align-items: start; } .do { min-height: 72px; align-content: start; } .box { grid-template-columns: auto minmax(0, 1fr) auto; padding: 20px; } .box .do { grid-column: auto; min-height: 0; display: grid; } .box p { min-height: 4.2em; } }
 </style>
-<svg hidden><defs><path id="packet" d="M5 3h50v74H5zM5 14h50"/></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="packet" d="M5 3h50v74H5zM5 14h50"/></defs></svg>
 <main>
   <h1>Seeds to sow in March</h1>
   <p>Put a packet in your box. Nothing is ordered yet.</p>
   <ul></ul>
   <div class="box">
     <div class="slots" aria-hidden="true"></div>
-    <p role="status"><strong>Your box is empty</strong>There is room for three.</p>
+    <p role="status"></p>
+    <div class="do"><button type="button">Send my box</button><label><input type="checkbox">Make it fail</label></div>
   </div>
 </main>
 <script>
   const seeds = [
-    ["Runner beans", "30 seeds, £2", "M30 68V40M30 46c-12 0-14-10-14-14 12 0 14 8 14 14c0-8 4-16 14-16 0 10-6 16-14 16"],
-    ["Sweet peas", "25 seeds, £3", "M30 68V44M30 44c-10 2-14-6-12-12 4-4 10-2 12 2 2-4 8-6 12-2 2 6-2 14-12 12"],
-    ["Carrots", "400 seeds, £2", "M22 42h16l-8 26zM30 42V24M30 40l-9-12M30 40l9-12"],
+    ["Runner beans", "30 seeds", 2, "M30 68V40M30 46c-12 0-14-10-14-14 12 0 14 8 14 14c0-8 4-16 14-16 0 10-6 16-14 16"],
+    ["Sweet peas", "25 seeds", 3, "M30 68V44M30 44c-10 2-14-6-12-12 4-4 10-2 12 2 2-4 8-6 12-2 2 6-2 14-12 12"],
+    ["Carrots", "400 seeds", 2, "M22 42h16l-8 26zM30 42V24M30 40l-9-12M30 40l9-12"],
   ];
-  const list = document.querySelector("ul"), slots = document.querySelector(".slots"), says = document.querySelector("[role=status]");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const box = new Set();
+  const $ = (what, from = document) => from.querySelector(what), list = $("ul"), slots = $(".slots"), says = $("[role=status]");
+  const box = new Set(), send = $(".box button"), fail = $("input");
+  let timers = [];
+  const say = (head, more) => { says.innerHTML = `<strong>${head}</strong>${more}`; };
+  const count = () => `${box.size} ${box.size > 1 ? "packets" : "packet"}, £${[...box].reduce((n, i) => n + seeds[i][2], 0)}`;
+  // A change stops a running wait, so an old answer never lands on a new box.
   const tell = () => {
-    const names = [...box].map((i) => seeds[i][0]), sum = [...box].reduce((n, i) => n + Number(seeds[i][1].split("£")[1]), 0);
-    says.innerHTML = names.length
-      ? `<strong>${names.length} ${names.length > 1 ? "packets" : "packet"}, £${sum}</strong>${names.join(", ")}`
-      : "<strong>Your box is empty</strong>There is room for three.";
+    timers.forEach(clearTimeout);
+    send.textContent = "Send my box";
+    box.size ? say(count(), `${[...box].map((i) => seeds[i][0]).join(", ")}. Not sent yet.`) : say("Your box is empty", "There is room for three.");
   };
-  seeds.forEach(([name, facts, drawing], i) => {
+  send.addEventListener("click", () => {
+    const back = send.textContent !== "Send my box";
+    tell();
+    if (back) return;
+    if (!box.size) return say("Your box is empty", "Add a packet first.");
+    // The waiting word comes only after 0.4 s.
+    timers = [setTimeout(say, 400, "Asking the seed room", `${count()}. It takes a few seconds.`), setTimeout(() => {
+      if (fail.checked) return say("The seed room did not answer", "Nothing was sent. Your packets are here. Press Send my box again.");
+      send.textContent = "Call it back";
+      say(`Sent: ${count()}`, "It leaves on Tuesday. You pay when it comes.");
+    }, 2400)];
+  });
+  tell();
+  seeds.forEach(([name, many, price, drawing], i) => {
     const picture = `<svg viewBox="0 0 60 80" aria-hidden="true"><use href="#packet"/><path d="${drawing}"/></svg>`;
-    list.insertAdjacentHTML("beforeend", `<li>${picture}<p><strong>${name}</strong>${facts}</p><div class="do"><button type="button" aria-pressed="false" aria-label="${name} in my box">Add</button><span class="yes">✓ In your box</span></div></li>`);
+    list.insertAdjacentHTML("beforeend", `<li>${picture}<p><strong>${name}</strong>${many}, £${price}</p><div class="do"><button type="button" aria-label="Add ${name}">Add</button><span class="yes">✓ In your box</span></div></li>`);
     slots.insertAdjacentHTML("beforeend", `<div class="slot">${picture}</div>`);
-    const card = list.lastChild, slot = slots.lastChild, button = card.querySelector("button");
+    const card = list.lastChild, slot = slots.lastChild, button = $("button", card), svg = $("svg", card);
     let flying;
     button.addEventListener("click", () => {
       flying?.cancel();
       const add = !box.has(i);
       add ? box.add(i) : box.delete(i);
-      // The answer is on the pressed button at once. The flight only shows where the packet went.
-      button.setAttribute("aria-pressed", add);
       button.textContent = add ? "Take out" : "Add";
+      button.setAttribute("aria-label", `${button.textContent} ${name}`);
       card.classList.toggle("in", add);
       tell();
-      if (!add || still.matches) return slot.classList.toggle("full", add);
-      const from = card.querySelector("svg").getBoundingClientRect(), to = slot.querySelector("svg").getBoundingClientRect();
-      const copy = card.querySelector("svg").cloneNode(true);
+      if (!add || matchMedia("(prefers-reduced-motion: reduce)").matches) return slot.classList.toggle("full", add);
+      const from = svg.getBoundingClientRect(), to = $("svg", slot).getBoundingClientRect(), copy = svg.cloneNode(true);
       copy.classList.add("fly");
       copy.style.cssText = `left:${from.x}px;top:${from.y}px;width:${from.width}px`;
       document.body.append(copy);
       // First down its own column, then along the box, so it never crosses a word.
-      const down = to.y - from.y, size = `scale(${to.width / from.width})`;
-      flying = copy.animate([{ transform: "none" }, { transform: `translate(0, ${down}px) ${size}`, offset: .7 }, { transform: `translate(${to.x - from.x}px, ${down}px) ${size}` }], { duration: 500, easing: "ease-in-out" });
-      flying.onfinish = () => { copy.remove(); slot.classList.add("full"); };
+      const down = to.y - from.y, size = `scale(${to.width / from.width})`, at = (x) => `translate(${x}px, ${down}px) ${size}`;
+      flying = copy.animate([{ transform: "none" }, { transform: at(0), offset: .7 }, { transform: at(to.x - from.x) }], { duration: 500, easing: "ease-in-out" });
       flying.oncancel = () => copy.remove();
+      flying.onfinish = () => { copy.remove(); slot.classList.add("full"); };
     });
   });
 </script>

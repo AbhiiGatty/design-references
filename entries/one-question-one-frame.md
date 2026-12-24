@@ -17,18 +17,18 @@ You need two to four facts, and the later ones depend on the first: a repair, a 
 
 ## Do not use it when
 - You need only a name and a number. Show both.
-- People want to see everything first, such as prices. See `choice-shows-its-result`.
+- People want to see everything first, such as prices. Use `live-sum`.
 - The questions do not depend on each other and fit on one phone screen. A plain form is faster.
 
 ## Laptop and phone
-- **Phone (seen):** question and button in one frame, large choices, the button always in the same place.
+- **Phone (seen):** question and button in one frame, large choices, the button always in the same place. Our advice: test it at 320 by 568 and on a phone held sideways. The drawing goes first, never the button.
 - **Laptop (not seen):** our advice is the same frame, not wider than a letter. Number keys and Enter are a nice extra.
 
 ## Time
 The next question is there in under 0.3 s. A short fade is enough. This is our advice.
 
 ## Less movement
-The same, without the fade.
+The same. Nothing slides. The short fade may stay.
 
 ## Weight
 Nothing to speak of. Radio buttons in groups. Put all second questions in one place, so that the tallest one holds the space. Send what you have if someone stops after the first answer.

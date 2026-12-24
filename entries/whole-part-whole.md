@@ -18,7 +18,6 @@ The value is inside: a mattress, a pump, a survey, a box of tools, a yearly plan
 ## Do not use it when
 - The parts are only features with no place in the thing. A list is more honest.
 - The steps follow each other in time. Use `one-object-all-the-way`.
-- One detail says it all. Use `one-detail-is-the-rule`.
 
 ## Laptop and phone
 - **Phone (seen):** one part at a time, or a narrow column. Text and picture each have their own place.
@@ -28,7 +27,7 @@ The value is inside: a mattress, a pump, a survey, a box of tools, a yearly plan
 Open in 0.4 to 0.6 s, close a little faster. The open view stays until the visitor closes it. These are our advice. Tendril opens and closes by itself, which is fine in a film and tiring on a page.
 
 ## Less movement
-The open picture with its names replaces the closed one at once. Nothing travels.
+The open picture with its names replaces the closed one. Nothing travels. A short fade may stay.
 
 ## Weight
 Light with three to six cut-out pictures or SVG groups, moved with `transform`. A 3D model is rarely worth it. Hold the full open height from the start, so the page does not jump.

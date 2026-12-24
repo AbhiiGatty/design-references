@@ -1,6 +1,6 @@
 # Comparing: 17 recordings
 
-Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [choose](choose.md).
 
 - **Dub**, website 018. Two real screens share one frame with a labelled drag handle, and tabs change the topic compared. In `one-line-changes-it`.
   [picture, 122 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Dub/appsites/018-dub-slide-to-compare-interaction/image-1.png) · [video, 1.6 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Dub/appsites/018-dub-slide-to-compare-interaction/video.mp4)

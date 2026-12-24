@@ -17,8 +17,8 @@ You have real limits: how far you drive, the smallest or largest order, full day
 
 ## Do not use it when
 - The limit is known before. Say it beside the field from the start. The message is only for those who missed it.
-- It is not their mistake but yours, such as a server that does not answer. See `wait-where-it-lands` for that end.
-- You only want to sell something dearer. That is not help.
+- It is not their mistake but yours, such as a server that does not answer. See `confirm-where-the-hand-is` for that end.
+- You only want to sell something more expensive. That is not help.
 
 ## Laptop and phone
 - **Phone (seen):** the message stands directly under the field and above the keyboard. The step stands beside it or on the main button.

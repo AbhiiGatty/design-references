@@ -1,12 +1,8 @@
-# Footers: 4 recordings
+# Footers: 2 recordings
 
-Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [brand](brand.md).
 
-- **Superlocal**, website 002. Flickable event words fly under the header and end upside down; date and place stop being readable. In `finish-the-story`.
-  [picture, 123 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Superlocal/appsites/002-superlocal-playful-footer-elements-flick-interaction/image-1.png) · [video, 4.9 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Superlocal/appsites/002-superlocal-playful-footer-elements-flick-interaction/video.mp4)
-- **Air**, website 016. Scroll moves sky down to grass and the corner logo turns into the large footer sign above plain links. In `finish-the-story`.
+- **Air**, website 016. Scroll moves sky down to grass and the corner logo turns into the large footer sign above plain links.
   [picture, 173 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Air/appsites/016-air-logo-flip-to-footer-path-animation/image-1.png) · [video, 3.9 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Air/appsites/016-air-logo-flip-to-footer-path-animation/video.mp4)
-- **Sunflower**, website 024. Flower opens once in about four seconds then nearly rests, but footer links and field are very dim. In `finish-the-story`.
-  [picture, 114 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Sunflower/appsites/024-sunflower-3d-footer-animation/image-1.png) · [video, 1.2 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Sunflower/appsites/024-sunflower-3d-footer-animation/video.mp4)
-- **Dia**, website 081. Plain link columns stay quiet while one stepped colour arch grows from the bottom edge as scrolling ends. In `finish-the-story`.
+- **Dia**, website 081. Plain link columns stay quiet while one stepped colour arch grows from the bottom edge as scrolling ends.
   [picture, 93 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Dia/appsites/081-dia-footer-gradient-on-scroll-interaction/image-1.png) · [video, 0.6 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Dia/appsites/081-dia-footer-gradient-on-scroll-interaction/video.mp4)

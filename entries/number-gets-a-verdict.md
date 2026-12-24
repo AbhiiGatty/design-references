@@ -20,17 +20,17 @@ You have true figures that help someone decide: a measurement, a result, a level
 - Nobody can say where the number comes from. Leave it out.
 - One visitor's own total is the point. Use `live-sum`.
 - People need to feel the size of a thing. Use `known-size-beside-it`.
-- The number is only there to impress. A row of counting numbers proves nothing.
+- The number is only there to impress. A row of numbers that count up proves nothing.
 
 ## Laptop and phone
 - **Phone (seen):** number, verdict, picture, in that order, each in one column. The words must be readable without a touch.
 - **Laptop (not seen):** our advice is up to three side by side, with the verdicts on one line.
 
 ## Time
-All of it is there at once. Do not count up to a fact. While it counts, it shows wrong numbers.
+All of it is there at once. Never count through false values where people act on the number, such as a price, a balance or a dose. One true number that nobody acts on, such as the years you have worked, may use the playbook's `.count-up`, once.
 
 ## Less movement
-Nothing changes, because nothing has to move.
+Nothing changes, because nothing has to move. A number that counts shows its end at once.
 
 ## Weight
 Nothing to speak of. Real text and a small SVG for each number. Give the picture a text label with the same facts.

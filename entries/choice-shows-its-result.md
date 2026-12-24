@@ -28,7 +28,7 @@ The buyer chooses how something will look, sound or feel, and cannot picture it:
 The pressed choice answers at once, within 0.1 s. The picture follows in under 0.3 s, with no empty moment between. These limits are our advice.
 
 ## Less movement
-Swap the picture. Keep the mark on the choice.
+Swap the picture without travel. A short fade may stay. Keep the mark on the choice.
 
 ## Weight
 Light. One drawing with one part that changes, used again at a small size in each choice. For photos, load the other pictures before they are asked for.

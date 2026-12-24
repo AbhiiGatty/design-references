@@ -1,6 +1,6 @@
-# Success, errors and undo: 27 recordings
+# Success, errors and undo: 26 recordings
 
-Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [wait](wait.md).
 
 - **Ryuki Place**, website 068. Tapped tape flies into the player slot and page takes its colour; small grey labels then nearly vanish on blue.
   [picture, 105 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Ryuki%20Place/appsites/068-ryuki-place-cassette-play-tracks-interaction/image-1.png) · [video, 2.5 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Ryuki%20Place/appsites/068-ryuki-place-cassette-play-tracks-interaction/video.mp4)
@@ -24,8 +24,6 @@ Every recording the study kept for this job, with its picture and video. The rec
   [picture, 130 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Telegram/shots/0647-telegram-clear-cache-animation/image-0.png) · [video, 0.7 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Telegram/shots/0647-telegram-clear-cache-animation/video.mp4)
 - **Fold**, app 0887. Result, amount and new balance are readable from the first frame while the tick draws later.
   [picture, 115 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Fold/shots/0887-fold-successful-payment-check-animation/image-0.png) · [video, 0.2 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Fold/shots/0887-fold-successful-payment-check-animation/video.mp4)
-- **Unsplash**, app 0894. Says the photo is under review, but confetti falls across the words for over eleven seconds. In `confirm-where-the-hand-is`.
-  [picture, 125 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Unsplash/shots/0894-unsplash-submit-confetti/image-0.png) · [video, 3.3 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Unsplash/shots/0894-unsplash-submit-confetti/video.mp4)
 - **Swiggy**, app 0936. Wrong guess is answered kindly with the right fact in the same spot and one next button.
   [picture, 126 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Swiggy/shots/0936-swiggy-how-india-swiggy-d-wrong-answer-interaction/image-0.png) · [video, 1.2 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Swiggy/shots/0936-swiggy-how-india-swiggy-d-wrong-answer-interaction/video.mp4)
 - **Ultrahuman**, app 1076. Error page says what happened, gives Retry and chat, and limits movement to one figure.

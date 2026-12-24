@@ -1,6 +1,6 @@
 # Character and brand: 11 recordings
 
-Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [first-screen](first-screen.md).
 
 - **Digs**, brand film 006. Dog face lives inside one letter; the word locks early and only face parts keep moving.
   [picture, 527 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Digs/motion/006-digs-by-saint-urbain/image-2.png) · [video, 0.6 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Digs/motion/006-digs-by-saint-urbain/video.mp4)

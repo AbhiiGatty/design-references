@@ -19,3 +19,22 @@ Fresh agents, each new to the work. They read the library only through its inter
 | Recording links took a fifth of each entry | Moved to `sources/` |
 
 Not taken: moving the demos to a live website. That needs a repository setting, which is the owner's choice.
+
+## Round 2: the whole library, 33 entries
+**One strict editor** read every entry against the playbook. **One agent used it for real**: it built a page before and after reading, judged six demos with their own cards, and hunted for a recording. **Two agents** looked at every cited picture and at exact seconds of every video. **One agent audited the skips** in the ledger.
+
+| They found | We did |
+| --- | --- |
+| Five entries repeated the playbook or each other, or argued against themselves | Cut from 33 to 28. The best lines moved into other entries |
+| "It is a law everybody must follow. Saying it proudly sounds empty" is bad advice for an electrician | Rewritten: state the license plainly, with its number |
+| Times and rules that fought with the playbook, in four entries | Changed to the playbook's times |
+| "Every variety gets its own small world" was a look to copy | Now optional. Only the difference must change |
+| A card's Stop question failed any page with a sticky header | Lines under a solid header no longer count |
+| Two demos broke on low screens, one had 150 px of empty space, one blocked nothing but sounded wrong to a screen reader | Fixed and tested again |
+| Four facts were wrong when checked against exact frames | Corrected |
+| Of 90 random skips, 1 should have been studied and 15 had a wrong reason | Corrected, and the rate is written in the ledger |
+| The still pictures mostly show the first moment, not the point | Each source page says what the picture shows, and names the seconds that do show it |
+
+**What the user test said.** The page after reading was shorter, showed the work on one object, and proved its claim. It also lost a playful part and pushed the main button down. Both are now warnings in the entry that caused it.
+
+Not taken: linking only to the makers' own sites instead of the owner's copy of Open UI. The owner chose the copy, so that the addresses stay. We link, and we store nothing.

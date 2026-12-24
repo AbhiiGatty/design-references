@@ -1,6 +1,6 @@
 # One line, before and after
 
-**Job:** explain, prove. **Feels:** exact, confident. **Moves:** by hand, or once.
+**Job:** explain, prove. **Feels:** exact. **Moves:** by hand, or once.
 **In one line:** show the service as a single edge. On one side the thing as it came, on the other side the same thing done.
 
 ## What you see
@@ -22,7 +22,7 @@ The work changes how something looks: cleaning, repair, restoring, retouching, s
 - The pair is made up. Label a drawing as a drawing.
 
 ## Laptop and phone
-- **Phone (seen):** full width, the edge starts in the middle, both sides named beside their own side.
+- **Phone (seen):** full width, the edge starts in the middle, both sides named beside their own side. The page must still scroll: the edge is dragged by its handle or sideways only, and a swipe up on the picture moves the page. That last part is our advice.
 - **Laptop (not seen):** our advice is a wide frame with a real detail at the edge, not two small pictures side by side.
 
 ## Time
@@ -44,7 +44,7 @@ Three far-apart answers: a carpet cleaner's edge is the head of the machine. A t
 ## Card: yes or no
 1. **Stop.** With the edge at rest, can a stranger say what was done?
 2. **Stop.** Is it the same thing, at the same size, on both sides? Or two rivals doing the same job, both named fairly?
-3. **Stop, if a hand moves it.** Does it work with a finger, a mouse and the arrow keys?
+3. **Stop, if a hand moves it.** Does it work with a finger, a mouse and the arrow keys, while a swipe up on the picture still scrolls the page?
 4. Does each name leave when its side is gone, and does the handle stay inside the frame?
 5. Could you tell the trade from the edge alone?
 

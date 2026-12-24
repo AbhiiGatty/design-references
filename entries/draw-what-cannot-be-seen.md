@@ -6,7 +6,7 @@
 ## What you see
 - **Works, Nike (an app).** How hard was the run? Each number gets a name and a plain line about the body. Four is like a slow jog, when you are able to talk. Nine is almost worn out, with no talking. Nobody can see effort, but everybody knows what talking feels like.
 - **Works for the idea, District (an app).** Why do some cinema seats cost more? One drawing answers. Sound waves reach the marked seats. Then the sound goes and a cone of sight covers the same seats. At the end both reasons stand together. But it lies over the seat map for about 12 s, dark blue on black.
-- **Half works, Ample (a brand film).** A drawn living room slowly turns from cool to warm light. Nothing else changes. You feel warmth. But the change is so soft, and has no words, that many would miss it.
+- **Half works, Ample (a brand film).** A drawn living room slowly turns from cool to warm light. Nothing else in it changes. For a business about warm homes, that is the right thing to show. But the change is so soft, and has no words, that many would miss it.
 - **Fails, Finma (an app).** To show that data stays private, a list of payments shrinks into a phone that becomes a padlock. The lock is almost black on black. And a lock says "safe". It does not say why.
 
 ## Why it works
@@ -51,7 +51,7 @@ Three far-apart answers: a piano tuner draws two strings, their waves out of ste
 1. **Stop.** Does the drawing show the cause, and not only a sign such as a lock, a leaf or a glow?
 2. **Stop.** Is it true, and called a drawing or an example where it is one?
 3. Does each step add one reason to the same drawing?
-4. Can it be read at arm's length on a phone in daylight?
+4. At 390 px wide, can every word in and beside the drawing be read, with a contrast of at least 4.5 to 1?
 5. If it has sound: does it wait for a press, and is the point clear in silence?
 
 ## Look closer

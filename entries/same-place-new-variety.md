@@ -1,7 +1,7 @@
 # Same place, new variety
 
 **Job:** show a product, choose. **Feels:** calm, playful. **Moves:** small, by hand.
-**In one line:** every variety stands in the same place, in the same pose. Only what is different changes, and each one brings its own small world.
+**In one line:** every variety stands in the same place, in the same pose. Only what is different changes. A small world behind each one is an extra, not a must.
 
 ## What you see
 - **Works, Onest (a brand film).** The name of a drink stands still while colors slide up behind it, one for each flavor. Each flavor has one light and one dark tone, so the letters stay easy to read each time. The edge between two flavors is clean. Nothing fades into mud.
@@ -17,7 +17,7 @@ Eyes compare best when they do not have to move. If the pose, the light and the 
 You sell a few close things: flavors, scents, woods, blends, room types, colors of one bag. About three to eight. You can show all of them in the same pose.
 
 ## Do not use it when
-- There are many. Use `whole-stock-closer`.
+- There are nine or more. Use `whole-stock-closer`.
 - People must weigh facts, such as size against price. A plain table is better.
 - The choice changes something the buyer owns, such as a window or a letter. Use `choice-shows-its-result`.
 
@@ -29,23 +29,24 @@ You sell a few close things: flavors, scents, woods, blends, room types, colors 
 Change in 0.25 to 0.4 s, only when someone asks. A loop decides for people how long they may read. These limits are our advice.
 
 ## Less movement
-Swap at once, without the slide.
+No slide. A short fade may stay.
 
 ## Weight
-Light. Two tones for each variety and one picture each, all cut the same way. Load the neighbors early, so that nothing arrives grey.
+Light. One picture for each variety, all cut the same way. Load the neighbors early, so that nothing arrives grey.
 
 ## Make it yours
 1. Photograph every variety from one marked spot, with one light.
-2. What is each one made of, or where does it come from? That is its world.
-3. Take one light and one dark tone from the thing itself, not from a palette.
+2. Name the one thing that differs: the filling, the wood, the view. Show that, and hold the rest.
+3. Only if it helps people tell them apart: what is each one made of, or where does it come from? Put that behind it.
+4. For two to four varieties, a light and a dark tone from the thing itself can help too. Never a color set for each of eight. The leading color of the site keeps its job: button, link, chosen.
 
 Three far-apart answers: a soap maker puts the plant behind each bar. A guitar maker shows one body in four woods, with the tree. A guesthouse shows each room from the same corner, in its own morning light.
 
 ## Card: yes or no
 1. **Stop.** Flip quickly between two. Do the product, the name, the price and the button stay in place?
-2. **Stop.** Are the words easy to read on every pair of tones? Measure all of them.
+2. **Stop.** Are the words easy to read on every ground they stand on? Measure all of them.
 3. Are the names of all varieties visible, and can you press any of them?
-4. Cover the name. Does the world behind still hint at which one it is?
+4. Cover the name. Can you still see what is different, and do button and chosen mark keep one color throughout?
 5. Does it wait for the visitor, with no loop?
 
 ## Look closer

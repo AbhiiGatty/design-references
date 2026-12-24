@@ -42,7 +42,7 @@ Nothing extra. A lane is a box with `overflow: hidden`. The words get their own 
 Three far-apart answers: a crane hire lets the hook come down the empty right side. An aquarium shop lets the fish swim behind the price card. A tailor lets the tape run along the edge of the page.
 
 ## Card: yes or no
-1. **Stop.** Pause the page ten times, in the scroll and in the loop. Can every word be read each time?
+1. **Stop.** Pause the page ten times, in the scroll and in the loop. Leave out lines that pass under a solid header or bar. Can every other word be read each time?
 2. **Stop.** Is the text easy to read on the palest and on the darkest moment behind it?
 3. Do sticky bars and floating buttons leave the last line free?
 4. Is all this still true at 320 px and with large text?
@@ -51,4 +51,4 @@ Three far-apart answers: a crane hire lets the hook come down the empty right si
 ## Look closer
 - Demo, ours. Save it, then open it in a browser: [nothing-crosses-the-words.html](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/nothing-crosses-the-words.html)
 - Sites and recordings, only if the words are not enough: [sources/nothing-crosses-the-words.md](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/sources/nothing-crosses-the-words.md)
-- **Goes with:** `words-never-wait`, which is about time. This entry is about place.
+- **Goes with:** `offer-first`, which is about time. This entry is about place.

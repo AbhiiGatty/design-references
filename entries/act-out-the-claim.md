@@ -1,6 +1,6 @@
 # Act out the claim
 
-**Job:** explain, first screen. **Feels:** exact, sure. **Moves:** one short scene, once.
+**Job:** explain, first screen. **Feels:** exact. **Moves:** one short scene, once.
 **In one line:** the movement does exactly what the sentence says, with the thing itself: what comes in, the work, what goes out. Then it rests on the result.
 
 ## What you see

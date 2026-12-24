@@ -26,10 +26,10 @@ There are about three to seven options, their order means something, and some pe
 - **Laptop (not seen):** our advice is the same list, not wider than a line of text. Side by side, the open one would push the others around.
 
 ## Time
-0.2 to 0.28 s. The old one closes while the new one opens, as one movement.
+Open in 280 to 320 ms, close in about 220 ms. The old one closes while the new one opens. These are the playbook's times for things that open. The app above is quicker.
 
 ## Less movement
-Open and close at once.
+No sliding. A short fade may stay.
 
 ## Weight
 Nothing to speak of. Real radio buttons, so the arrow keys work without extra code. Keep the help equally tall for each option, so the page below holds still.
@@ -43,7 +43,7 @@ Three far-apart answers: a swimming school asks what you can already do. A piano
 
 ## Card: yes or no
 1. **Stop.** Can you read every name before you press anything?
-2. **Stop.** Is the option chosen for you the safe one, and not the dear one?
+2. **Stop.** Is the option chosen for you the safe one, and not the expensive one?
 3. Without color, can you see which one is open?
 4. Go through all of them. Do the button and the page below stay still?
 5. Does each help line say whom it is for or what happens, in one sentence?

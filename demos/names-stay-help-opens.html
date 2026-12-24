@@ -13,7 +13,7 @@
   h1 + p { margin: 8px 0 14px; }
   fieldset { padding: 0; border: 0; }
   legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 14px; align-items: center; min-height: 54px; padding: 12px 18px; background: #fff; cursor: pointer; }
+  label { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 14px; align-items: center; min-height: 54px; padding: 12px 18px; background: #fff; cursor: pointer; }
   label:first-of-type, label:has(:checked) + label { border-radius: 14px 14px 0 0; }
   label:last-of-type, label:has(+ label :checked) { border-radius: 0 0 14px 14px; }
   label:first-of-type:has(+ label :checked), label:has(:checked) + label:last-of-type { border-radius: 14px; }
@@ -26,6 +26,7 @@
   input { width: 24px; height: 24px; margin: 0; accent-color: #222; }
   .help { grid-column: 2; display: none; min-height: calc(3em + 2px); padding-top: 2px; }
   label:has(:checked) .help { display: block; }
+  .gone { position: absolute; inset: calc(100% - 12px) 0 auto; padding: 2px 18px 12px 56px; border-radius: 0 0 14px 14px; background: #fff; }
   button { width: 100%; min-height: 52px; margin-top: 16px; padding: 8px 20px; border: 0; border-radius: 26px; background: #222; color: #fff; font: inherit; font-weight: 600; }
   button:active { background: #000; }
   button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
@@ -47,20 +48,29 @@
 <script>
   const rows = [...document.querySelectorAll("label")], less = matchMedia("(prefers-reduced-motion: reduce)");
   const places = () => rows.map((row) => row.offsetTop);
-  let before = places();
+  let before = places(), old = rows[0];
   document.querySelector("fieldset").addEventListener("change", (e) => {
     const after = places(), chosen = e.target.closest("label"), help = chosen.querySelector(".help");
-    const time = { duration: 240, easing: "cubic-bezier(.2, .8, .2, 1)" };
+    const time = { duration: 300, easing: "cubic-bezier(.2, .8, .2, 1)" };
     help.animate({ opacity: [0, 1] }, time);
     if (!less.matches) {
       // Each row starts where it was, then slides to its new place. The chosen one unrolls.
       rows.forEach((row, i) => {
-        row.getAnimations().forEach((old) => old.cancel());
+        row.getAnimations().forEach((run) => run.cancel());
         if (before[i] !== after[i]) row.animate({ transform: [`translateY(${before[i] - after[i]}px)`, "none"] }, time);
       });
+      // The old help closes a little faster than the new one opens.
+      document.querySelector(".gone")?.remove();
+      const gone = document.createElement("span");
+      gone.className = "gone";
+      gone.ariaHidden = "true";
+      gone.textContent = old.querySelector(".help").textContent;
+      old.append(gone);
+      gone.animate({ clipPath: ["inset(0)", "inset(0 0 100% 0)"], opacity: [1, .4] }, { ...time, duration: 220, fill: "forwards" }).onfinish = () => gone.remove();
       chosen.animate({ clipPath: [`inset(0 0 ${help.offsetHeight}px round 14px)`, "inset(0 round 14px)"] }, time);
     }
     before = after;
+    old = chosen;
   });
   addEventListener("resize", () => { before = places(); });
 </script>

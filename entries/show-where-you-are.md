@@ -44,7 +44,7 @@ Three far-apart answers: a roofer uses the house itself, filled from the beams t
 1. **Stop.** Jump to the middle of the page. Can a stranger name the place they are in, without scrolling?
 2. Can they read the names of the other parts before going there, and press one to go?
 3. Can they see about how much is left?
-4. Is the main button on the screen at every stop, with no words hidden behind it?
+4. Is the main button on the screen at every stop, with no words hidden behind it? Lines that pass under a solid bar do not count.
 5. Do all the names fit at 320 px, or does the row clearly show that it goes on?
 
 ## Look closer

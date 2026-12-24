@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo: one hand draws everything</title>
 <!-- Our own demo with a made-up chimney sweep. Plain and grey on purpose: take the idea, not the look.
-     One line weight (4), one light (from the left, so the right side is grey), one solid accent.
-     The accent is only on the thing that matters: the nest, the brush, the fire. The house is one drawing, used three times. -->
+     One line weight (4), one light (from the left, so the right side is grey), one middle grey as highlight.
+     The highlight is only on the thing that matters, the nest, the brush, the fire, and never on a button. The house is one drawing, used three times. -->
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { font: 1rem/1.5 system-ui, sans-serif; color: #2a2a2a; background: #f0f0f0; }
@@ -17,7 +17,7 @@
   :focus-visible { outline: 3px solid #2a2a2a; outline-offset: 3px; }
   ol { list-style: none; padding: 0; display: grid; gap: 32px 0; }
   svg { display: block; width: 100%; height: auto; fill: none; stroke: #2a2a2a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-  .white { fill: #fff; } .shade { fill: #d2d2d2; stroke: none; } .accent { fill: #2a2a2a; }
+  .white { fill: #fff; } .shade { fill: #d2d2d2; stroke: none; } .mark { fill: #8f8f8f; }
   h2 { font-size: 1.2rem; margin-top: 14px; }
   li p { max-width: 30ch; }
   @media (min-width: 720px) { ol { grid-template-columns: repeat(3, 1fr); } li > :not(svg) { padding: 0 24px 0 6%; } }
@@ -39,7 +39,7 @@
     <li>
       <svg viewBox="0 0 300 300" role="img" aria-label="A house cut open. A bird’s nest blocks the top of the chimney">
         <use href="#house"/>
-        <path class="white" d="M136 20a8 10 0 0 1 16 0v8h-16zM150 20a8 10 0 0 1 16 0v8h-16z"/><path class="accent" d="M122 20Q150 32 178 20Q174 44 150 44T122 20Z"/><path d="M118 28l-8-4M182 28l8-4M124 38l-9 3M176 38l9 3"/>
+        <path class="white" d="M136 20a8 10 0 0 1 16 0v8h-16zM150 20a8 10 0 0 1 16 0v8h-16z"/><path class="mark" d="M122 20Q150 32 178 20Q174 44 150 44T122 20Z"/><path d="M118 28l-8-4M182 28l8-4M124 38l-9 3M176 38l9 3"/>
         <path d="M116 284h68M126 276h48"/>
       </svg>
       <h2>1. We look up</h2><p>A nest or old soot stops the smoke. A small camera finds it.</p>
@@ -48,14 +48,14 @@
       <svg viewBox="0 0 300 300" role="img" aria-label="The same house. A round brush on a long rod is pushed up the chimney">
         <use href="#house"/>
         <path d="M150 122V262Q150 282 128 284"/>
-        <path class="accent" d="M137 104Q150 90 163 104V122Q150 132 137 122Z"/>
+        <path class="mark" d="M137 104Q150 90 163 104V122Q150 132 137 122Z"/>
       </svg>
       <h2>2. We sweep from below</h2><p>The brush goes up from the hearth, so nobody walks on your roof.</p>
     </li>
     <li>
       <svg viewBox="0 0 300 300" role="img" aria-label="The same house. A fire burns in the hearth and smoke leaves the chimney">
         <use href="#house"/>
-        <path class="accent" d="M150 238C154 252 170 256 168 270C167 280 158 282 150 282S133 280 132 270C131 262 139 260 140 250C145 254 149 248 150 238Z"/>
+        <path class="mark" d="M150 238C154 252 170 256 168 270C167 280 158 282 150 282S133 280 132 270C131 262 139 260 140 250C145 254 149 248 150 238Z"/>
         <path d="M116 286h68M150 26C138 18 162 12 150 3"/>
       </svg>
       <h2>3. You light it</h2><p>We stay for the first fire and watch the smoke go up.</p>

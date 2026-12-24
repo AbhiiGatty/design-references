@@ -1,6 +1,6 @@
 # The button says what will happen
 
-**Job:** choose, price, ask. **Feels:** exact, sure. **Moves:** only the words change.
+**Job:** choose, price, ask. **Feels:** exact. **Moves:** only the words change.
 **In one line:** the main button names what happens now, with the chosen thing, the count or the total in it.
 
 ## What you see

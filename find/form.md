@@ -1,6 +1,6 @@
 # Forms and questions: 29 recordings
 
-Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [confirm](confirm.md).
 
 - **Spoil Me**, app 0230. Button names the next question, old answers stay as rows, likely prices and pictures are offered. In `one-question-one-frame`.
   [picture, 130 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Spoil%20Me/shots/0230-spoil-me-really-really-want/image-0.png) · [video, 2.8 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Spoil%20Me/shots/0230-spoil-me-really-really-want/video.mp4)
