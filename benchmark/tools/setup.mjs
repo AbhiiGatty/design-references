@@ -19,7 +19,7 @@ if (library && !existsSync(join(skill, "references/references.md"))) {
   writeFileSync(join(skill, "references/references.md"), page);
   put("SKILL.md", "## Between two sections", lines.match(/---\n\n(## Ideas[^]*?)\n\n---/)[1] + "\n\n");
   put("references/02-identity.md", "4. Show the owner two or three", lines.match(/^4\. Write down.*$/m)[0] + "\n5. ");
-  put("references/10-reviews.md", "## The 15 criteria", lines.match(/^Then go through the ten.*$/m)[0] + "\n\n");
+  put("references/10-reviews.md", "## The 15 criteria", lines.match(/^Then go through the questions.*$/m)[0] + "\n\n");
   const path = join(skill, "references/02-identity.md");
   writeFileSync(path, read(path).replace("5. 4. Show", "5. Show"));
 }
