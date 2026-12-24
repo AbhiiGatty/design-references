@@ -4,9 +4,10 @@
 **In one line:** show the service as a single edge. On one side the thing as it came, on the other side the same thing done.
 
 ## What you see
-- **Works, Evervault.** A payment card crosses a thin upright line. What has passed the line is turned into code signs. Input, action and result are on the screen together.
-- **Works, Dub.** Two real product screens lie in one frame. A handle with the word Slide moves the edge between them. Tabs above change the topic on both sides at once, in about 0.1 s (measured).
-- **Fails, Evervault again.** The cards pass about 7 s apart (measured), and for about 2 s there is only a line and nothing to compare. The loop has no visible stop.
+- **Works, Apple iPad mini.** A line drawing with a pencil standing on it. The pencil turns like a clock hand. What it has passed is in full color, what lies ahead is still lines. It takes about 2.8 s and ends on the finished picture. The tool of the trade is the edge.
+- **Works for the idea, Evervault.** A payment card crosses a thin upright line. The part beyond the line has turned into small letters and signs. Plain, line and secret are on the screen together. It runs alone, so no hand can stop it at the best moment.
+- **Works for two rivals, Dub.** Two products do the same job in one frame. A handle with the word Slide moves the edge between them. Tabs above change the topic on both sides at once, in about 0.1 s (measured).
+- **Fails, Evervault again.** A new card comes about every 7.5 s. For about 5 s of each round no card is on the line, so there is nothing to compare.
 - **Fails, Dub again.** The two names stay on top even when one side is fully covered, so a name can stand over the wrong picture. At the ends half the handle leaves the frame.
 
 ## Why it works
@@ -16,7 +17,7 @@ A comparison in two places asks for memory. A comparison along one edge asks onl
 The work changes how something looks: cleaning, repair, restoring, retouching, sorting, translating, planting. You have a true pair, or an honest drawing.
 
 ## Do not use it when
-- The change cannot be seen, such as advice or insurance. Use words.
+- The change cannot be seen, such as sound, advice or safety. Use `draw-what-cannot-be-seen`.
 - The two pictures differ in light, angle or size. Then the photo does the work and not the service.
 - The pair is made up. Label a drawing as a drawing.
 
@@ -38,18 +39,16 @@ Light. Two pictures, or two drawings, in one place. Clip the top one with `clip-
 2. Show one honest detail on both sides, the same stain or the same crack.
 3. Put a fact at the edge if you have one, such as the time it takes.
 
+Three far-apart answers: a carpet cleaner's edge is the head of the machine. A translator's edge is a fold in the letter. A gardener's edge is the string that marks the row.
+
 ## Card: yes or no
-1. With the edge in the middle, can a stranger say what was done?
-2. Is it the same thing, at the same size, on both sides?
-3. Does it work with a finger, a mouse and the arrow keys?
-4. Does each name leave when its side is gone?
+1. **Stop.** With the edge at rest, can a stranger say what was done?
+2. **Stop.** Is it the same thing, at the same size, on both sides? Or two rivals doing the same job, both named fairly?
+3. **Stop, if a hand moves it.** Does it work with a finger, a mouse and the arrow keys?
+4. Does each name leave when its side is gone, and does the handle stay inside the frame?
 5. Could you tell the trade from the edge alone?
 
-Four or more yes: keep it. No to 2: do not publish it.
-
 ## Look closer
-- Demo, ours: [one-line-changes-it.html](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/one-line-changes-it.html)
-- Sites: [evervault.com](https://evervault.com), [dub.co](https://dub.co). They may have changed since.
-- Recordings, only if the words are not enough: [Evervault](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Evervault/appsites/019-evervault-card-scan-animation/video.mp4) (site 019, 4.8 MB), [Dub](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Dub/appsites/018-dub-slide-to-compare-interaction/video.mp4) (site 018, 1.6 MB)
-
-**Goes with:** [offer-first](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/entries/offer-first.md) when it is the proof on the first screen.
+- Demo, ours. Save it, then open it in a browser: [one-line-changes-it.html](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/one-line-changes-it.html)
+- Sites and recordings, only if the words are not enough: [sources/one-line-changes-it.md](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/sources/one-line-changes-it.md)
+- **Goes with:** `offer-first` when it is the proof on the first screen.

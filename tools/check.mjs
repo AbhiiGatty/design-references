@@ -7,7 +7,13 @@ const base = "https://raw.githubusercontent.com/AbhiiGatty/design-references/mai
 const index = JSON.parse(read("index.json")), ids = index.entries.map((e) => e.id);
 if (statSync(join(root, "index.json")).size > 60_000) say("index.json", "over 60 KB");
 if (new Set(ids).size !== ids.length) say("index.json", "an id is there twice");
-for (const e of index.entries) for (const key of ["id", "idea", "job", "feels", "moves", "have", "sign", "not"]) if (e[key] === undefined || e[key] === "") say("index.json", `${e.id} has no ${key}`);
+for (const e of index.entries) for (const key of ["id", "idea", "job", "feels", "moves", "have", "sign", "not", "unlike"]) if (e[key] === undefined || e[key] === "") say("index.json", `${e.id} has no ${key}`);
+for (const e of index.entries) {
+  for (const j of e.job) if (!index.words.job.includes(j)) say("index.json", `${e.id}: "${j}" is not in the job list`);
+  for (const f of e.feels) if (!index.words.feels.includes(f)) say("index.json", `${e.id}: "${f}" is not in the feels list`);
+  for (const folder of ["demos", "sources"]) if (!existsSync(join(root, folder, e.id + (folder === "demos" ? ".html" : ".md")))) say("index.json", `${e.id} has nothing in ${folder}`);
+}
+for (const file of readdirSync(join(root, "demos"))) if (file.endsWith(".html") && statSync(join(root, "demos", file)).size > 7_000) say(file, "the demo is over 7 KB");
 const parts = ["## What you see", "## Why it works", "## Use it when", "## Do not use it when", "## Laptop and phone", "## Time", "## Less movement", "## Weight", "## Make it yours", "## Card: yes or no", "## Look closer"];
 for (const file of readdirSync(join(root, "entries"))) {
   const id = file.replace(/\.md$/, ""), text = read("entries/" + file);
@@ -16,6 +22,9 @@ for (const file of readdirSync(join(root, "entries"))) {
   let last = -1;
   for (const part of parts) { const at = text.indexOf(part); if (at < 0) say(file, `has no "${part}"`); else if (at < last) say(file, `"${part}" is out of order`); last = Math.max(at, last); }
   if (!/\*\*Fails/.test(text)) say(file, "shows nothing that fails");
+  if (!/\*\*Stop/.test(text)) say(file, "has no Stop question");
+  if (text.includes(fork)) say(file, "links to a recording. That belongs in sources/");
+  for (const [, other] of text.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)) if (!ids.includes(other) && !/^(clip-path|will-change|scroll-snap|aria-|view-transition|prefers-|content-|object-|background-|stroke-|scroll-|offset-|font-|min-|max-|grid-|animation-|requestIdle)/.test(other)) say(file, `names "${other}", which is not an entry`);
 }
 for (const id of ids) if (!existsSync(join(root, `entries/${id}.md`))) say("index.json", `${id} has no file`);
 const files = execFileSync("git", ["-C", root, "ls-files", "-co", "--exclude-standard"], { encoding: "utf8" }).trim().split("\n").filter((f) => existsSync(join(root, f)));
@@ -27,7 +36,7 @@ for (const file of files) {
   if (!/\.(md|html|json|mjs|tsv)$/.test(file) || file.startsWith("benchmark/results")) continue;
   const text = read(file);
   if (/[\u2014]/.test(text)) say(file, "has an em dash");
-  if (/^(entries|demos)\//.test(file) || file === "index.json") if (/\bkni(fe|ves)\b|sharpen|\bblades?\b|whetstone|scissors/i.test(text)) say(file, "names the benchmark's trade, which would make the benchmark unfair");
+  if (/^(entries|demos|sources)\//.test(file) || file === "index.json") if (/\bkni(fe|ves)\b|sharpen|\bblades?\b|whetstone|scissors/i.test(text)) say(file, "names the benchmark's trade, which would make the benchmark unfair");
   for (const [url] of text.matchAll(/https:\/\/raw\.githubusercontent\.com\/AbhiiGatty\/[^\s)"'`<>]+/g)) links.add(file + " " + url);
 }
 if (size > 25_000_000) say("the repository", "is over 25 MB");

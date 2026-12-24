@@ -8,16 +8,16 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
-  main { min-height: 100svh; max-width: 1100px; margin: auto; padding: 24px; display: grid; gap: 24px; align-content: center; }
-  h1 { font-size: clamp(2.2rem, 8vw, 4.5rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+  main { min-height: 100svh; max-width: 1100px; margin: auto; padding: 16px 24px; display: grid; gap: 24px; align-content: center; }
+  h1 { font-size: clamp(2rem, min(8vw, 13svh), 4.5rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
   p { margin: 14px 0 20px; max-width: 34ch; }
   a, button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; font: inherit; }
   a { background: #222; color: #fff; text-decoration: none; }
   button { border: 1px solid #777; background: none; color: inherit; }
   :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
-  .proof { position: relative; height: min(46svh, 420px); overflow: hidden; }
+  .proof { --h: min(46svh, 420px); position: relative; height: var(--h); min-height: 300px; overflow: hidden; }
   .proof > * { position: absolute; left: 50%; }
-  .brolly { width: 34px; height: 170px; margin-left: -17px; top: 44px; border-radius: 17px 17px 8px 8px; background: linear-gradient(90deg, #555, #888 45%, #555); }
+  .brolly { width: 34px; height: 170px; margin-left: -17px; bottom: 90px; border-radius: 17px 17px 8px 8px; background: linear-gradient(90deg, #555, #888 45%, #555); }
   .brolly::before { content: ""; position: absolute; left: 11px; top: -22px; width: 12px; height: 26px; border-radius: 6px 6px 0 0; background: #333; }
   .shirt { width: 230px; height: 210px; margin-left: -115px; bottom: 0; background: #fff; border-radius: 4px 4px 60px 60px / 4px 4px 34px 34px; border-top: 16px solid #ddd; }
   .shirt::after { content: ""; position: absolute; inset: 0 10px 14px; border: 2px dashed #bbb; border-top: 0; border-radius: 0 0 52px 52px / 0 0 28px 28px; }
@@ -25,11 +25,10 @@
   @media (prefers-reduced-motion: no-preference) {
     .brolly { animation-name: into-pocket; animation-duration: 1.5s; animation-timing-function: cubic-bezier(.5, 0, .15, 1); animation-fill-mode: backwards; }
     .again .brolly { animation-name: into-pocket-again; }
-    @keyframes into-pocket { from { transform: translate(64px, 0) rotate(30deg); } 45% { transform: translate(0, -10px); } }
-    @keyframes into-pocket-again { from { transform: translate(64px, 0) rotate(30deg); } 45% { transform: translate(0, -10px); } }
+    @keyframes into-pocket { from { transform: translate(60px, -110px) rotate(26deg); } 45% { transform: translate(0, -122px); } }
+    @keyframes into-pocket-again { from { transform: translate(60px, -110px) rotate(26deg); } 45% { transform: translate(0, -122px); } }
   }
-  .brolly { transform: translateY(calc(min(46svh, 420px) - 330px)); }
-  @media (min-width: 760px) { main { grid-template-columns: 1.2fr 1fr; align-items: center; } .proof { height: 420px; } }
+  @media (min-width: 760px) { main { grid-template-columns: 1.2fr 1fr; align-items: center; } .proof { --h: 420px; } }
 </style>
 <main>
   <div>

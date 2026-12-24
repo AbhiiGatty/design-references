@@ -1,0 +1,34 @@
+# References: ideas when you build, eyes when you judge
+
+A small public library of ideas from websites, apps and brand films. Each entry shows what works beside what fails, says when not to use it, and ends with questions you can answer by looking. Nothing is installed. You read one index and at most three entries over the internet.
+
+**Index:** https://raw.githubusercontent.com/AbhiiGatty/design-references/main/index.json
+
+It gives ideas. It holds no rules and no style. The rules here, the owner's words and the site's own idea always win.
+
+## Look
+| When | Do |
+| --- | --- |
+| **Building.** Once, in step 2, after the site's idea is on paper and before the pages are built | 1. Write the hardest thing for a visitor to understand, believe or choose here. 2. Sketch your own answer from the trade's own objects. 3. Read the index. 4. Open one to three entries for the whole site |
+| **Judging.** After the first pictures of the real page, and again in step 10 | Read `judge.md`, named in the index. Match what you see with the `sign` lines, open the entry that fits and answer its card |
+| **Stuck.** The owner says it looks like every other site, or a part does not explain itself | The same as judging, for that part only |
+
+## Don't look
+- For a menu, dialog, loader, button or fold. [components.md](components.md) has them ready.
+- For a line between two sections. Leave it plain, or read [section-transitions.md](section-transitions.md) if the owner asked.
+- For each section in turn. That makes a sample book.
+- When the page is a list, a price or a policy and already works.
+
+## Use one well
+1. **Take the thinking, never the look.** Close the entry and say the idea in one sentence about this business. If the sentence would fit another trade, think again.
+2. **Answer "Make it yours" with real things from this trade.** The demo is grey and plain so that nothing in it is worth copying.
+3. **One idea leads.** The others stay quiet. The same object comes back through the site with the same meaning.
+4. **Build it as light as the entry says**, then run `smooth.mjs`. Our limits here still hold.
+5. **Answer the card from pictures you took.** A no to a question marked Stop comes first.
+6. Write in `DESIGN.md`: the hardest thing, the entry, and what you changed to make it this site's own. If you used none, write that. It is a good answer too.
+
+## No internet
+Try once. No answer, or an empty list: carry on without it and write "references not read" in `docs/playbook.md`. Never guess what an entry says.
+
+## Done when
+You can say what each idea explains here, its card has no open Stop, and with the name hidden nobody could guess which entry you read.

@@ -10,7 +10,7 @@
   body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
   main { max-width: 440px; margin: auto; padding: 40px 24px; }
   h1 { font-size: 2rem; line-height: 1.1; }
-  .table { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; min-height: 148px; margin: 24px 0; padding: 20px; border-radius: 16px; background: #fff; }
+  .table { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; margin: 24px 0; padding: 20px; border-radius: 16px; background: #fff; }
   .chair { position: relative; height: 96px; }
   .chair svg { position: absolute; inset: 0; width: 96px; height: 96px; fill: none; stroke: #222; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
   .chair .full { fill: #222; opacity: 0; transition: opacity .3s; }
@@ -18,7 +18,12 @@
   [data-state="wait"] .empty { animation-name: rock; animation-duration: 1.4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; transform-origin: 50% 100%; }
   @keyframes rock { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
   @media (prefers-reduced-motion: reduce) { .chair .empty { animation: none !important; } }
+  /* Every message lies in the same cell, so the tallest one holds the space from the start. */
+  .says { display: grid; }
+  .says > * { grid-area: 1 / 1; visibility: hidden; }
+  [data-state="rest"] .rest, [data-state="wait"] .wait, [data-state="done"] .done, [data-state="fail"] .fail { visibility: visible; }
   strong { display: block; font-size: 1.125rem; }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; }
   button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #222; color: #fff; font: inherit; }
   button + button { background: none; color: inherit; box-shadow: inset 0 0 0 1px #777; }
   button[aria-disabled="true"] { opacity: .55; }
@@ -31,24 +36,33 @@
       <svg class="empty" viewBox="0 0 96 96"><path d="M28 10v76M28 54h38v32M28 14c14-4 14 26 0 26"/></svg>
       <svg class="full" viewBox="0 0 96 96"><path d="M28 10v76M28 54h38v32M28 14c14-4 14 26 0 26"/></svg>
     </div>
-    <p role="status"><strong>8 in the evening</strong><span>Not booked yet.</span></p>
+    <div class="says" role="status">
+      <p class="rest"><strong>8 in the evening</strong>Not booked yet.</p>
+      <p class="wait"><strong>Asking the kitchen</strong>This can take a few seconds.</p>
+      <p class="done"><strong>Your table is booked</strong>8 in the evening, for two.</p>
+      <p class="fail"><strong>We couldn’t reach the kitchen</strong>Nothing is booked. Press Book it again.</p>
+    </div>
   </div>
-  <button type="button" data-ends="done">Book it</button>
-  <button type="button" data-ends="fail">Try a failure</button>
+  <div class="do">
+    <button type="button" data-ends="done">Book it</button>
+    <button type="button" data-ends="fail">Try a failure</button>
+  </div>
 </main>
 <script>
-  const box = document.querySelector(".table"), [big, small] = box.querySelectorAll("strong, span"), buttons = document.querySelectorAll("button");
-  const say = (state, title, text) => { box.dataset.state = state; big.textContent = title; small.textContent = text; };
-  buttons.forEach((button) => button.addEventListener("click", () => {
-    if (box.dataset.state === "wait") return;
+  const box = document.querySelector(".table"), buttons = document.querySelectorAll("button");
+  let busy = false;
+  // A real page asks its server here. This one takes 2.6 s so that you can see the wait. Never add a wait on purpose.
+  const ask = (ends) => new Promise((done) => setTimeout(() => done(ends), 2600));
+  buttons.forEach((button) => button.addEventListener("click", async () => {
+    if (busy) return;
+    busy = true;
     buttons.forEach((b) => b.setAttribute("aria-disabled", "true"));
-    say("wait", "Asking the kitchen", "This can take a few seconds.");
-    // A real page waits for the real answer here. Never add a wait like this one.
-    setTimeout(() => {
-      buttons.forEach((b) => b.removeAttribute("aria-disabled"));
-      if (button.dataset.ends === "done") say("done", "Your table is booked", "8 in the evening, for two.");
-      else say("rest", "We couldn’t reach the kitchen", "Nothing is booked. Press Book it again.");
-    }, 2600);
+    // A quick answer needs no waiting sign, so it comes only after 0.4 s.
+    const later = setTimeout(() => { box.dataset.state = "wait"; }, 400);
+    box.dataset.state = await ask(button.dataset.ends);
+    clearTimeout(later);
+    buttons.forEach((b) => b.removeAttribute("aria-disabled"));
+    busy = false;
   }));
 </script>
 </html>

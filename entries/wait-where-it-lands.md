@@ -4,10 +4,12 @@
 **In one line:** show the waiting in the exact place and size of the result, with one true word beside it. Then turn it into the result.
 
 ## What you see
-- **Works, Uncommon.** Boxes, labels and heading stay. Soft shapes appear inside each box and become clear one by one, about 0.4 s each. Nothing jumps, and each finished box is a small sign of progress.
+- **Works, Bevel (an app).** The page stands there in its final shape: a drawn battery without a level, and real labels with a dash where each number will be. Then the numbers take the place of the dashes. No false zero is shown.
+- **Half works, Uncommon.** The boxes keep their place and size. Soft shapes appear inside and become clear one by one, about 0.4 s each, so each finished box is a small sign of progress. But the old pictures leave first, and the boxes are empty for a moment.
 - **Works, Teamtailor (a brand film).** The two brackets of the logo turn slowly as a waiting sign. Beside them a status word changes in about 0.35 s (measured).
 - **Half works, Super Random.** A spinner stands exactly where the new picture will appear, and the choices stay visible. But the old picture is taken away first, so for about 2 s (measured) there is nothing to look at.
-- **Fails, Collins.** The old view fades before the new one is ready. The area is empty in the middle of the change.
+- **Fails, Must (an app).** While the page loads it shows zero reviews. People read a wrong fact.
+- **Fails, Smallcase (an app).** About thirteen seconds of jokes, with no sign of progress and no end in sight.
 
 ## Why it works
 The visitor learns where to look before there is something to see. Because the space is already held, nothing moves when the answer comes. The word turns "is it broken?" into "it is still checking".
@@ -36,18 +38,18 @@ Nothing to speak of. One element, `opacity` and `transform`. Do not animate blur
 ## Make it yours
 1. Name what is truly happening, in the words of the trade: "Looking for a free table", "Weighing your box".
 2. Use a part of your own mark or tool as the sign.
-3. Decide the end first. The button becomes the receipt, the empty chair becomes the booked chair.
+3. Decide the end first. What does this place look like when the answer is yes, and when it is no?
+
+Three far-apart answers: a restaurant shows the empty chair, then the taken one. A courier shows the blank line on the label, then the address. A clinic shows the day in its calendar, then a ring round it.
 
 ## Card: yes or no
-1. Does the waiting stand where the result will be?
-2. Does the page keep its height from start to end?
-3. Is every status word true?
-4. Do old results stay, a little faded, until new ones are ready?
-5. If it fails, does the same place say so, and what to do next?
-
-Five yes: keep it. No to 3 or 5: fix it before anything else.
+1. **Stop.** Is every status word and every number true, with a blank and never a zero for what is not known?
+2. **Stop.** Make it fail. Does the same place say so, and what to do next?
+3. Does the waiting stand where the result will be, on the screen?
+4. Does the page keep its height from start to end, at 320 px too?
+5. Do old results stay, a little faded, until new ones are ready?
 
 ## Look closer
-- Demo, ours: [wait-where-it-lands.html](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/wait-where-it-lands.html)
-- Sites: [unc.mn](https://unc.mn), [superrandom.studio](https://superrandom.studio), [wearecollins.com](https://wearecollins.com). They may have changed since.
-- Recordings, only if the words are not enough: [Uncommon](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Uncommon/appsites/044-uncommon-image-generating-blur-animation/video.mp4) (site 044, 0.5 MB), [Super Random Studio](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Super%20Random%20Studio/appsites/015-super-random-studio-venn-diagram-swipe-to-generate-interaction/video.mp4) (site 015, 0.4 MB), [Collins](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Collins/appsites/011-collins-tab-icon-animation/video.mp4) (site 011, 1.2 MB), [Teamtailor](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Teamtailor/motion/153-teamtailor/video.mp4) (film 153, 0.7 MB)
+- Demo, ours. Save it, then open it in a browser: [wait-where-it-lands.html](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/wait-where-it-lands.html)
+- Sites and recordings, only if the words are not enough: [sources/wait-where-it-lands.md](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/sources/wait-where-it-lands.md)
+- **Goes with:** `confirm-where-the-hand-is` for the moment after.
