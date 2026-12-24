@@ -1,5 +1,18 @@
 {
-  "version": 0,
-  "updated": "2026-12-24",
-  "entries": []
+  "what": "Ideas for websites and their movement, each with what works, what fails and a card to judge with. Read this file, then one to three entries.",
+  "address": "https://raw.githubusercontent.com/AbhiiGatty/design-references/main/entries/{id}.md",
+  "demo": "https://raw.githubusercontent.com/AbhiiGatty/design-references/main/demos/{id}.html",
+  "judging": "https://raw.githubusercontent.com/AbhiiGatty/design-references/main/judge.md",
+  "building": [
+    "First write one sentence: what is the hardest thing for a visitor to understand, believe or choose here? No hard thing, no entry: build it plain.",
+    "Find lines whose job fits. Keep the ones where you truly have what 'have' names. Prefer the lowest 'moves' that does the job.",
+    "Open one to three entries for the whole site, not for each section. Take the idea and answer 'Make it yours' with this trade's own objects. Never take the demo's look.",
+    "Offline or no answer after one try: carry on without the library and say so."
+  ],
+  "words": { "moves": "0 still, 1 small or by hand, 2 one short scene, 3 a big scene. A site needs at most one 3.", "sign": "what you see on a page that needs this entry" },
+  "entries": [
+    { "id": "offer-first", "idea": "The words, price and button are ready in the first frame. One thing beside them moves to prove the claim, then stops.", "job": ["first screen"], "feels": "calm, sure", "moves": 1, "have": "an object, tool or result that can show the claim", "sign": "At 0.3 s the headline or button is missing, or everything fades in", "not": "The movement could sit on any site" },
+    { "id": "one-line-changes-it", "idea": "Show the service as one edge: before on one side, after on the other, moved by hand.", "job": ["explain", "prove"], "feels": "exact, confident", "moves": 1, "have": "a true pair of pictures, or an honest drawing of one thing in two states", "sign": "The page says 'we make it better' and never shows the difference", "not": "The change cannot be seen, such as advice" },
+    { "id": "wait-where-it-lands", "idea": "Show the waiting in the place and size of the result, with one true word, then turn it into the result.", "job": ["wait", "confirm"], "feels": "honest, steady", "moves": 1, "have": "a form, search or booking that takes over half a second", "sign": "A spinner in the middle of nowhere, a jump when the answer comes, or a thank-you far from the button", "not": "The answer is ready at once" }
+  ]
 }
