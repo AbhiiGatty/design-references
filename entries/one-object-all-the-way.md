@@ -26,7 +26,7 @@ You have three to five steps that happen to one thing: a tooth, a coat, a roof, 
 - The steps do not replace the main button. Keep it in the first screen.
 
 ## Time
-The visitor sets the pace, by a press or by scroll. Each change takes 0.2 to 0.3 s. That is our advice. Never run the steps on a timer.
+The visitor sets the pace, by a press or by scroll. Each change takes 0.2 to 0.3 s. That is our advice. Never run the steps on a timer. If they wait for a press, someone who only scrolls must still see the finished state.
 
 ## Less movement
 The same steps, with no travel. A short fade may stay.

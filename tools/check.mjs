@@ -40,13 +40,19 @@ for (const file of files) {
   for (const [url] of text.matchAll(/https:\/\/raw\.githubusercontent\.com\/AbhiiGatty\/[^\s)"'`<>]+/g)) links.add(file + " " + url);
 }
 if (size > 25_000_000) say("the repository", "is over 25 MB");
+const ask = {};
 for (const line of links) {
   const [file, url] = line.split(" ");
   if (/[{]/.test(url)) continue;
   if (url.startsWith(base) && !existsSync(join(root, url.slice(base.length)))) say(file, "links to nothing: " + url);
   if (!url.startsWith(base) && !url.startsWith(fork)) say(file, "links to a recording at another commit: " + url);
-  if (process.argv.includes("--online") && url.length > fork.length && url.startsWith(fork)) { const r = await fetch(url, { method: "HEAD" }).catch(() => null); if (!r?.ok) say(file, `answers ${r?.status ?? "nothing"}: ` + url); }
+  if (process.argv.includes("--online") && url.length > fork.length && url.startsWith(fork)) (ask[url] ??= []).push(file);
 }
+// Sixteen at a time, each address once.
+const queue = Object.keys(ask);
+await Promise.all(Array.from({ length: 16 }, async () => {
+  for (let url; (url = queue.pop());) { let r; for (let tries = 0; tries < 3 && !r?.ok; tries++) r = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(15000) }).catch(() => null); if (!r?.ok) say(ask[url][0], `answers ${r?.status ?? "nothing"}: ` + url); }
+}));
 console.log(`${ids.length} entries, index ${statSync(join(root, "index.json")).size} bytes, all files ${Math.round(size / 1000)} KB, ${links.size} links`);
 for (const line of bad) console.log("LOOK  " + line);
 if (bad.length) process.exitCode = 1; else console.log("ok");

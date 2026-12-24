@@ -1,0 +1,23 @@
+
+Speed of http://localhost:4206
+390px phone, computer slowed 4 times, no saved files
+
+ok    First view                         344.1  limit 500 KB
+ok    Whole page after scrolling           394  limit 1500 KB
+ok    Scripts                               21  limit 100 KB
+ok    Largest picture                      109  limit 200 KB print.webp
+ok    Main thing shown                     284  limit 2500 ms DIV cut-print
+ok    Things that jump                       0  limit 0.1 
+ok    Page frozen while loading              0  limit 200 ms
+ok    Slowest frames while scrolling        18  limit 20 ms (usual 17ms, 601 frames)
+LOOK  Loaded twice                    mark.svg
+
+Heaviest files
+     109 KB  http://localhost:4206/assets/print.webp
+    49.9 KB  http://localhost:4206/assets/bench.webp?v=c1eb43b6af
+    44.1 KB  http://localhost:4206/
+    40.2 KB  http://localhost:4206/assets/knife.webp?v=e9531e0b82
+    34.4 KB  http://localhost:4206/assets/fonts/rosario.woff2
+    31.6 KB  http://localhost:4206/assets/fonts/piazzolla.woff2
+
+NOT CHECKED  Real phones, real mobile networks, heat and battery, and pages nobody asked about.

@@ -48,3 +48,6 @@ Not taken: linking only to the makers' own sites instead of the owner's copy of 
 | 24 sentences said a little too much: "nothing else changes" when the view also drifts, "no names" when some show inside | Corrected with their wording |
 | Two demos failed one of their own Stop questions, one had no button to judge, and some main buttons did nothing | Fixed and tested again |
 | With less movement on, three "Show again" buttons did nothing | They are hidden then |
+
+## Round 4: the benchmark
+Two builds with the library lost to two without it. Our own drawing advice had made them flat. We changed it, added `real-as-you-can-hold-it`, and won the second run. [Run 1](../benchmark/results/2026-12-24-run-1/README.md), [run 2](../benchmark/results/2026-12-24-run-2/README.md).

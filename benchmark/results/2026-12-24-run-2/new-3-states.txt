@@ -1,0 +1,10 @@
+
+15 kinds of controls on http://localhost:4205 at 390px. Pictures: <folder>
+
+[high] Keyboard focus looks the same as before
+  - link “Ask for a box”
+
+[medium] Nothing answers a pointer or a press
+  - link “Ask for a box”
+
+NOT CHECKED  Whether a state feels like what it means, loading, empty, success and error messages, touch, and controls that appear later. Use --open for a menu or a pop-up.

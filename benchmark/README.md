@@ -8,6 +8,14 @@ Does a new version of the website playbook make better websites? Run this after 
 - One run can be luck. Build at least twice with each version and report every run, not only the average.
 - If the new version does not win, say so plainly, find out why, change it and run again. Never change the brief, the judges or the scores.
 
+## Results so far
+| Run | Old | New | Frame work | Result |
+| --- | --- | --- | --- | --- |
+| [1](results/2026-12-24-run-1/README.md) | v1.13.0: 80.2 and 79.3 | v1.15.0 and the first library: 77.9 and 74.0 | new is lighter | **The new version lost.** Our advice made its drawings flat |
+| [2](results/2026-12-24-run-2/README.md) | the same sites: 74.2 and 74.0 | v1.15.0 and the changed library: 82.8 and 79.4 | new is lighter on average | **The new version won.** 15 of 16 pairs |
+
+Scores of different runs do not compare. Judges score against what lies beside them.
+
 ## The files
 | File | What it is |
 | --- | --- |
@@ -34,7 +42,7 @@ Does a new version of the website playbook make better websites? Run this after 
    node tools/measure.mjs --playbook <new version> --out <folder> --only frames   A=... B=...
    ```
    Run `frames` with nothing else on the computer. The sites take turns.
-5. **Start at least three fresh judges** with `judge-prompt.md`. Each gets the letters in another order. Keep the key where they cannot see it.
+5. **Start at least three fresh judges** with `judge-prompt.md`. Each gets the letters in another order. Keep the key where they cannot see it. Copy the pictures into each judge's folder. Links to them were missed.
 6. **Add up** with `node tools/score.mjs <key.json> <judge files>`. Save the key, the judges' files, the numbers and the pictures in `results/<date>-<old>-<new>/`.
 7. **Look at the pictures yourself**, side by side, before you believe the scores.
 

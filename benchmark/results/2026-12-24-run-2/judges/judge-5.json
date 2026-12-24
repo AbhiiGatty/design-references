@@ -1,0 +1,203 @@
+{
+ "sites": {
+  "A": {
+   "principles": [
+    8,
+    8,
+    8,
+    8,
+    7,
+    8,
+    8,
+    8,
+    8,
+    9,
+    8,
+    8,
+    9,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Sturdy slab-like headings with a clear sans; no text under 14px; at 320px with doubled text nothing is clipped, though the header button wraps and swells.",
+    "One left edge from logo to footer at 1440; no page overflow at 390 or 320; the form column leaves a wide empty strip beside it.",
+    "Cool stone blue, near-black and one oxblood accent; measured text passes 4.5:1 except the disabled minus sign at 4.25.",
+    "Errors say what to do ('This looks short. Add the street, the town and the postcode.'); the send button repeats '3 blades, 42 cr'.",
+    "The edge story fills several dark screens with much empty space on desktop, and the form starts about 5,500px down.",
+    "First screen gives the claim, the service, the price and three plain facts; the header button steps aside while the form is in view.",
+    "Blade, paper and shadows line up closely; the small stepper buttons sit tight against the field edges.",
+    "Claim, edge, test, post, form, questions follow the visitor's worries; focus goes to the first wrong field and then to the result.",
+    "Steppers are 46 by 48, icons turn red when counted, focus rings are clear; the header button being absent at first may surprise.",
+    "The stone and strop travel along the blade as you scroll; with reduced motion every state still shows and nothing runs.",
+    "One kitchen knife is already counted, the box total stays in view on desktop, and wrong entries keep the rest of the form.",
+    "One main action throughout; the promise is repeated in the facts under the hero and again beside the paper test.",
+    "The blade drawn in depth, with grain, burr and bevel, is the best drawing of the four; torn and cut paper sit side by side.",
+    "Long accented name, 20 knives and 320px all hold; more than 20 gives a note to write to Ines.",
+    "Labelled fields, marked errors, skip link, Escape returns focus to the opener for menu and dialog; passed step text is dimmed.",
+    "'Written, but not sent yet' with the full email shown; privacy page matches what the form does; no invented reviews."
+   ],
+   "craft": [
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "generic": 2,
+   "best": "Scrolling the dark section: a stone runs along a blade drawn in depth, the folded edge becomes a rough burr, the strop polishes it, and it slices newspaper.",
+   "worst": "After that high point the form is ordinary: small flat knife icons in a dark strip, and a long empty dark run between steps, above all on a phone."
+  },
+  "B": {
+   "principles": [
+    8,
+    7,
+    7,
+    8,
+    7,
+    8,
+    6,
+    7,
+    8,
+    7,
+    8,
+    7,
+    7,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Same strong heading weight throughout and readable body text; the scale note in the edge section is only 13px.",
+    "Clean columns and a You/Ines zigzag on desktop; at 320px with doubled text the page overflows by 3px.",
+    "Sage, near-black, mustard and brown each mark a section, but the full mustard form is loud for a calm trade.",
+    "Errors are direct ('That email looks unfinished. It needs an @ and an ending'); the submit button does not repeat count or price.",
+    "The packing tray on desktop is a tall, mostly empty panel; the form sits last, about 6,800px down.",
+    "The magnified end view in the first screen shows the problem at once; 'Ask for a box' is always in the header.",
+    "While leaving, the yellow stone is sliced off by an invisible straight edge of its drawing; the reflection also ends abruptly.",
+    "Questions come before the form and the order is sound; after sending, the result appears under the still-open form.",
+    "48px steppers with clear borders, disabled greys and focus rings; nothing important looks like a plain label.",
+    "Scroll changes fold to stone to burr to strop and works with reduced motion; the stone treats one side while the text says each side.",
+    "One knife is counted at the start and the total updates; the finished form and its result both stay on the page.",
+    "The tools row repeats the edge story just told, and the promise is said twice in neighbouring blocks.",
+    "Good steel in the hero, but the stone, strop and newspaper are flat icon-like drawings beside it; repair has no icon.",
+    "Long name, 20 knives and touch all work; the long name is cut in its narrow desktop field.",
+    "Labelled controls, marked errors in white boxes with an icon, Escape returns focus; no measured text below 4.5:1.",
+    "'Not sent yet. One more press.' plus what happens after sending; the privacy page names what is still unknown about the host."
+   ],
+   "craft": [
+    7,
+    8,
+    8,
+    7,
+    7
+   ],
+   "generic": 4,
+   "best": "The first screen: a round window shows the folded edge from its end, tied by a line to the exact spot on the blade.",
+   "worst": "In the edge section the leaving stone is visibly chopped by a straight invisible line, which looks like a fault on a site about exact work."
+  },
+  "C": {
+   "principles": [
+    8,
+    7,
+    8,
+    8,
+    8,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    7,
+    8,
+    9
+   ],
+   "evidence": [
+    "Large, tight, characterful serif headings with a humanist sans; clear steps in size and nothing under 14px.",
+    "Edges align and slanted sheets give rhythm; at 320px with doubled text the page overflows to 340 and headings run off.",
+    "Yellow is kept for actions and blade guards on pale paper and sage; errors have an icon, a border and a tint.",
+    "Buttons name the next thing ('Next: see the burr', 'Ask for a box for 2 blades'); errors explain the repair.",
+    "The shortest page of the four; the form starts about 3,600px down and the edge story fits one panel.",
+    "The claim is clear, but at 1440 the navigation is hidden behind two lines, and the first screen has no plain 'sharpening by post'.",
+    "Paper cut, shadows and wood are finely finished; a repair tag floats away from its knife when 14 blades are packed.",
+    "Edge, post, person, promise, form, questions; an empty box sends focus to the first blade count, then to each wrong field.",
+    "52 by 50 yellow plus buttons are obvious, the current step is a filled yellow row; the edge steps are easy to scroll past.",
+    "The knife slices a newspaper once on load, and each press moves the stone or strop; reduced motion shows the cut paper at rest.",
+    "Box starts empty, so one more step, but the running lines, discount hint and total sit beside the form.",
+    "Short sections and one accent; the closing panel repeats the main action once.",
+    "Realistic knife, wet stone, strop and five small step pictures all belong together; knives appear in yellow guards in the box.",
+    "Fine at 390 and with long names, but doubled text at 320 clips the heading, and many blades shrink to tiny marks.",
+    "Steps are real radio buttons, fields labelled, errors marked, Escape returns focus to the opener.",
+    "'One step left: send it to Ines' says it is not sent and lists every price line; privacy page is plain and true."
+   ],
+   "craft": [
+    8,
+    8,
+    8,
+    8,
+    9
+   ],
+   "generic": 3,
+   "best": "Filling the box: each knife drops in wearing a yellow guard, a repair gets a tag, and the label and price are fixed to the wooden frame.",
+   "worst": "The edge lesson waits for a press, so a visitor who only scrolls sees just the dull blade and misses the stone, burr and strop pictures."
+  },
+  "D": {
+   "principles": [
+    8,
+    8,
+    7,
+    8,
+    7,
+    8,
+    6,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Big round sans headings are friendly and readable, but less particular to this trade than the others' lettering.",
+    "Steady left edge and clear two-column form; no overflow at 390, 320 or with doubled text, where the header simply wraps.",
+    "Quiet sage with leather brown for action; the green stones nearly sink into the green ground in the edge section.",
+    "First-person words feel like Ines: 'I pay the post both ways'; errors are specific and kind.",
+    "The hero gives the knife real room; the edge section is long with wide blank areas on desktop.",
+    "'Goes out dull. Comes back sharp.' with who, what and price; the glass picture at rest needs its caption to be understood.",
+    "At the dull end on desktop the glass covers its own caption, and the 'Water stone' line and label run over the stone.",
+    "Edge, promise, post, form, questions; empty submit goes to the first plus button and success goes to its heading.",
+    "The glass has arrows, works by drag and keys; counted steppers fill brown; targets are 44 by 48.",
+    "Scroll reshapes the blade and the glass answers directly; reduced motion keeps all states with nothing running.",
+    "Total and button stay beside the blades on desktop, but the button then sits above the unfilled address fields.",
+    "Calm, few devices, one action; little is repeated.",
+    "The cut-through box and guards explain safety well, but stones, strop and grey-line newspaper are plain shapes.",
+    "20 blades become 'and 15 more', long names fit, small screens and doubled text hold.",
+    "The glass is a real slider that speaks 'Half done...'; labels, errors and Escape all work.",
+    "'Your request is written, but not sent' and 'it is gone when you leave the page'; privacy page agrees."
+   ],
+   "craft": [
+    7,
+    8,
+    8,
+    8,
+    8
+   ],
+   "generic": 4,
+   "best": "Dragging the glass along the hero knife from a bright folded edge to a clean straight one: before and after in one move.",
+   "worst": "On desktop, moving that glass to the dull end puts it over the very caption that explains what you are looking at."
+  }
+ },
+ "ranking": [
+  "A",
+  "C",
+  "D",
+  "B"
+ ],
+ "why": "A shows the whole repair, from fold to stone to burr to strop to newspaper, on one richly drawn blade that changes simply by scrolling, so nobody can miss what Ines does. C has an equally handsome hero and a better box to fill, but its lesson stays on the dull blade until someone presses a button, and its desktop navigation is hidden."
+}
