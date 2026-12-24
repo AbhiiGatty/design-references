@@ -9,7 +9,7 @@ You judge several websites that were built from one brief. You are strict and fa
 - The brief: `<BRIEF>`.
 - For each letter: a running site at the address in `<LIST>`, and pictures in `<PICTURES>/<letter>/`.
 - The tests: `<PRINCIPLES>` (the 16 principles).
-- Do not open the source folders, search for other information about these sites, or guess who made them.
+- Judge what a visitor sees. Do not open the source folders, `DESIGN.md` or the downloadable kit, search for other information about these sites, or guess who made them.
 
 For each site:
 1. Look at every picture first. Then use the site in a real browser with Playwright (Chromium is installed): scroll it at 390 by 844 and 1440 by 900 and take pictures while it moves, use the main action by touch and by keyboard, fill in the form wrongly and rightly, and switch on reduced motion.

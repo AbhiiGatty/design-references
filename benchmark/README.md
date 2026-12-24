@@ -14,14 +14,19 @@ Does a new version of the website playbook make better websites? Run this after 
 | [brief.md](brief.md) | The business. It never changes. Agents get only the part below the line |
 | [build-prompt.md](build-prompt.md) | The exact words for a building agent |
 | [judge-prompt.md](judge-prompt.md) | The exact words for a judge |
+| [tools/setup.mjs](tools/setup.mjs) | Makes the folder for one building agent |
 | [tools/measure.mjs](tools/measure.mjs) | Pictures, audit, states, speed and work for each frame |
 | [tools/score.mjs](tools/score.mjs) | Puts the judges' letters back to versions and adds up |
 | [results/](results) | One folder for each run, with scores and small pictures |
 
 ## How to run it
-1. **Fix the two versions** by tag, not by branch. Put each one in a folder with a name that says nothing, such as `p1` and `p2`.
-2. **Make a folder for each site** with a copy of that version's `skills/apply/starter` and a new git repository. Give each its own port.
-3. **Start one fresh agent for each site** with `build-prompt.md`. Same model, same effort, all at the same time. They must not see each other's folders, this repository's results, or the word benchmark.
+1. **Fix the two versions** by tag, not by branch.
+2. **Make a folder for each site.** Give it a name that says nothing, such as `a` or `b`. It gets the playbook without its history, the brief, a site with the plain starter, and `task.md`:
+   ```sh
+   node tools/setup.mjs --playbook <clone of website-playbook> --tag v1.15.0 --to <folder>/a --port 4201 --chrome <path to Chrome>
+   ```
+   Add `--with <this repository>` when the playbook does not hold the references page yet, and `--branch <name>` when the library is not merged.
+3. **Start one fresh agent for each site** with the sentence the script prints. Same model, same effort, all at the same time. They must not see each other's folders or this repository's results.
 4. **When all are finished**, build each site, serve it, and measure all of them with one playbook's tools, so one ruler measures everything:
    ```sh
    node tools/measure.mjs --playbook <new version> --out <folder> --only pictures A=http://localhost:4201 B=http://localhost:4202
