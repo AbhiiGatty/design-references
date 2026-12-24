@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: a number gets a verdict</title>
+<!-- Our own demo with a made-up bicycle workshop. Plain and grey on purpose: take the idea, not the look.
+     Every number has a verdict in words, a limit or last time's figure, and the picture that suits its kind:
+     a scale for wear, real spokes for a count, true heights for a thickness. Nothing moves. Nothing needs a hover. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1100px; margin: auto; padding: clamp(20px, 5svh, 48px) 24px; }
+  h1 { font-size: clamp(1.9rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; max-width: 18ch; text-wrap: balance; }
+  main > p { margin: 10px 0 28px; max-width: 52ch; }
+  .all { display: grid; gap: 16px; }
+  article { display: flex; flex-direction: column; padding: 22px; background: #fff; border-radius: 12px; }
+  h2 { font-size: 1rem; font-weight: 500; }
+  .number { font-size: 2.8rem; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+  .verdict { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+  svg { display: block; width: 100%; height: 170px; margin: 16px 0; font: 13px system-ui, sans-serif; fill: #222; }
+  small { font-size: .9rem; color: #555; margin-top: auto; }
+  a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 0 22px; border-radius: 24px; background: #222; color: #fff; text-decoration: none; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 800px) { .all { grid-template-columns: repeat(3, 1fr); } }
+</style>
+<main>
+  <h1>Your bicycle is safe to ride. One part is due.</h1>
+  <p>Checked on 4 May by Noor, at Third Gear. The last check was on 6 November.</p>
+  <div class="all">
+    <article>
+      <h2>Chain wear</h2>
+      <p class="number">0.3%</p>
+      <p class="verdict">Fine. Ride on.</p>
+      <svg viewBox="0 32 260 130" role="img" aria-label="Scale from 0 to 1 percent. Our limit is 0.5. Last time 0.2, now 0.3">
+        <path fill="#d9d9d9" d="M10 70h120v34H10z"/><path fill="none" stroke="#999" d="M130.5 70.5h119v33h-119z"/>
+        <path d="M129 56h3v62h-3z"/><text x="138" y="62">our limit, 0.5</text>
+        <circle cx="58" cy="87" r="7" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="82" cy="87" r="9"/>
+        <text x="58" y="126" text-anchor="end">last time</text><text x="76" y="126" font-weight="700">now</text>
+        <text x="10" y="150">0%</text><text x="250" y="150" text-anchor="end">1%</text>
+      </svg>
+      <small>At 0.5% we change it, before it wears out the gears.</small>
+    </article>
+    <article>
+      <h2>Spokes, back wheel</h2>
+      <p class="number">31 of 32</p>
+      <p class="verdict">One was loose. We tightened it.</p>
+      <svg id="wheel" viewBox="0 0 260 170" role="img" aria-label="A wheel with 32 spokes. One of them is marked"></svg>
+      <small>Last time all 32 were tight. We look at this wheel again in fall.</small>
+    </article>
+    <article>
+      <h2>Brake pad, front</h2>
+      <p class="number">1.5 mm</p>
+      <p class="verdict">Change it this month.</p>
+      <svg viewBox="0 0 260 170" role="img" aria-label="Three pads drawn to one scale. New 4 millimeters, last time 2.5, now 1.5. The limit is 1">
+        <path fill="#d9d9d9" d="M10 20h64v120H10zM98 65h64v75H98z"/><path d="M186 95h64v45h-64z"/>
+        <path stroke="#222" stroke-width="2" stroke-dasharray="5 4" d="M4 110h178"/><path stroke="#fff" stroke-width="2" stroke-dasharray="5 4" d="M187 110h62"/>
+        <text x="42" y="14" text-anchor="middle">4</text><text x="130" y="58" text-anchor="middle">2.5</text><text x="218" y="88" text-anchor="middle" font-weight="700">1.5</text>
+        <text x="42" y="130" text-anchor="middle">limit, 1</text>
+        <text x="42" y="160" text-anchor="middle">new</text><text x="130" y="160" text-anchor="middle">last time</text><text x="218" y="160" text-anchor="middle" font-weight="700">now</text>
+      </svg>
+      <small>Below 1 mm the metal touches the wheel. A new pair is $28, fitted.</small>
+    </article>
+  </div>
+  <a href="#book">Book new pads, $28</a>
+</main>
+<script>
+  // 32 real spokes, drawn by counting. The loose one is number 5.
+  let lines = '<circle cx="130" cy="85" r="78" fill="none" stroke="#222" stroke-width="5"/>';
+  for (let i = 0; i < 32; i++) {
+    const a = i / 32 * 2 * Math.PI, x = Math.sin(a), y = -Math.cos(a), loose = i === 4;
+    lines += `<path stroke="${loose ? "#222" : "#aaa"}" stroke-width="${loose ? 6 : 2}" d="M${130 + x * 9} ${85 + y * 9}L${130 + x * 75} ${85 + y * 75}"/>`;
+  }
+  document.querySelector("#wheel").innerHTML = lines + '<circle cx="130" cy="85" r="9"/><text x="210" y="20">this one</text>';
+</script>
+</html>

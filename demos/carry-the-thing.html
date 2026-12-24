@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: carry the chosen thing</title>
+<!-- Our own demo with a made-up kite maker. Plain and grey on purpose: take the idea, not the look.
+     The pressed kite flies to its details and back to its own place. The words are ready before it lands. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1000px; margin: auto; padding: 32px 24px; }
+  h1, h2 { font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  main > p { margin: 10px 0 24px; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 14px; padding: 0; list-style: none; }
+  button, a { font: inherit; color: inherit; }
+  li button { display: block; width: 100%; padding: 14px; border: 0; border-radius: 16px; background: #fff; text-align: left; }
+  li button:hover { background: #f8f8f8; }
+  li svg { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 10px; }
+  li strong, li span { display: block; }
+  svg { fill: #ccc; stroke: #222; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .away { visibility: hidden; }
+  dialog { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: none; color: inherit; }
+  dialog::backdrop { background: none; }
+  .in { position: relative; display: grid; gap: 16px 48px; align-content: center; justify-content: center; min-height: 100%; padding: 24px; background: #eee; }
+  .stage { width: min(46svh, 100%, 420px); aspect-ratio: 1; margin: auto; }
+  .stage svg { display: block; width: 100%; height: 100%; transform-origin: 0 0; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 14px 0 20px; }
+  dd { margin: 0; }
+  .do { display: flex; flex-wrap: wrap; gap: 10px; }
+  .do > * { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #222; border-radius: 24px; background: none; text-decoration: none; }
+  .do a { background: #222; color: #fff; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 700px) { .in { grid-template-columns: minmax(0, 420px) minmax(0, 320px); align-items: center; } .stage { width: min(70svh, 100%); } }
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="k0" viewBox="0 0 120 120"><path d="M60 6 92 42 60 92 28 42Z"/><path fill="none" d="M60 6V92M28 42H92M60 92c-14 8 14 14 0 24"/></symbol>
+  <symbol id="k1" viewBox="0 0 120 120"><path d="M60 18 116 78 78 70 60 88 42 70 4 78Z"/><path fill="none" d="M60 18V88M60 88 54 112M60 88 66 112"/></symbol>
+  <symbol id="k2" viewBox="0 0 120 120"><path d="M28 22 70 12 94 28 52 38ZM28 76 70 66 94 82 52 92Z"/><path d="M28 22V46L52 62V38ZM52 38V62L94 52V28ZM28 76V94L52 110V92ZM52 92V110L94 100V82Z"/><path fill="none" d="M28 46V76M52 62V92M94 52V82"/></symbol>
+  <symbol id="k3" viewBox="0 0 120 120"><circle cx="60" cy="46" r="36"/><circle cx="60" cy="46" r="14" fill="#fff"/><path fill="none" d="M34 71 26 112M60 82V114M86 71 94 112"/></symbol>
+</svg>
+<main>
+  <h1>Four kites, sewn by hand</h1>
+  <p>Press one to see it close.</p>
+  <ul></ul>
+</main>
+<dialog aria-labelledby="name"><div class="in">
+  <div class="stage"><svg aria-hidden="true"><use/></svg></div>
+  <div class="words"><h2 id="name" tabindex="-1"></h2><dl></dl>
+    <div class="do"><a href="#order">Order this kite</a><button type="button">Back to all four</button></div></div>
+</div></dialog>
+<script>
+  const kites = [["Diamond", 28, "Light", "From 5 years"], ["Swallow", 44, "Light to fresh", "From 9 years"], ["Box", 52, "Fresh to strong", "From 12 years"], ["Moon", 36, "Light", "From 6 years"]];
+  const $ = (s) => document.querySelector(s), box = $("dialog"), stage = $(".stage"), big = stage.firstElementChild, list = $("ul"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  list.innerHTML = kites.map(([name, price], i) => `<li><button type="button"><svg aria-hidden="true"><use href="#k${i}"/></svg><strong>${name}</strong><span>${price} crowns</span></button></li>`).join("");
+  let small, moves = [], leaving;
+  // Escape pressed twice must not leave the page.
+  const leave = () => { if (!leaving) { leaving = true; history.back(); } };
+  // The same drawing, measured in both places. Only transform and opacity change.
+  const flight = () => {
+    const a = small.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    return calm.matches ? { opacity: [0, 1] } : { transform: [`translate(${a.x - b.x}px, ${a.y - b.y}px) scale(${a.width / b.width})`, "none"] };
+  };
+  const open = (i) => {
+    const [name, price, wind, age] = kites[i];
+    leaving = false;
+    small = list.children[i].querySelector("svg");
+    big.firstElementChild.setAttribute("href", "#k" + i);
+    $("#name").textContent = name;
+    $("dl").innerHTML = `<dt>Price<dd>${price} crowns<dt>Wind<dd>${wind}<dt>Age<dd>${age}`;
+    box.showModal();
+    $("#name").focus();
+    const slow = { duration: 380, easing: "cubic-bezier(.22, .75, .18, 1)", fill: "both" };
+    moves = [big.animate(flight(), slow), $(".words").animate({ opacity: [0, 1] }, { duration: 160, fill: "both" }), $(".in").animate({ backgroundColor: ["#eee0", "#eee"] }, { duration: 160, fill: "both" })];
+    small.classList.add("away");
+  };
+  // Closing plays the same flight backward, faster, from wherever the kite is now.
+  const shut = async () => {
+    if (!box.open) return;
+    moves[0].effect.setKeyframes(flight());
+    moves.forEach((m) => { m.updatePlaybackRate(-1.6); m.play(); });
+    await Promise.all(moves.map((m) => m.finished)).catch(() => {});
+    box.close();
+  };
+  box.addEventListener("close", () => {
+    moves.forEach((m) => m.cancel());
+    small.classList.remove("away");
+    small.parentElement.focus();
+    if (history.state) leave();
+  });
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const i = [...list.children].indexOf(b.parentElement);
+    history.pushState({ kite: i }, "");
+    open(i);
+  });
+  // The browser's Back does the same as the button.
+  addEventListener("popstate", () => (history.state?.kite >= 0 ? box.open || open(history.state.kite) : shut()));
+  box.addEventListener("cancel", (e) => { e.preventDefault(); leave(); });
+  $(".do button").addEventListener("click", leave);
+  history.replaceState(null, "");
+</script>
+</html>

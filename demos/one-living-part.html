@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: one living part</title>
+<!-- Our own demo with a made-up guide for bird walks. Plain and grey on purpose: take the idea, not the look.
+     Everything holds still, as people must on this walk. Only the bird looks round, twice, and rests after 4 s. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #e9e9e9; }
+  main { position: relative; min-height: max(100svh, 600px); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+  .words { width: 100%; max-width: 1120px; margin: 0 auto; padding: clamp(32px, 9svh, 96px) 24px 0; }
+  h1 { max-width: 11em; font-size: clamp(2.25rem, min(9vw, 13svh), 5rem); line-height: 1.03; letter-spacing: -.03em; text-wrap: balance; }
+  p { margin: 14px 0 20px; max-width: 32ch; }
+  a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; background: #222; color: #fff; text-decoration: none; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  .marsh { position: relative; align-self: end; height: clamp(250px, 48svh, 430px); margin-top: 16px; }
+  .marsh > * { position: absolute; bottom: 0; }
+  .far { inset: auto 0 0; height: 30%; background: #d6d6d6; border-top: 1px solid #bbb; }
+  .reeds { right: 0; width: auto; height: 84%; fill: none; stroke: #8d8d8d; stroke-width: 3; stroke-linecap: round; }
+  .bird { right: max(9vw, calc(50vw - 480px)); width: auto; height: 100%; }
+  .bird .head { transform-box: view-box; transform-origin: 76px 62px; }
+  .bird .lid { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* A bird turns its head quickly and then waits. The rests are longer than the turns. */
+    .head { animation-name: look; animation-duration: 4s; animation-timing-function: ease-in-out; }
+    .lid { animation-name: blink; animation-duration: 4s; animation-timing-function: step-end; }
+    @keyframes look {
+      0%, 22% { transform: none; } 25%, 48% { transform: rotate(-16deg) translateY(-2px); }
+      51%, 76% { transform: scaleX(-1); } 79%, 100% { transform: none; }
+    }
+    @keyframes blink { 0% { opacity: 0; } 36% { opacity: 1; } 39% { opacity: 0; } 62% { opacity: 1; } 65% { opacity: 0; } }
+  }
+</style>
+<main>
+  <div class="words">
+    <h1>Stand still. They will come.</h1>
+    <p>Bird walks at first light. Six people, two hours, no talking. 15 crowns, with tea.</p>
+    <a href="#sunday">Join on Sunday at 5:40</a>
+  </div>
+  <div class="marsh" role="img" aria-label="A small bird sits on a post in the reeds and looks round">
+    <div class="far"></div>
+    <svg class="reeds" viewBox="0 0 640 210"><path d="M30 210q4-60-8-96M58 210q-2-80 14-128M92 210q2-50-10-84M150 210q0-90 16-150M182 210q-2-60-16-104M236 210q4-60-6-110M270 210q-2-90 16-140M330 210q2-50-10-88M560 210q0-90 14-150M590 210q-4-60-18-108M622 210q2-80 14-130"/><path stroke-width="11" d="M72 82l3-24M166 60l4-26M286 70l4-26M574 60l3-26"/></svg>
+    <svg class="bird" viewBox="0 0 150 250">
+      <path d="M62 138h30v112H62z" fill="#777"/><path d="M58 132h38v8H58z" fill="#555"/>
+      <path d="M72 118v15M83 118v15" stroke="#222" stroke-width="3"/>
+      <path d="M58 64c-8 32 0 58 22 58 14 0 22-6 30-14l30 14-22-32c-6-14-12-22-24-28z" fill="#444"/>
+      <path d="M82 84c18 2 26 12 34 26-16 4-32-6-34-26z" fill="#222"/>
+      <path d="M59 76c-4 18 0 34 10 42 6-14 4-32-10-42z" fill="#bbb"/>
+      <g class="head"><path d="M56 56L38 62l18 6z" fill="#222"/><circle cx="76" cy="58" r="22" fill="#444"/><circle cx="68" cy="54" r="4.5" fill="#fff"/><circle cx="67" cy="54" r="2.4" fill="#111"/><circle class="lid" cx="68" cy="54" r="5" fill="#444"/></g>
+    </svg>
+  </div>
+</main>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: play has a door</title>
+<!-- Our own demo with a made-up lampshade maker. Plain and grey on purpose: take the idea, not the look.
+     The fact is written in words. Turning the shade is extra, starts with a named button and ends with one. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1000px; margin: auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  h1 { font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+  .say p { margin: 14px 0 18px; max-width: 38ch; }
+  .play { padding: 20px; border-radius: 16px; background: #fff; }
+  .lamp { --turn: 0; width: min(100%, 260px); margin: auto; }
+  .shade { height: 160px; overflow: hidden; background: #e4e4e4; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+  /* The cloth is 720 px round and drawn twice, so it can turn once without an end. */
+  .cloth { display: block; width: 1440px; height: 160px; margin-left: calc(50% - 360px); transform: translateX(calc(var(--turn) * -2px)); transition: transform .4s cubic-bezier(.3, .7, .1, 1); }
+  .on .cloth { transition: none; }
+  .stand { width: 8px; height: 56px; margin: auto; background: #444; }
+  .foot { width: 104px; height: 12px; margin: auto; border-radius: 8px 8px 0 0; background: #444; }
+  /* Both states lie in one cell, so nothing jumps when the door opens. */
+  .door { display: grid; margin-top: 18px; }
+  .door > * { grid-area: 1 / 1; }
+  .shut { justify-self: center; align-self: center; }
+  .open { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; visibility: hidden; }
+  .on .open { visibility: visible; } .on .shut { visibility: hidden; }
+  button, .say a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; border: 1px solid #222; font: inherit; }
+  button { background: none; color: inherit; }
+  .say a { background: #222; color: #fff; text-decoration: none; }
+  input { flex: 1 1 180px; min-width: 0; height: 48px; margin: 0; accent-color: #222; touch-action: pan-y; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .cloth { transition: none; } }
+  @media (min-width: 760px) { main { min-height: 100svh; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; } }
+</style>
+<main>
+  <div class="say">
+    <h1>One seam, and it faces the wall.</h1>
+    <p>We sew each shade by hand from one piece of cloth. The birds run all the way round and meet at the back. From £60, in three weeks.</p>
+    <a href="#order">Order a shade</a>
+  </div>
+  <div class="play">
+    <div class="lamp" role="img" aria-label="A lampshade with a row of birds. One stitched seam is at the back.">
+      <div class="shade"><svg class="cloth" viewBox="0 0 1440 160" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <path id="bird" d="M-30-10Q-10-16 0-2 10-16 30-10 12-8 4 6L10 18 0 12-10 18-4 6Q-12-8-30-10z" fill="#333"/>
+          <g id="round"><use href="#bird" x="60" y="70"/><use href="#bird" x="180" y="100"/><use href="#bird" x="300" y="60"/><use href="#bird" x="420" y="100"/><use href="#bird" x="540" y="70"/><use href="#bird" x="660" y="100"/><path d="M0 24h720M0 138h720" stroke="#999"/><path d="M720 0v160" stroke-dasharray="7 8"/></g>
+        </defs>
+        <use href="#round"/><use href="#round" x="720"/>
+      </svg></div>
+      <div class="stand"></div><div class="foot"></div>
+    </div>
+    <div class="door">
+      <button class="shut" type="button">Turn the shade</button>
+      <div class="open"><input type="range" min="0" max="360" value="0" aria-label="Turn the shade"><button type="button">Done, turn it back</button></div>
+    </div>
+  </div>
+</main>
+<script>
+  // Until the button is pressed, a finger on the lamp only scrolls the page.
+  const play = document.querySelector(".play"), lamp = play.querySelector(".lamp"), input = play.querySelector("input");
+  const [start, done] = play.querySelectorAll("button");
+  const turn = () => {
+    lamp.style.setProperty("--turn", input.value);
+    input.setAttribute("aria-valuetext", Math.abs(input.value - 180) < 40 ? "The back, with the seam" : `${input.value} degrees`);
+  };
+  const close = () => { play.classList.remove("on"); input.value = 0; turn(); start.focus(); };
+  start.addEventListener("click", () => { play.classList.add("on"); input.focus(); });
+  done.addEventListener("click", close);
+  play.addEventListener("keydown", (e) => { if (e.key === "Escape" && play.classList.contains("on")) close(); });
+  input.addEventListener("input", turn);
+</script>
+</html>

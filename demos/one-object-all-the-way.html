@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: one object, all the way through</title>
+<!-- Our own demo with a made-up lampshade maker. Plain and grey on purpose: take the idea, not the look.
+     One shade never moves. Its finished form is a ghost from the start. Each step adds one layer, by hand, both ways. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.45 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1000px; margin: auto; padding: 24px; display: grid; gap: 16px; align-content: center; min-height: 100svh; }
+  h1 { font-size: clamp(1.7rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  .shade { display: block; width: 100%; height: min(38svh, 400px); min-height: 200px; }
+  .shade g { transition: opacity .25s; }
+  .ghost { opacity: .13; }
+  .add { opacity: 0; }
+  [data-step="1"] .s1, [data-step="2"] :is(.s1, .s2), [data-step="3"] :is(.s1, .s2, .s3), [data-step="4"] .add { opacity: 1; }
+  ol { list-style: none; padding: 0; display: grid; gap: 6px; }
+  button { display: grid; grid-template-columns: 1.6em 1fr; width: 100%; min-height: 56px; padding: 8px 14px; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid #aaa; border-radius: 12px; transition: background-color .14s; }
+  button:hover { background: #e2e2e2; }
+  button b { grid-column: 2; }
+  button span { grid-column: 2; }
+  button::before { content: attr(value); grid-row: 1 / 3; font-weight: 700; }
+  button[aria-current] { background: #fff; border-color: #222; box-shadow: inset 0 0 0 1px #222; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 700px) {
+    main { grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: center; }
+    h1 { grid-column: 1 / 3; }
+    .shade { height: min(60svh, 440px); }
+  }
+</style>
+<main data-step="1">
+  <h1>Your old lampshade, new in four steps.</h1>
+  <svg class="shade" viewBox="20 40 260 210" role="img" aria-label="Drawing of one lampshade. The finished shade shows as a ghost behind the present step.">
+    <defs>
+      <g id="wire" fill="none" stroke="#444" stroke-width="3"><ellipse cx="150" cy="70" rx="55" ry="12"/><ellipse cx="150" cy="210" rx="110" ry="24"/><path d="M95 70 40 210M205 70l55 140M124 81 95 231M176 81l29 150M150 82v152"/></g>
+      <path id="body" d="M95 70a55 12 0 0 0 110 0l55 140a110 24 0 0 1-220 0Z"/>
+      <g id="cloth"><use href="#body" fill="#8a8a8a"/><path d="M109 78 63 224M124 81 95 231M137 82l-15 152M150 82v152M163 82l15 152M176 81l29 150M191 78l46 146" stroke="#777" stroke-width="3"/></g>
+      <g id="trim" fill="none" stroke="#222" stroke-width="7"><path d="M95 71a55 12 0 0 0 110 0M40 209a110 24 0 0 0 220 0"/><path d="M43 220a110 24 0 0 0 214 0" stroke-width="12" stroke-dasharray="2 5"/></g>
+    </defs>
+    <g class="ghost"><use href="#cloth"/><use href="#trim"/></g>
+    <g class="add s2"><use href="#body" fill="#fff"/></g>
+    <g class="add s1"><use href="#wire"/></g>
+    <g class="add s3"><use href="#cloth"/></g>
+    <g class="add s4"><use href="#trim"/></g>
+  </svg>
+  <ol>
+    <li><button value="1" aria-current="step"><b>Bare wire</b><span>We take off the old cloth and mend the frame.</span></button></li>
+    <li><button value="2"><b>White lining</b><span>Thin cotton, so the light is soft.</span></button></li>
+    <li><button value="3"><b>Your cloth</b><span>Pleated by hand, over the lining.</span></button></li>
+    <li><button value="4"><b>Edges</b><span>Tape and fringe cover every stitch.</span></button></li>
+  </ol>
+</main>
+<script>
+  const main = document.querySelector("main"), steps = main.querySelectorAll("button");
+  steps.forEach((step) => step.addEventListener("click", () => {
+    main.dataset.step = step.value;
+    steps.forEach((s) => s.toggleAttribute("aria-current", false));
+    step.setAttribute("aria-current", "step");
+  }));
+</script>
+</html>

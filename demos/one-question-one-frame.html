@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: one question, one frame</title>
+<!-- Our own demo with a made-up bicycle workshop. Plain and grey on purpose: take the idea, not the look.
+     The first answer can already be sent. The second question depends on it, and the frame never changes size. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 960px; margin: auto; padding: 28px 24px; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  form { display: grid; gap: 20px 40px; margin-top: 20px; padding: 20px; border-radius: 20px; background: #fff; }
+  .bike { width: 100%; max-height: 150px; fill: none; stroke: #bbb; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .bike g { transition: stroke .15s; }
+  form:has([value="Flat tire"]:checked) .wheels, form:has([value="Brakes"]:checked) .stops, form:has([value="Gears"]:checked) .chain, form:has([value="Not sure"]:checked) .bike g { stroke: #222; stroke-width: 6; }
+  fieldset { min-width: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(84px, 24%)), 1fr)); gap: 8px; }
+  .one, textarea + .picks { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(100px, 34%)), 1fr)); }
+  label.pick { position: relative; display: grid; place-items: center; min-height: 48px; padding: 6px 8px; border-radius: 12px; background: #eee; text-align: center; }
+  .pick:hover { background: #e2e2e2; }
+  .pick:has(:checked) { background: #222; color: #fff; }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+  .pick:has(:focus-visible), textarea:focus-visible, button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  /* Every second question lies in the same cell, so the tallest holds the space. */
+  .then { display: grid; margin: 20px 0; }
+  .then > * { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .18s; }
+  .then > .on { visibility: visible; opacity: 1; }
+  .hint { align-self: center; padding: 16px; border: 2px dashed #ccc; border-radius: 12px; color: #555; }
+  textarea { display: block; width: 100%; height: 76px; margin-bottom: 8px; padding: 10px 12px; border: 1px solid #777; border-radius: 12px; font: inherit; resize: none; }
+  button { min-height: 48px; padding: 6px 16px; border: 0; border-radius: 12px; background: #eee; color: inherit; font: inherit; }
+  .send { width: 100%; min-height: 54px; background: #222; color: #fff; }
+  .said { min-height: 3em; margin-top: 12px; }
+  @media (min-width: 760px) { form { grid-template-columns: 1fr 1.5fr; align-items: center; padding: 28px; } .bike { max-height: none; } }
+  @media (max-width: 500px) { .said { min-height: 4.5em; } }
+</style>
+<main>
+  <h1>Tell us about the bike</h1>
+  <form novalidate>
+    <svg class="bike" viewBox="0 0 240 150" aria-hidden="true"><g><path d="M52 104 92 44h72l24 60M92 44l30 60 42-60M84 28h22M95 28v14"/></g><g class="wheels"><circle cx="52" cy="104" r="38"/><circle cx="188" cy="104" r="38"/></g><g class="stops"><path d="M158 24h30q8 6 0 12M161 24l3 20M174 58l18 0M62 60l-18 0"/></g><g class="chain"><circle cx="122" cy="104" r="13"/><circle cx="52" cy="104" r="7"/><path d="M52 97 122 91M52 111 122 117"/></g></svg>
+    <div>
+      <fieldset><legend>What is wrong?</legend><div class="picks one"></div></fieldset>
+      <div class="then"><p class="hint on">Then one small question, only if it helps us.</p></div>
+      <button class="send">Pick what is wrong</button>
+      <p class="said" role="status"></p>
+    </div>
+  </form>
+</main>
+<script>
+  // Each first answer brings its own second question. The last one is open, so it comes with examples.
+  const next = { "Flat tire": ["Which wheel?", "Front", "Back", "Both"], Brakes: ["What do they do?", "Squeal", "Rub", "Hardly stop"], Gears: ["What do they do?", "Slip", "Click", "Get stuck"], "Not sure": ["What do you hear or feel?", "It clicks when I pedal", "The back wheel wobbles"] };
+  const form = document.querySelector("form"), then = form.querySelector(".then"), send = form.querySelector(".send"), said = form.querySelector(".said");
+  const pick = (name, text) => `<label class="pick"><input type="radio" name="${name}" value="${text}">${text}</label>`;
+  form.querySelector(".one").innerHTML = Object.keys(next).map((k) => pick("wrong", k)).join("");
+  then.insertAdjacentHTML("beforeend", Object.entries(next).map(([key, [ask, ...rest]]) => `<fieldset data-for="${key}"><legend>${ask}</legend>${key === "Not sure" ? `<textarea aria-label="${ask}"></textarea><div class="picks">${rest.map((r) => `<button type="button">${r}</button>`).join("")}</div>` : `<div class="picks">${rest.map((r) => pick(key, r)).join("")}</div>`}</fieldset>`).join(""));
+  const answer = () => {
+    const first = form.elements.wrong.value, more = first === "Not sure" ? then.querySelector("textarea").value.trim() : form.elements[first]?.value;
+    return { first, more };
+  };
+  form.addEventListener("input", () => {
+    const { first, more } = answer();
+    for (const part of then.children) part.classList.toggle("on", part.dataset.for === first);
+    send.textContent = first === "Not sure" ? (more ? "Send your note" : "Send: not sure yet") : `Send: ${first}${more ? ", " + more.toLowerCase() : ""}`;
+    said.textContent = "";
+  });
+  // An example fills the box and can be changed. It is never sent by itself.
+  then.addEventListener("click", (e) => {
+    if (e.target.type !== "button") return;
+    const box = then.querySelector("textarea");
+    box.value = e.target.textContent;
+    box.focus();
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const { first, more } = answer();
+    if (!first) return form.querySelector("input").focus();
+    said.textContent = `Noted: ${first === "Not sure" ? more || first : first + (more ? ", " + more.toLowerCase() : "")}. Bring it from 8 to 5. (A demo. Nothing was sent.)`;
+  });
+</script>
+</html>

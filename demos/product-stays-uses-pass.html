@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: the product stays, the uses pass</title>
+<!-- Our own demo with a made-up stool maker. Plain and grey on purpose: take the idea, not the look.
+     No script. The bar is sticky and solid, in its own row, so the button never lies on words. One drawing is used in every scene. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-padding-top: 96px; }
+  body { font: 1rem/1.45 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1040px; margin: auto; padding: 24px; }
+  h1 { font-size: clamp(2rem, 8vw, 3.6rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { font-size: 1.5rem; line-height: 1.15; margin: 14px 0 4px; }
+  .buy { display: flex; gap: 12px; align-items: center; margin: 20px -24px 0; padding: 10px 24px; background: #fff; border-bottom: 1px solid #bbb; }
+  .buy svg { width: 48px; height: 48px; flex: none; }
+  .buy p { flex: 1; line-height: 1.2; }
+  a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: #222; color: #fff; text-decoration: none; }
+  a:hover { background: #444; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  section { padding: 28px 0; }
+  section svg { display: block; width: 100%; max-height: 60svh; border-radius: 12px; background: #dcdcdc; }
+  @media (min-height: 480px) { .buy { position: sticky; top: 0; z-index: 1; } }
+  @media (min-width: 760px) {
+    main { display: grid; grid-template-columns: 300px 1fr; column-gap: 64px; }
+    header { grid-column: 1 / 3; padding: 16px 0; }
+    .buy { align-self: start; top: 24px; margin: 28px 0; padding: 24px; border: 0; border-radius: 16px; display: grid; }
+    .buy svg { width: 100%; height: min(200px, 32svh); }
+    .buy a { justify-content: center; }
+  }
+</style>
+<main>
+  <header><h1>One stool. Every room asks for it.</h1></header>
+  <div class="buy">
+    <svg viewBox="0 0 100 100" role="img" aria-label="A stool with two steps"><g id="stool"><path d="M22 12 8 98h9L32 12ZM78 12 92 98h-9L68 12Z" fill="#444"/><path d="M16 50h68v9h-68Z" fill="#777"/><path d="M12 6h76v10h-76Z" fill="#222"/></g></svg>
+    <p><b>The Ash Stool</b><br>64 crowns</p>
+    <a href="#order">Order it</a>
+  </div>
+  <div>
+    <section>
+      <svg viewBox="0 0 400 230" aria-hidden="true"><path d="M0 205h400v25h-400Z" fill="#c4c4c4"/><path d="M210 48h160v8h-160Z" fill="#666"/><path d="M230 18h22v30h-22ZM262 10h16v38h-16ZM300 24h40v24h-40Z" fill="#999"/><use href="#stool" x="130" y="108"/><g fill="none" stroke="#555" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M170 108v-32l4-32M188 108v-32l-14-32M174 48l28 4 24-14"/><circle fill="#555" cx="172" cy="22" r="6"/></g></svg>
+      <h2>In the kitchen, a step</h2><p>Two steps bring the top shelf down to you.</p>
+    </section>
+    <section>
+      <svg viewBox="0 0 400 230" aria-hidden="true"><path d="M0 205h400v25h-400Z" fill="#c4c4c4"/><path d="M0 130h210v75h-210Z" fill="#999"/><path d="M0 108h196v30h-196Z" fill="#fff"/><path d="M130 88h62v26h-62Z" fill="#bbb"/><use href="#stool" x="235" y="108"/><path d="M285 114v-34M262 80h46l-10-34h-26Z" fill="#777" stroke="#777" stroke-width="5"/><path d="M252 106h22v8h-22Z" fill="#555"/></svg>
+      <h2>By the bed, a table</h2><p>The top is level and holds a lamp and a book.</p>
+    </section>
+    <section>
+      <svg viewBox="0 0 400 230" aria-hidden="true"><path d="M0 205h400v25h-400Z" fill="#c4c4c4"/><path d="M60 98h170v10h-170ZM72 108h10v97h-10Z" fill="#777"/><path d="M96 78h30v20h-30ZM150 90h50v8h-50Z" fill="#fff"/><use href="#stool" x="235" y="108"/><g fill="none" stroke="#555" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M290 104v-48M290 72l-42 20M290 104h-46v52"/><circle fill="#555" cx="288" cy="32" r="7"/></g></svg>
+      <h2>At the table, one more seat</h2><p>For the guest who said they would not stay.</p>
+    </section>
+    <section id="order"><h2>Made when you ask</h2><p>We make each stool in nine days. Write to hello@ash.example with your street, and we bring it.</p></section>
+  </div>
+</main>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: act out the claim</title>
+<!-- Our own demo with a made-up bookbinder. Plain and grey on purpose: take the idea, not the look.
+     The whole job plays once in 2.7 s: loose pages, thread, cover. The still picture is the end of it,
+     and the dashed outlines keep the beginning. Only transform and opacity move. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { min-height: 100svh; max-width: 1120px; margin: auto; padding: 20px 24px; display: grid; gap: 20px; align-content: center; }
+  h1 { font-size: clamp(2rem, min(8vw, 12svh), 3.6rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+  @media (min-width: 360px) { h1 span { display: block; } }
+  p { margin: 14px 0 20px; max-width: 34ch; }
+  a, button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; font: inherit; }
+  a { background: #222; color: #fff; text-decoration: none; }
+  button { border: 1px solid #777; background: none; color: inherit; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  /* The scene is measured in em, so it keeps its shape at every size. */
+  .bench { font-size: min(4.1vw, 16px); position: relative; width: 20em; height: 18em; margin: 0 auto 16px; }
+  .bench > * { position: absolute; width: 8em; height: 11em; left: 6em; top: 3.5em; border-radius: .2em; }
+  .was, .page { --at: translate(var(--x), var(--y)) rotate(var(--r)); }
+  .was { border: 1px dashed #666; transform: var(--at); }
+  .page { background: repeating-linear-gradient(#0000 0 .9em, #ccc .9em 1em) 50% 1em / 5.6em 8em no-repeat #fff; box-shadow: 0 0 0 1px #aaa; }
+  .p1 { --x: -5.4em; --y: -2.2em; --r: -14deg; }
+  .p2 { --x: 5.2em; --y: -1.8em; --r: 11deg; }
+  .p3 { --x: -5em; --y: 2.4em; --r: 9deg; }
+  .p4 { --x: 5.4em; --y: 2.2em; --r: -8deg; }
+  .thread { background: repeating-linear-gradient(#222 0 .7em, #0000 .7em 1.4em) .5em 50% / 2px 9.8em no-repeat; }
+  .cover { display: grid; place-items: center; background: linear-gradient(90deg, #222 1.1em, #555 1.1em); transform-origin: 0 50%; }
+  .cover b { margin-left: 1.1em; padding: .4em .5em; background: #fff; font-size: .8em; line-height: 1.3; text-align: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .play :is(.page, .thread, .cover) { animation-fill-mode: backwards; animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
+    .play .page { animation-name: gather; animation-duration: .8s; animation-delay: calc(.3s + var(--i, 0) * .07s); }
+    .play .p2 { --i: 1; } .play .p3 { --i: 2; } .play .p4 { --i: 3; }
+    .play .thread { animation-name: sew; animation-duration: .4s; animation-delay: 1.4s; }
+    .play .cover { animation-name: close; animation-duration: .6s; animation-delay: 2.1s; }
+    @keyframes gather { from { transform: var(--at); } }
+    @keyframes sew { from { opacity: 0; } }
+    @keyframes close { from { transform: scaleX(0); } }
+  }
+  .side { text-align: center; }
+  @media (min-width: 760px) { main { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; } .bench { font-size: min(2vw, 2.8svh, 24px); } }
+</style>
+<main>
+  <div>
+    <h1>Bring loose pages. <span>Take home a book.</span></h1>
+    <p>Recipes, letters, a thesis. Sewn by hand and bound in cloth for 45 crowns, ready in a week.</p>
+    <a href="#bring">Bring your pages</a>
+  </div>
+  <div class="side">
+    <div class="bench play" role="img" aria-label="Four loose pages come together, are sewn, and become one bound book">
+      <i class="was p1"></i><i class="was p2"></i><i class="was p3"></i><i class="was p4"></i>
+      <i class="page p1"></i><i class="page p2"></i><i class="page p3"></i><i class="page p4"></i>
+      <i class="thread"></i>
+      <div class="cover"><b>Aunt Ida’s<br>recipes</b></div>
+    </div>
+    <button type="button">Show again</button>
+  </div>
+</main>
+<script>
+  const bench = document.querySelector(".bench");
+  document.querySelector("button").addEventListener("click", () => {
+    bench.classList.remove("play");
+    bench.offsetWidth; // lets the browser start the scene again
+    bench.classList.add("play");
+  });
+</script>
+</html>

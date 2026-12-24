@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: names stay, help opens</title>
+<!-- Our own demo with a made-up swimming school. Plain and grey on purpose: take the idea, not the look.
+     The names keep their order and are always there. Closed rows stay joined. The chosen one stands apart, with its help. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 480px; margin: auto; padding: 28px 24px; }
+  h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  h1 + p { margin: 8px 0 14px; }
+  fieldset { padding: 0; border: 0; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 14px; align-items: center; min-height: 54px; padding: 12px 18px; background: #fff; cursor: pointer; }
+  label:first-of-type, label:has(:checked) + label { border-radius: 14px 14px 0 0; }
+  label:last-of-type, label:has(+ label :checked) { border-radius: 0 0 14px 14px; }
+  label:first-of-type:has(+ label :checked), label:has(:checked) + label:last-of-type { border-radius: 14px; }
+  label:has(:checked) + label:has(+ label :checked) { border-radius: 14px; }
+  /* The gap is there above the first row too, so the list is equally tall whichever row is open. */
+  label:has(:checked) { margin: 10px 0; border-radius: 14px; box-shadow: inset 0 0 0 3px #222; }
+  label:has(:checked) b { font-weight: 700; }
+  label:has(:focus-visible) { outline: 3px solid #222; outline-offset: 3px; }
+  b { font-weight: 500; }
+  input { width: 24px; height: 24px; margin: 0; accent-color: #222; }
+  .help { grid-column: 2; display: none; min-height: calc(3em + 2px); padding-top: 2px; }
+  label:has(:checked) .help { display: block; }
+  button { width: 100%; min-height: 52px; margin-top: 16px; padding: 8px 20px; border: 0; border-radius: 26px; background: #222; color: #fff; font: inherit; font-weight: 600; }
+  button:active { background: #000; }
+  button:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+</style>
+<main>
+  <h1>Which group is yours?</h1>
+  <p>Not sure? Leave it. The teacher can move you at any lesson.</p>
+  <form>
+    <fieldset>
+      <legend>Your group</legend>
+      <label><input type="radio" name="group" aria-describedby="h1" checked><b>New to water</b><span class="help" id="h1">You stand the whole time. No need to go under.</span></label>
+      <label><input type="radio" name="group" aria-describedby="h2"><b>I can float</b><span class="help" id="h2">You let go of the side and learn to breathe out.</span></label>
+      <label><input type="radio" name="group" aria-describedby="h3"><b>I can swim one length</b><span class="help" id="h3">You learn to do four lengths without a rest.</span></label>
+      <label><input type="radio" name="group" aria-describedby="h4"><b>I swim every week</b><span class="help" id="h4">You work on one stroke, with a film of yourself.</span></label>
+    </fieldset>
+    <button type="button">Ask for a place in this group</button>
+  </form>
+</main>
+<script>
+  const rows = [...document.querySelectorAll("label")], less = matchMedia("(prefers-reduced-motion: reduce)");
+  const places = () => rows.map((row) => row.offsetTop);
+  let before = places();
+  document.querySelector("fieldset").addEventListener("change", (e) => {
+    const after = places(), chosen = e.target.closest("label"), help = chosen.querySelector(".help");
+    const time = { duration: 240, easing: "cubic-bezier(.2, .8, .2, 1)" };
+    help.animate({ opacity: [0, 1] }, time);
+    if (!less.matches) {
+      // Each row starts where it was, then slides to its new place. The chosen one unrolls.
+      rows.forEach((row, i) => {
+        row.getAnimations().forEach((old) => old.cancel());
+        if (before[i] !== after[i]) row.animate({ transform: [`translateY(${before[i] - after[i]}px)`, "none"] }, time);
+      });
+      chosen.animate({ clipPath: [`inset(0 0 ${help.offsetHeight}px round 14px)`, "inset(0 round 14px)"] }, time);
+    }
+    before = after;
+  });
+  addEventListener("resize", () => { before = places(); });
+</script>
+</html>

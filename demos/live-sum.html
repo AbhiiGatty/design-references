@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: the live sum</title>
+<!-- Our own demo with a made-up dog hotel. Plain and grey on purpose: take the idea, not the look.
+     One function writes the dates, the sum and the button, so they can never disagree. Numbers change at once and never roll. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 960px; margin: auto; padding: 28px 24px; }
+  h1 { margin-bottom: 14px; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  form { display: grid; gap: 14px 40px; }
+  .nights { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 1.1rem; }
+  .pull { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 10px; align-items: center; margin: 6px 0 10px; }
+  .pull button { height: 48px; border: 0; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px #777; color: inherit; font: inherit; font-size: 1.4rem; line-height: 1; }
+  input[type="range"] { width: 100%; height: 48px; margin: 0; accent-color: #222; }
+  svg { display: block; width: 100%; }
+  .bar { transform-origin: 10px 0; }
+  .bar, .dog { transition: transform .15s; }
+  .walk { display: flex; gap: 12px; align-items: center; min-height: 48px; }
+  .walk input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #222; }
+  .bill { padding: 18px 20px 20px; border-radius: 14px; background: #fff; font-variant-numeric: tabular-nums; }
+  dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 0; }
+  dt { padding-right: 16px; }
+  dd { margin: 0; text-align: right; }
+  .total { margin-top: 6px; padding-top: 10px; border-top: 2px solid #222; font-size: 1.5rem; font-weight: 700; }
+  .note { min-height: 3em; margin: 8px 0 12px; }
+  .bill button { width: 100%; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 26px; background: #222; color: #fff; font: inherit; font-weight: 600; }
+  button:active { background: #ccc; } .bill button:active { background: #000; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 720px) { form { grid-template-columns: 1fr 1fr; align-items: center; } }
+  @media (prefers-reduced-motion: reduce) { .bar, .dog { transition: none; } }
+</style>
+<main>
+  <h1>Your dog stays with us</h1>
+  <form>
+    <div>
+      <p class="nights"><span>How many nights?</span><span data-n></span></p>
+      <div class="pull">
+        <button type="button" aria-label="One night less">−</button>
+        <input type="range" min="1" max="14" value="4" aria-label="Nights">
+        <button type="button" aria-label="One night more">+</button>
+      </div>
+      <svg viewBox="0 0 324 84" aria-hidden="true">
+        <g class="dog"><path d="M-20 22q0-4 4-4h20V8q0-5 5-5h9q4 0 5 4l6 2q2 1 1 4t-4 3h-8q-2 2-2 6v26h-6V36h-20v12h-6V22zM-19 21q-8-3-7-14" fill="#222" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M9 5q-5 3-3 11" fill="none" stroke="#eee" stroke-width="2.500"/></g>
+        <path d="M10 62H290" stroke="#c4c4c4" stroke-width="8" stroke-linecap="round"/>
+        <path class="bar" d="M10 58h280v8H10z" fill="#222"/>
+        <circle cx="10" cy="62" r="7" fill="#222"/>
+        <g class="dog"><circle cy="62" r="7" fill="#222"/></g>
+      </svg>
+      <dl><dt>Bring your dog</dt><dd data-from></dd><dt>Fetch your dog</dt><dd data-to></dd></dl>
+      <label class="walk"><input type="checkbox">A long walk each day, €6</label>
+    </div>
+    <div class="bill">
+      <dl><dt data-a></dt><dd data-b></dd><dt data-c></dt><dd data-d></dd><dt class="total">Total</dt><dd class="total" data-sum></dd></dl>
+      <p class="note" data-why></p>
+      <button type="button"></button>
+    </div>
+  </form>
+</main>
+<script>
+  const input = document.querySelector("[type=range]"), walk = document.querySelector("[type=checkbox]"), [less, more, ask] = document.querySelectorAll("button");
+  const put = (name, words) => { document.querySelector(`[data-${name}]`).textContent = words; };
+  const day = (n) => new Date(2026, 5, 5 + n).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
+  const work = () => {
+    const n = Number(input.value), rate = n < 7 ? 28 : 25, walks = walk.checked ? n : 0, sum = n * rate + walks * 6;
+    const nights = n + (n === 1 ? " night" : " nights");
+    put("n", nights);
+    put("from", day(0)); put("to", day(n));
+    put("a", `${nights} × €${rate}`); put("b", "€" + n * rate);
+    put("c", walks ? `${walks} long ${walks === 1 ? "walk" : "walks"} × €6` : "No long walks"); put("d", "€" + walks * 6);
+    put("sum", "€" + sum);
+    put("why", n < 7 ? "From 7 nights, each night costs €25. You pay when you fetch your dog." : "7 nights or more, so €25 a night. You pay when you fetch your dog.");
+    ask.textContent = `Ask for ${nights}, €${sum}`;
+    input.setAttribute("aria-valuetext", `${nights}, €${sum}, fetch on ${day(n)}`);
+    document.querySelector(".bar").style.transform = `scaleX(${n / 14})`;
+    document.querySelectorAll(".dog").forEach((dog) => { dog.style.transform = `translateX(${10 + n * 20}px)`; });
+  };
+  input.addEventListener("input", work);
+  walk.addEventListener("change", work);
+  less.addEventListener("click", () => { input.stepDown(); work(); });
+  more.addEventListener("click", () => { input.stepUp(); work(); });
+  work();
+</script>
+</html>

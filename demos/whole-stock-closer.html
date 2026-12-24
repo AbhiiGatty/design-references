@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: the whole stock, then closer</title>
+<!-- Our own demo with a made-up tile maker. Plain and grey on purpose: take the idea, not the look.
+     The wall is one picture that grows. Nothing opens over it, and the small plan shows where you are. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.4 system-ui, sans-serif; color: #222; background: #eee; }
+  main { display: grid; gap: 14px 36px; width: min(100%, 1000px); margin: auto; padding: 24px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  .frame { aspect-ratio: 10 / 11.6; padding: 2%; border-radius: 12px; overflow: clip; background: #fff; }
+  .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); height: 100%; transition: transform .4s cubic-bezier(.22, .75, .18, 1); }
+  .wall button { min-width: 0; padding: 5px 6px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: opacity .25s; }
+  .wall svg { display: block; width: 100%; border-radius: 3px; background: #ddd; }
+  .wall span { display: block; margin-top: 2px; font-size: clamp(.7rem, 2.6vw, .9rem); line-height: 1.2; transition: opacity .2s; }
+  .near .wall button { opacity: .3; } .near .wall .here { opacity: 1; }
+  .near .wall span { opacity: 0; }
+  .wall :focus-visible { outline: 3px solid #222; outline-offset: -3px; }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 12px 16px; align-items: center; }
+  .card strong { display: block; font-size: 1.4rem; }
+  .plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .plan i { aspect-ratio: 1; border-radius: 3px; background: #bbb; }
+  .plan .here { background: #222; }
+  .do { grid-column: 1 / -1; display: grid; grid-template-columns: 52px 52px 1fr; gap: 8px; }
+  .do button { min-height: 48px; border: 0; border-radius: 24px; background: #222; color: #fff; font: inherit; }
+  .do [aria-disabled="true"] { background: #d6d6d6; color: #666; }
+  .do :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 700px) { main { grid-template-columns: auto minmax(0, 1fr); } .frame { grid-row: 1 / 3; width: min(50vw, (100vh - 48px) * .862, 560px); } h1 { align-self: end; } .card { align-self: start; } }
+  @media (prefers-reduced-motion: reduce) { .wall { transition: none; } }
+</style>
+<main>
+  <h1>All sixteen tiles we make</h1>
+  <div class="frame"><div class="wall"></div></div>
+  <div class="card">
+    <p role="status"></p>
+    <div class="plan" aria-hidden="true"></div>
+    <div class="do"><button type="button" aria-label="Tile before">←</button><button type="button" aria-label="Next tile">→</button><button type="button">See all sixteen</button></div>
+  </div>
+</main>
+<script>
+  // Four shapes, each in four turns or counts. A real shop puts its own photographs here.
+  const names = ["Moon", "Bay", "Hill", "Shell", "Sail", "Kite", "Tent", "Star", "Reed", "Rain", "Road", "Gate", "Dot", "Seed", "Pearl", "Snow"];
+  const draw = (i) => {
+    const n = i % 4, g = ["#222", "#555", "#777", "#444"][n], cells = [1, 2, 2, 4][n], s = 48 / cells;
+    let out = "";
+    for (let y = 0; y < cells; y++) for (let x = 0; x < cells; x++) {
+      const turn = n === 1 ? (x + y) % 2 * 90 : n === 2 ? (x ^ y ? 90 : 0) + y * 180 : (x + y) * 90;
+      const shape = [`<path d="M0 0H48A48 48 0 0 1 0 48z"/>`, `<path d="M0 0H48L0 48z"/>`, `<path d="M0 6H48M0 24H48M0 42H48" stroke="${g}" stroke-width="7"/>`, `<circle cx="24" cy="24" r="${[19, 13, 20, 15][n]}"/>`][i >> 2];
+      out += `<g transform="translate(${x * s} ${y * s}) scale(${s / 48}) rotate(${turn} 24 24)">${shape}</g>`;
+    }
+    return `<svg viewBox="0 0 48 48" fill="${g}" aria-hidden="true">${out}</svg>`;
+  };
+  const frame = document.querySelector(".frame"), wall = document.querySelector(".wall"), plan = document.querySelector(".plan"), says = document.querySelector("p");
+  const [prev, next, all] = document.querySelectorAll(".do button");
+  wall.innerHTML = names.map((name, i) => `<button type="button">${draw(i)}<span>${name}</span></button>`).join("");
+  plan.innerHTML = "<i></i>".repeat(16);
+  const tiles = [...wall.children];
+  let at = -1, last = 0;
+  const go = (i) => {
+    at = i;
+    const near = i >= 0, x = i % 4, y = i >> 2, k = 2.5;
+    // The chosen tile comes to the middle. Its neighbors stay in sight at the edges.
+    wall.style.transform = near ? `translate(${50 - (x + .5) * 25 * k}%, ${50 - (y + .45) * 25 * k}%) scale(${k})` : "none";
+    wall.style.transformOrigin = "0 0";
+    frame.classList.toggle("near", near);
+    [tiles, [...plan.children]].forEach((set) => set.forEach((one, n) => one.classList.toggle("here", n === i)));
+    says.innerHTML = near ? `<strong>${names[i]}</strong>10 × 10 cm, €${3 + (i >> 2)} each` : "<strong>Press a tile</strong>to see it closer";
+    [[prev, i < 1], [next, !near || i > 14], [all, !near]].forEach(([button, off]) => button.setAttribute("aria-disabled", off));
+  };
+  tiles.forEach((tile, i) => {
+    tile.addEventListener("click", () => go(last = i));
+    // With the Tab key the wall follows, so the focus is never out of sight.
+    tile.addEventListener("focus", () => { if (at >= 0) go(last = i); });
+  });
+  prev.addEventListener("click", () => { if (at > 0) go(last = at - 1); });
+  next.addEventListener("click", () => { if (at >= 0 && at < 15) go(last = at + 1); });
+  const back = () => { if (at < 0) return; go(-1); tiles[last].focus({ preventScroll: true }); };
+  all.addEventListener("click", back);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") back(); });
+  go(-1);
+</script>
+</html>

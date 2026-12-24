@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: start the task here</title>
+<!-- Our own demo with a made-up engraver of dog tags. Plain and grey on purpose: take the idea, not the look.
+     The first screen is the first step of the order. The tag already says "I am", so only the name is missing. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { min-height: 100svh; max-width: 1040px; margin: auto; padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: center; }
+  h1 { font-size: clamp(1.875rem, min(7.5vw, 11svh), 3.75rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+  h1 + p { margin: 10px 0 18px; max-width: 36ch; }
+  svg { display: block; width: min(100%, 34svh, 400px); min-width: 180px; margin: auto; }
+  text { font: 600 26px system-ui, sans-serif; fill: #222; text-anchor: middle; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .field { display: flex; align-items: center; min-height: 56px; padding-left: 16px; border: 2px solid #222; border-radius: 12px; background: #fff; font-size: 1.25rem; }
+  .field:focus-within { outline: 3px solid #222; outline-offset: 3px; }
+  input { flex: 1; min-width: 0; min-height: 52px; padding: 0 12px 0 .3em; border: 0; border-radius: 12px; background: none; font: inherit; color: inherit; outline: 0; }
+  input::placeholder { color: #6b6b6b; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+  button { min-height: 48px; padding: 6px 22px; border: 0; border-radius: 24px; background: #222; color: #fff; font: inherit; }
+  .try button { min-height: 44px; padding: 0 16px; background: none; color: inherit; box-shadow: inset 0 0 0 1px #777; }
+  .go { width: 100%; }
+  .says { min-height: 3em; margin-top: 10px; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  input:focus-visible { outline: 0; }
+  @media (min-width: 760px) { main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 56px; } svg { width: min(100%, 62svh, 400px); order: 1; } }
+</style>
+<main>
+  <form novalidate>
+    <h1>A tag that brings your dog home.</h1>
+    <p>Brass, cut deep, 12 crowns with the post. Start with the name.</p>
+    <label for="name">Your dog’s name</label>
+    <div class="field"><span aria-hidden="true">I am</span><input id="name" maxlength="12" placeholder="…" autocomplete="off" aria-describedby="says"></div>
+    <div class="try"><span>Try</span><button type="button">Biscuit</button><button type="button">Mr Socks</button></div>
+    <button class="go">Go on to your phone number</button>
+    <p class="says" id="says" role="status">Up to 12 letters fit on the tag.</p>
+  </form>
+  <svg viewBox="0 0 300 300" role="img" aria-label="The front of the tag, with the name you type">
+    <circle cx="150" cy="24" r="19" fill="none" stroke="#777" stroke-width="6"/>
+    <circle cx="150" cy="166" r="126" fill="#d2d2d2" stroke="#8a8a8a" stroke-width="3"/>
+    <circle cx="150" cy="166" r="114" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cx="150" cy="58" r="10" fill="#eee" stroke="#8a8a8a" stroke-width="3"/>
+    <text x="150" y="122">I am</text>
+    <text id="cut" x="150" y="186"></text>
+    <path id="blank" d="M82 190h136" stroke="#777" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <text x="150" y="238" style="font-size:20px">Please call home</text>
+  </svg>
+</main>
+<script>
+  const $ = (one) => document.querySelector(one), name = $("#name"), says = $("#says"), hint = says.textContent;
+  // The tag answers each letter at once. Nothing moves, because people type here.
+  const show = () => {
+    const word = name.value.trim();
+    const cut = $("#cut");
+    cut.textContent = word;
+    cut.style.fontSize = "56px";
+    cut.style.fontSize = Math.min(56, 56 * 208 / (cut.getComputedTextLength() || 1)) + "px"; // a long name gets smaller letters
+    $("#blank").style.visibility = word ? "hidden" : "visible";
+  };
+  name.addEventListener("input", () => { show(); says.textContent = hint; name.removeAttribute("aria-invalid"); });
+  // An example fills the field. It does not send anything.
+  document.querySelectorAll(".try button").forEach((b) => b.addEventListener("click", () => {
+    name.value = b.textContent; show(); says.textContent = hint; name.removeAttribute("aria-invalid"); name.focus();
+  }));
+  $("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const word = name.value.trim();
+    if (!word) { name.setAttribute("aria-invalid", "true"); name.focus(); }
+    // A real page opens the next step here and brings the name along.
+    says.textContent = word ? `${word} is on the tag. The demo ends here.` : "The name is still missing. Type it, or press an example.";
+  });
+  show();
+</script>
+</html>

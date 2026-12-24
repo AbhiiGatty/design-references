@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: draw what cannot be seen</title>
+<!-- Our own demo with a made-up builder of practice rooms. Plain and grey on purpose: take the idea, not the look.
+     One drawing gains one reason at a time. The sound is made in the browser, only after a press. A real page plays two true recordings. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.45 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1040px; margin: auto; padding: 24px; display: grid; gap: 16px; align-content: center; min-height: 100svh; }
+  h1 { font-size: clamp(1.7rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  svg { display: block; width: 100%; max-height: 52svh; border-radius: 12px; background: #fff; }
+  svg g { transition: opacity .25s; }
+  .wool, .seal, [data-step="2"] .w1, [data-step="3"] :is(.w1, .w2) { opacity: 0; }
+  :is([data-step="2"], [data-step="3"]) .wool, [data-step="3"] .seal { opacity: 1; }
+  fieldset { border: 0; padding: 0; display: grid; gap: 6px; }
+  legend { font-weight: 700; margin-bottom: 6px; }
+  label { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 6px 14px; border: 1px solid #aaa; border-radius: 12px; }
+  label:has(:checked) { background: #fff; border-color: #222; box-shadow: inset 0 0 0 1px #222; }
+  input { width: 20px; height: 20px; accent-color: #222; flex: none; }
+  .hear { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-top: 12px; }
+  button { min-height: 48px; padding: 6px 16px; border: 0; border-radius: 24px; background: #222; color: #fff; font: inherit; }
+  button:hover { background: #444; }
+  small { display: block; margin-top: 10px; font-size: .875rem; color: #444; }
+  :focus-visible, label:has(:focus-visible) { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 700px) { main { grid-template-columns: 1.2fr 1fr; column-gap: 40px; align-items: center; } h1 { grid-column: 1 / 3; } }
+</style>
+<main data-step="1">
+  <h1>You drum. Next door sleeps.</h1>
+  <svg viewBox="0 0 400 240" role="img" aria-label="Drawing of a drum, a wall and a bed. Each layer in the wall lets fewer sound waves through.">
+    <path d="M0 210h400v30h-400Z" fill="#ddd"/>
+    <path d="M40 150h70v52a35 8 0 0 1-70 0Z" fill="#666"/><ellipse cx="75" cy="150" rx="35" ry="9" fill="#bbb" stroke="#444" stroke-width="3"/><path d="M52 118 72 146M106 112 82 146" stroke="#444" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"><path d="M122 122q15 28 0 56M140 106q24 44 0 88M158 90q32 60 0 120"/>
+      <g class="w1"><path d="M256 100q26 46 0 92M272 78q36 60 0 120"/></g><g class="w2"><path d="M60 225q10-12 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></g><path d="M241 124q15 25 0 50" stroke="#aaa" stroke-width="3"/></g>
+    <path d="M190 20h8v190h-8ZM218 20h8v190h-8Z" fill="#444"/>
+    <g class="wool" fill="none" stroke="#888" stroke-width="6"><path d="M200 26q16 8 16 16t-16 16q16 8 16 16t-16 16q16 8 16 16t-16 16q16 8 16 16t-16 16q16 8 16 16t-12 14"/></g>
+    <g class="seal"><path d="M184 198h48v14h-48Z" fill="#111"/></g>
+    <path d="M308 178h76v32h-76ZM300 146h8v64h-8Z" fill="#666"/><path d="M322 164h62v20h-62Z" fill="#bbb"/><circle cx="324" cy="164" r="11" fill="#999"/>
+    <g font-family="system-ui" font-size="15" font-weight="600" fill="#222"><text x="20" y="36">Your room</text><text x="300" y="36">Next door</text></g>
+  </svg>
+  <div>
+    <fieldset>
+      <legend>What is in the wall?</legend>
+      <label><input type="radio" name="s" value="1" checked>Only two boards. The gap carries it all.</label>
+      <label><input type="radio" name="s" value="2">Wool in the gap. It swallows the high notes.</label>
+      <label><input type="radio" name="s" value="3">And rubber feet. The floor hums far less.</label>
+    </fieldset>
+    <div class="hear"><button type="button" data-in="1">Hear your room</button><button type="button">Hear next door</button></div>
+    <small>A drawing and a made-up sound, to show the idea. Not a measurement.</small>
+  </div>
+</main>
+<script>
+  const main = document.querySelector("main");
+  let audio, last;
+  main.addEventListener("change", (e) => { main.dataset.step = e.target.value; });
+  // Four soft beats, 2 s. Each layer lowers the loudness and takes the high part away.
+  main.querySelectorAll("button").forEach((button) => button.addEventListener("click", () => {
+    audio ??= new AudioContext();
+    audio.resume();
+    last?.disconnect();
+    const [loud, high] = button.dataset.in ? [.5, 6000] : { 1: [.3, 900], 2: [.13, 260], 3: [.03, 140] }[main.dataset.step];
+    const out = last = new GainNode(audio, { gain: loud }), soft = new BiquadFilterNode(audio, { type: "lowpass", frequency: high });
+    soft.connect(out).connect(audio.destination);
+    for (let i = 0; i < 4; i++) for (const [type, hz, long] of [["sine", 130, .3], ["square", 1900, .04]]) {
+      const at = audio.currentTime + .05 + i * .5, tone = new OscillatorNode(audio, { type, frequency: hz }), hit = new GainNode(audio, { gain: 0 });
+      hit.gain.setValueAtTime(type === "sine" ? 1 : .25, at);
+      hit.gain.exponentialRampToValueAtTime(.001, at + long);
+      tone.connect(hit).connect(soft);
+      tone.start(at); tone.stop(at + long);
+    }
+  }));
+</script>
+</html>

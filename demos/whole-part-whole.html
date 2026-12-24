@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: the whole, its parts, the whole again</title>
+<!-- Our own demo with a made-up beehive maker. Plain and grey on purpose: take the idea, not the look.
+     The hive opens along one line and closes along the same line. The open height is held from the start. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.45 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1000px; margin: auto; padding: 24px; display: grid; gap: 16px; align-content: center; min-height: 100svh; }
+  h1 { font-size: clamp(1.7rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  .hive { display: block; width: 100%; height: min(50svh, 440px); min-height: 250px; }
+  .part { transition: transform .35s cubic-bezier(.3, .7, .1, 1); }
+  .open .part { transition-duration: .5s; transform: translateY(var(--to)); }
+  .name { font: 600 15px system-ui, sans-serif; fill: #222; opacity: 0; transition: opacity .12s; }
+  .open .name { opacity: 1; transition: opacity .2s .25s; }
+  @media (prefers-reduced-motion: reduce) { .open .part, .part { transition: none; } }
+  button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #222; color: #fff; font: inherit; display: grid; justify-self: start; align-items: center; }
+  button:hover { background: #444; }
+  button span { grid-area: 1 / 1; }
+  .hive:not(.open) ~ button .shut, .open ~ button .lift { visibility: hidden; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 700px) {
+    main { grid-template: "a a" "h l" auto "h b" auto / 1fr 1fr; gap: 24px 48px; }
+    h1 { grid-area: a; } .hive { grid-area: h; height: min(66svh, 480px); } dl { grid-area: l; align-self: end; } button { grid-area: b; align-self: start; }
+  }
+</style>
+<main>
+  <h1>One hive. Four parts. No nails to pull.</h1>
+  <svg class="hive" viewBox="0 0 330 330" role="img" aria-label="Drawing of a wooden beehive. From top to bottom: roof, honey box, nursery, floor.">
+    <g class="part" style="--to: 54px"><path d="M30 239h170v14h-170Z" fill="#666"/><path d="M38 253h14v10h-14ZM178 253h14v10h-14Z" fill="#444"/><path d="M80 239h70v6h-70Z" fill="#222"/><text class="name" x="216" y="253">Floor</text></g>
+    <g class="part" style="--to: 18px"><path d="M50 147h12v20h-12ZM73 147h12v20h-12ZM96 147h12v20h-12ZM119 147h12v20h-12ZM142 147h12v20h-12ZM165 147h12v20h-12Z" fill="#999"/><path d="M36 159h158v80h-158Z" fill="#c9c9c9"/><path d="M36 186h158M36 213h158" stroke="#b2b2b2" stroke-width="2"/><rect x="95" y="172" width="40" height="8" rx="4" fill="#777"/><text class="name" x="216" y="204">Nursery</text></g>
+    <g class="part" style="--to: -18px"><path d="M50 91h12v20h-12ZM73 91h12v20h-12ZM96 91h12v20h-12ZM119 91h12v20h-12ZM142 91h12v20h-12ZM165 91h12v20h-12Z" fill="#999"/><path d="M36 103h158v57h-158Z" fill="#dcdcdc"/><path d="M36 131h158" stroke="#c4c4c4" stroke-width="2"/><rect x="95" y="112" width="40" height="8" rx="4" fill="#777"/><text class="name" x="216" y="136">Honey box</text></g>
+    <g class="part" style="--to: -54px"><path d="M26 85 115 64 204 85v20h-178Z" fill="#555"/><path d="M26 85h178v5h-178Z" fill="#333"/><text class="name" x="216" y="96">Roof</text></g>
+  </svg>
+  <dl>
+    <dt>Roof</dt><dd>Lifts off with one hand.</dd>
+    <dt>Honey box</dt><dd>Yours. Take a frame, leave the rest.</dd>
+    <dt>Nursery</dt><dd>Theirs. The queen lives here.</dd>
+    <dt>Floor</dt><dd>One small door, easy to guard.</dd>
+  </dl>
+  <button type="button"><span class="lift">Open the hive</span><span class="shut">Close it again</span></button>
+</main>
+<script>
+  const hive = document.querySelector(".hive");
+  document.querySelector("button").addEventListener("click", () => hive.classList.toggle("open"));
+</script>
+</html>

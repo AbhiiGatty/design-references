@@ -1,0 +1,10 @@
+# Things to play with: 3 recordings
+
+Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md).
+
+- **Lando Norris**, website 001. A labelled button swaps between touch play and page scroll, so the portrait effect never traps the thumb. In `play-has-a-door`.
+  [picture, 272 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Lando%20Norris/appsites/001-lando-norris-helmet-reveal-swipe-interaction/image-1.png) · [video, 4.2 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Lando%20Norris/appsites/001-lando-norris-helmet-reveal-swipe-interaction/video.mp4)
+- **Bread**, website 076. Scratch card reveals +50 while the offer text stays readable below; its own scratch hint is almost invisible. In `play-has-a-door`.
+  [picture, 123 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Bread/appsites/076-bread-daily-points-card-scratch-interaction/image-1.png) · [video, 0.7 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Bread/appsites/076-bread-daily-points-card-scratch-interaction/video.mp4)
+- **Melike Turgut**, website 100. Finger wipes sugar off sweets, delightful, but the only message is also covered and stays faint until wiped. In `play-has-a-door`.
+  [picture, 308 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Melike%20Turgut/appsites/100-melike-turgut-snow-wipe-gesture-animation/image-0.png) · [video, 5.0 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Melike%20Turgut/appsites/100-melike-turgut-snow-wipe-gesture-animation/video.mp4)

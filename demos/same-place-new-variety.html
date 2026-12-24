@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: same place, new variety</title>
+<!-- Our own demo with a made-up beekeeper. Plain and grey on purpose: take the idea, not the look.
+     The jar, the name and the facts never move. Each honey brings its own two tones and its own plant. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 960px; margin: auto; padding: 28px 24px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  .stage { display: grid; margin: 18px 0 14px; border-radius: 14px; overflow: hidden; }
+  .honey { grid-area: 1 / 1; display: grid; align-items: center; visibility: hidden; background: var(--ground); color: var(--ink); }
+  .honey.was { visibility: visible; }
+  .honey.on { visibility: visible; z-index: 1; }
+  .moved .on { animation-name: rise; animation-duration: .35s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
+  @keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  .pale { --ground: #f7f7f7; --ink: #3a3a3a; --in: #dedede; }
+  .mid { --ground: #c6c6c6; --ink: #1f1f1f; --in: #8a8a8a; }
+  .dark { --ground: #333; --ink: #f0f0f0; --in: #111; }
+  .honey svg { display: block; width: 100%; max-height: 330px; }
+  .words { padding: 0 20px 20px; }
+  h2 { font-size: 2rem; line-height: 1.1; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; margin-top: 8px; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; border: 0; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  label { position: relative; display: grid; place-content: center; min-height: 52px; padding: 4px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #888; overflow-wrap: anywhere; text-align: center; }
+  label:has(:checked) { background: #222; color: #fff; }
+  label:has(:focus-visible) { outline: 3px solid #222; outline-offset: 3px; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  @media (min-width: 640px) { .honey { grid-template-columns: 3fr 2fr; } .words { padding: 20px 28px 20px 0; } }
+  @media (prefers-reduced-motion: reduce) { .moved .on { animation: none; } }
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="jar" viewBox="0 0 320 240">
+    <path d="M112 84q0-16 16-16h64q16 0 16 16v112q0 18-18 18h-60q-18 0-18-18z" fill="#fff"/>
+    <path d="M118 96h84v98q0 14-14 14h-56q-14 0-14-14z" fill="var(--in)"/>
+    <path d="M112 84q0-16 16-16h64q16 0 16 16v112q0 18-18 18h-60q-18 0-18-18z" fill="none" stroke="var(--ink)" stroke-width="4"/>
+    <rect x="118" y="44" width="84" height="24" rx="5" fill="var(--ink)"/>
+    <path d="M112 124h96v48h-96z" fill="#fff" stroke="var(--ink)" stroke-width="4"/>
+    <path d="M160 134l12 7v14l-12 7-12-7v-14z" fill="none" stroke="#222" stroke-width="3"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 24 60" overflow="visible"><path d="M12 60C-6 36 2 10 12 0c10 10 18 36 0 60z"/></symbol>
+</svg>
+<main>
+  <h1>Three honeys from one hill</h1>
+  <div class="stage" role="status">
+    <section class="honey pale">
+      <svg viewBox="0 0 320 240" aria-hidden="true">
+        <g stroke="var(--ink)" stroke-width="3" fill="#cfcfcf"><path d="M20 30Q80 40 96 210M300 30Q240 40 224 210" fill="none"/><g id="twig"><ellipse cx="34" cy="52" rx="9" ry="17" transform="rotate(30 34 52)"/><ellipse cx="62" cy="24" rx="9" ry="17" transform="rotate(-50 62 24)"/><ellipse cx="54" cy="90" rx="9" ry="17" transform="rotate(50 54 90)"/><ellipse cx="94" cy="62" rx="9" ry="17" transform="rotate(-20 94 62)"/><ellipse cx="66" cy="138" rx="9" ry="17" transform="rotate(60 66 138)"/><ellipse cx="74" cy="184" rx="9" ry="17" transform="rotate(66 74 184)"/></g><use href="#twig" transform="matrix(-1 0 0 1 320 0)"/></g>
+        <use href="#jar"/>
+      </svg>
+      <div class="words"><h2>Acacia</h2><dl><dt>Taste</dt><dd>Light, like vanilla</dd><dt>In the jar</dt><dd>Stays runny</dd><dt>500 g</dt><dd>€9</dd></dl></div>
+    </section>
+    <section class="honey mid on">
+      <svg viewBox="0 0 320 240" aria-hidden="true">
+        <g id="heath" fill="none" stroke="var(--ink)" stroke-linecap="round"><path d="M30 240V80M58 240V40M88 240V96" stroke-width="3"/><path d="M30 80v90M58 40v120M88 96v84" stroke-width="15" stroke-dasharray="0 17" stroke="#6b6b6b"/><path d="M22 90v80M50 50v110M80 106v70M38 90v80M66 50v110M96 106v70" stroke-width="10" stroke-dasharray="0 17"/></g><use href="#heath" transform="matrix(-1 0 0 1 320 0)"/>
+        <use href="#jar"/>
+      </svg>
+      <div class="words"><h2>Heather</h2><dl><dt>Taste</dt><dd>Strong, a little bitter</dd><dt>In the jar</dt><dd>Thick, like jelly</dd><dt>500 g</dt><dd>€14</dd></dl></div>
+    </section>
+    <section class="honey dark">
+      <svg viewBox="0 0 320 240" aria-hidden="true">
+        <g id="hand" fill="#6e6e6e" stroke="var(--ink)" stroke-width="2"><path d="M66 130L84 240" stroke-width="4"/><use href="#leaf" x="46" y="26" width="40" height="104"/><use href="#leaf" x="46" y="26" width="40" height="104" transform="rotate(-48 66 130)"/><use href="#leaf" x="46" y="26" width="40" height="104" transform="rotate(48 66 130)"/><use href="#leaf" x="46" y="46" width="40" height="84" transform="rotate(-96 66 130)"/></g><use href="#hand" transform="matrix(-1 0 0 1 320 0)"/>
+        <use href="#jar"/>
+      </svg>
+      <div class="words"><h2>Chestnut</h2><dl><dt>Taste</dt><dd>Dark, like burnt sugar</dd><dt>In the jar</dt><dd>Stays runny</dd><dt>500 g</dt><dd>€11</dd></dl></div>
+    </section>
+  </div>
+  <fieldset>
+    <legend>Choose a honey</legend>
+    <label><input type="radio" name="honey" value="0">Acacia</label>
+    <label><input type="radio" name="honey" value="1" checked>Heather</label>
+    <label><input type="radio" name="honey" value="2">Chestnut</label>
+  </fieldset>
+</main>
+<script>
+  const all = document.querySelectorAll(".honey");
+  // The old honey stays below until the new one has covered it, so there is never an empty moment.
+  document.querySelector("fieldset").addEventListener("change", (e) => {
+    all[0].parentNode.classList.add("moved");
+    all.forEach((one, i) => {
+      one.classList.toggle("was", one.classList.contains("on"));
+      one.classList.toggle("on", i === Number(e.target.value));
+    });
+  });
+</script>
+</html>
