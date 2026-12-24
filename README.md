@@ -32,6 +32,14 @@ Nothing here needs to be installed or copied into a project. The [website playbo
 ## What is not here
 Other companies' videos, pictures, code or text. We link to them. Every word, drawing and demo here is our own.
 
+## License
+| What | License | You may |
+| --- | --- | --- |
+| The words and our drawings: entries, index, notes, ledger, benchmark results | [CC BY 4.0](LICENSE) | Use, share and change them, and name "Design references by AbhiiGatty" with a link |
+| The code: `demos` and every `tools` folder | [MIT](LICENSE-CODE) | Use it anywhere, and keep the notice |
+
+**Not covered:** the recordings, pictures, names and designs of others that we link to. They belong to their makers.
+
 ## Sources and thanks
 The study starts from [Open UI](https://github.com/21ar/open-ui) by 21ar, a large collection of recorded interactions. Everything shown there belongs to its makers. If something about your work is wrong here, please open an issue.
 
