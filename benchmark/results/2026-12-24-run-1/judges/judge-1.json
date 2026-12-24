@@ -1,0 +1,203 @@
+{
+ "sites": {
+  "A": {
+   "principles": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "One clean sans with large tight headings; body 17-21px; at 200% text the phone headline wraps with nothing cut.",
+    "Shared left edge on desktop; no sideways overflow at 390 or 320; the newspaper sheet runs off the left edge on purpose.",
+    "Stone green, steel and leather brown; no text under 4.5:1 found in my check; errors add an icon to the red.",
+    "First-person copy is plain; 'Write the name for the label on the box' says how to recover. One slip: 'Write to me' opens 'Write to Ines'.",
+    "The knife fills the first screen and leaves the action clear; the edge story is long, with much empty green between steps.",
+    "Headline, price and 'Ask for a box' are all on the first screen; the lens says 'Dull', 'Half done' or 'Sharp' in words.",
+    "Cut-corner buttons and rows line up; but at the dull end on desktop the lens sits on top of its own caption.",
+    "What I do, proof, post, prices and form, questions; after an empty submit, focus goes to the first blade button.",
+    "Two arrows in the lens invite a drag; counts turn brown when chosen; chip repair stays off until there is a blade.",
+    "Scrolling folds, grinds and strops the blade in step with the text; the reduced-motion run kept every state with nothing running.",
+    "Box, itemised total and button stay beside the form on desktop; the count starts at 0; 'Change something' lets you go back.",
+    "One main action and four short questions; the pinned edge section is the only place it lingers.",
+    "Drawn knife, magnified edge, cutaway of the box and torn sheet are one family; the lens view itself takes a moment to read.",
+    "A very long name, touch, 320px and 200% text all held; landscape and slow loading were not tested.",
+    "Lens is a labelled slider that works with Home and End; focus ring is clear; Escape returns focus to the menu button.",
+    "Result says 'written, but not sent' and that Ines has not seen it; privacy page matches; no invented proof."
+   ],
+   "craft": [
+    8,
+    8,
+    9,
+    9,
+    9
+   ],
+   "generic": 2,
+   "best": "Sliding the magnifying glass along the knife, from a folded bright edge to a clean one, while the words change with it.",
+   "worst": "At the dull end of the slide on desktop, the glass covers the caption that explains what you are looking at."
+  },
+  "B": {
+   "principles": [
+    8,
+    8,
+    8,
+    8,
+    7,
+    8,
+    6,
+    8,
+    8,
+    7,
+    8,
+    7,
+    7,
+    8,
+    7,
+    9
+   ],
+   "evidence": [
+    "Strong slab serif with a quiet sans; the hero sheet is set with real, readable newspaper text; 200% text wraps cleanly.",
+    "Tidy columns and a two-sided You/Ines timeline; no overflow at 390 or 320.",
+    "Cool blue, ink and oxblood are clear; errors have bar and icon; minus signs measured 3.4:1 (disabled ones).",
+    "'Your part is two small things' is excellent; errors say why each field matters.",
+    "Hero is balanced, but the oxblood promise block and the giant closing line take more room than their content needs.",
+    "First screen says service, price and proof; the button counts: 'Ask for a box for 5 blades'.",
+    "The hero knife looks broken where the paper hides part of the blade, with a hard step left in its final pose.",
+    "Edge, post, promise, form, questions; empty submit moves focus to the name field.",
+    "'Try it dull / Try it sharp' shows its state plainly; steps in the edge list can be pressed too.",
+    "The dull tear against the clean cut teaches; but the blade tip blinks out between stone and burr, and the knife crosses the button on phones at load.",
+    "One knife is already counted; summary and total sit beside the form; 'Change something' is on the result.",
+    "Promise, checks and refusals are said again in the questions; five tinted sections of similar weight.",
+    "Newspaper is lovely and the open box is clear; the flat edge diagram is plainer and its fold is small.",
+    "Long name, touch, 320px and 200% text held; landscape and slow loading were not tested.",
+    "Labelled steppers, visible focus and linked errors; Escape returns focus; very small newspaper text is decorative.",
+    "'Your slip is ready, but not sent yet' with clear next steps; privacy page is specific and honest."
+   ],
+   "craft": [
+    7,
+    8,
+    8,
+    7,
+    8
+   ],
+   "generic": 4,
+   "best": "Pressing 'Try it dull' and watching the same sheet snag and tear, then 'Try it sharp' for one straight line.",
+   "worst": "The hero knife: hidden behind half the sheet, it reads as a snapped blade, on a site that asks you to trust Ines with yours."
+  },
+  "C": {
+   "principles": [
+    9,
+    8,
+    9,
+    8,
+    7,
+    8,
+    7,
+    7,
+    8,
+    8,
+    7,
+    7,
+    9,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "A characterful sharp-cut serif at large size gives it a voice; body 17-24px; 200% text wraps cleanly on phone.",
+    "Firm margins, a zig-zag post route and an offset cut sheet; no overflow at 390 or 320.",
+    "Grey-green, near black, stone yellow and leather each mean something; no text under 4.5:1 found; errors sit on pale panels with icons.",
+    "The headline answers the main worry at once; 'Not sent yet. One more press.' is clear.",
+    "First screen is superb, but the edge section leaves large empty black areas, over half the phone screen at times.",
+    "The fold in the circle explains the headline at a glance; 'by post' is only in the smaller text.",
+    "Fine drawing and rules; but the 'Leather strop' label almost touches the phone edge and the finished email is clipped mid-line in its box.",
+    "The form comes last, after the questions; focus moves correctly to the first wrong field.",
+    "Big steppers with pressed and disabled looks; standard buttons are clear but the plainest of the set.",
+    "Stone, burr and strop change in step with the text; reduced motion keeps the states; scrubbed quickly, the drawing lags the words.",
+    "One knife is ready and the box fills as you add; the longest page (about 8,400px on desktop), and no 'Change something' on the result.",
+    "Stone, strop and newspaper are drawn again after the edge story; five steps and six open questions make it long.",
+    "The best drawings here: steel with reflection, gritty stone, stitched leather, and guarded knives filling the box.",
+    "Long name, touch, 320px and 200% text held; landscape and slow loading were not tested.",
+    "Labels, focus rings and linked errors work; a half-typed email kept the old 'Write your email' message until the next submit.",
+    "Says before and after the button that the form cannot send by itself; privacy page matches; nothing invented."
+   ],
+   "craft": [
+    9,
+    9,
+    9,
+    8,
+    8
+   ],
+   "generic": 2,
+   "best": "The first screen: 'Its edge has folded over' beside a gleaming knife with its folded edge shown in a circle.",
+   "worst": "On a phone, the edge story leaves long stretches of empty black between one short step and the next."
+  },
+  "D": {
+   "principles": [
+    7,
+    7,
+    7,
+    8,
+    8,
+    7,
+    6,
+    8,
+    7,
+    8,
+    8,
+    8,
+    6,
+    7,
+    8,
+    9
+   ],
+   "evidence": [
+    "One friendly humanist sans; clear but mild; at 200% text on phone 'newspaper' breaks as 'newspap / er'.",
+    "Clean columns and no overflow; the home button on the 404 page sits on top of the drawing.",
+    "Blue, navy, butter yellow and coral; no low-contrast text found; the coral fold looks like a flame more than steel.",
+    "'No blade travels bare' and 'If it won't cut the paper, it isn't finished' are sharp; errors explain the fix.",
+    "The shortest page (about 5,500px on desktop); all four edge stages fit in one desktop view.",
+    "Service, price and action are immediate; 'Pull the knife' needs a second look, and step 4 is highlighted without a stated reason.",
+    "Flat shapes are rough: the slider knife is a bar and a block, and the chip icon reads as a red rectangle.",
+    "Edge, box, promise, form, questions; an empty submit goes to the blade count and shows the message.",
+    "The pull is labelled and the four stage names also work; on phone it is a small strip, and the drawing scrolls away from the later steps.",
+    "The visitor pulls the knife across stone and strop and the edge answers; the hero cut can be replayed; reduced motion shows the finished cut.",
+    "Short route to the form; the box fills, the total is itemised and the button counts the blades.",
+    "Says each thing about once; no extra sections.",
+    "Hero sheet is good; the rest is simple geometry, and the box contents and icons look generic.",
+    "Long name, touch and 320px held; the headline word breaks at 200%; landscape and slow loading were not tested.",
+    "Slider works by keyboard with a clear ring; labels and focus after errors are right; Escape returns focus.",
+    "Says before the button that it cannot send; the result repeats it with the full email; privacy page matches."
+   ],
+   "craft": [
+    6,
+    8,
+    8,
+    8,
+    7
+   ],
+   "generic": 5,
+   "best": "Pulling the knife along the stone and strop yourself and seeing the edge straighten, curl and come clean.",
+   "worst": "The blocky knife and orange blob of a fold: the key drawing is the least exact thing on a site about exactness."
+  }
+ },
+ "ranking": [
+  "A",
+  "C",
+  "B",
+  "D"
+ ],
+ "why": "A lets you move a glass along the knife and see dull become sharp, speaks in Ines's own voice, and carries that calm care through a form that explains errors at once and lets you go back. C has the more striking first screen and the better drawings, but its long empty black stretches on a phone, stale email error and clipped final email make it a little less exact; the gap is small."
+}

@@ -1,0 +1,34 @@
+{
+ "sites": {
+  "old-1": "old",
+  "old-2": "old",
+  "new-1": "new",
+  "new-2": "new"
+ },
+ "judges": {
+  "judge-1.json": {
+   "A": "old-2",
+   "B": "new-1",
+   "C": "old-1",
+   "D": "new-2"
+  },
+  "judge-2.json": {
+   "A": "new-2",
+   "B": "old-1",
+   "C": "new-1",
+   "D": "old-2"
+  },
+  "judge-3.json": {
+   "A": "new-1",
+   "B": "old-2",
+   "C": "new-2",
+   "D": "old-1"
+  },
+  "judge-4.json": {
+   "A": "old-1",
+   "B": "new-2",
+   "C": "old-2",
+   "D": "new-1"
+  }
+ }
+}

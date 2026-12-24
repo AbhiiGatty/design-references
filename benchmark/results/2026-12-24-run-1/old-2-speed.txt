@@ -1,0 +1,23 @@
+
+Speed of http://localhost:4203
+390px phone, computer slowed 4 times, no saved files
+
+ok    First view                         198.9  limit 500 KB
+ok    Whole page after scrolling         198.9  limit 1500 KB
+ok    Scripts                             26.1  limit 100 KB
+ok    Largest picture                     18.9  limit 200 KB close-up.svg
+ok    Main thing shown                     280  limit 2500 ms SECTION hero
+ok    Things that jump                       0  limit 0.1 
+ok    Page frozen while loading             52  limit 200 ms
+ok    Slowest frames while scrolling        20  limit 20 ms (usual 17ms, 602 frames)
+LOOK  Loaded twice                    mark.svg
+
+Heaviest files
+    29.2 KB  http://localhost:4203/assets/fonts/geologica.woff2?v=3688f2351f
+    25.9 KB  http://localhost:4203/
+    18.9 KB  http://localhost:4203/assets/art/close-up.svg?v=998973cfcd
+      18 KB  http://localhost:4203/assets/art/grain-2.svg?v=0a5195c174
+      18 KB  http://localhost:4203/assets/art/grain-1.svg?v=0d06142b70
+    15.2 KB  http://localhost:4203/assets/art/grain-3.svg?v=529f2d7464
+
+NOT CHECKED  Real phones, real mobile networks, heat and battery, and pages nobody asked about.

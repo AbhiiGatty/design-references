@@ -39,6 +39,7 @@ Nothing to speak of. A `clip-path`, a mask or one SVG symbol, used again and aga
 2. **Test each one.** Does it do a real job? Would a neighbor in the same street not have it? Can you draw it with one line, at 24 px? Keep the one with three yeses.
 3. **Write it as a rule, in one sentence:** "A barrel has a belly between flat ends, held by hoops."
 4. **Let it answer** at most five questions, one line each. What shape is the button? What frames a picture? What divides two parts? What repeats as a pattern? What moves, and how?
+   The detail decides more than shapes: also the surface, the light and the voice.
 5. **Write what stays plain:** text, forms, menu, spaces. Most of the page.
 6. **Take away** each use that has no reason. Three to five are enough.
 

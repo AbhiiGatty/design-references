@@ -2,7 +2,7 @@
 
 Every recording the study kept for this job, with its picture and video. The recordings belong to their makers: look and learn, never copy. The picture is usually the first moment only. How to pull one exact frame from a video: [find/README.md](README.md). Also look in [wait](wait.md).
 
-- **Ryuki Place**, website 068. Tapped tape flies into the player slot and page takes its colour; small grey labels then nearly vanish on blue.
+- **Ryuki Place**, website 068. Tapped tape flies into the player slot and page takes its colour; small grey labels then nearly vanish on blue. In `real-as-you-can-hold-it`.
   [picture, 105 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Ryuki%20Place/appsites/068-ryuki-place-cassette-play-tracks-interaction/image-1.png) · [video, 2.5 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Ryuki%20Place/appsites/068-ryuki-place-cassette-play-tracks-interaction/video.mp4)
 - **Alipay+**, brand film 036. Scan code, amount, pending and approved all happen in one centered card; background tint shifts with each step.
   [picture, 120 KB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Alipay%2B/motion/036-alipay-by-further/image-2.png) · [video, 1.8 MB](https://raw.githubusercontent.com/AbhiiGatty/open-ui/9cb21bdeb84792eefdb07a08a99145890113c048/library/by-app/Alipay%2B/motion/036-alipay-by-further/video.mp4)

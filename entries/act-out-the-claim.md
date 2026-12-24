@@ -35,6 +35,7 @@ Show the end, and leave a trace of the beginning in it, such as an outline of wh
 Light. A few shapes moved with `transform` and `opacity`. No film is needed.
 
 ## Make it yours
+The first proof you think of is the one everybody thinks of. Write three. Take the one only this owner could show, or the fact that would change the customer's mind.
 1. Write the claim with a verb and a thing in it. If there is no thing, write it again.
 2. What does the customer hand over, and what do they carry home? Draw these two first.
 3. Which one moment of the work would they love to watch? Keep that and drop the rest.

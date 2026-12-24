@@ -1,0 +1,203 @@
+{
+ "sites": {
+  "A": {
+   "principles": [
+    8,
+    7,
+    8,
+    8,
+    7,
+    8,
+    7,
+    8,
+    8,
+    8,
+    7,
+    8,
+    9,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Sturdy serif headline at 1440 and 390 breaks cleanly by sense, two lines and four lines; captions beside the hero button are small.",
+    "Left edge holds through every section; the shifted lower newspaper sheet breaks it on purpose. No overflow at 320 px, 3 px at 200% text.",
+    "Sage, near-black, stone yellow and leather brown each match a material; errors sit on white panels with an icon, and no text measured under 4.5:1.",
+    "The headline gives the reader the key fact at once; errors say what to do ('Write your name, so the box finds you').",
+    "The page is long (8,426 px at 1440) and the dark edge section leaves large empty areas between steps; the knife earns its size.",
+    "One dark main button repeated, prices visible in the form, and 'Not sent yet. One more press.' states the result plainly.",
+    "The blade drawing is finely finished, but the moving stone is sliced by a hard vertical line at 1440 and the 'Leather strop' label touches the phone's right edge.",
+    "Fact, edge, maker, post, test, questions, form: a sensible order, and tab order follows it; questions come before the price list.",
+    "48 px steppers with a greyed minus at zero, clear focus rings, dark hover; nothing in the edge drawing invites touch and nothing needs to.",
+    "Scroll drives stone, burr and strop on one pinned blade; reduced motion left no running animations and kept every step readable.",
+    "One knife is preset, so only three fields remain; the form is far down, but the header button reaches it in one press.",
+    "One action throughout and no decoration without a job; the tool drawings repeat what the edge section already showed.",
+    "The steel knife with its round close-up, and guarded knives and scissors filling the box, are the best drawings of the four.",
+    "Touch, 320 px, a long name and wrong email all worked; the finished message sits in a small scrolling box that hides the address.",
+    "Focus moves to the first wrong field and then to the result; steppers have full names; Escape closes the menu and returns focus.",
+    "Says before the button that the form cannot send, says again after that Ines has not seen it, and shows the contact address openly."
+   ],
+   "craft": [
+    9,
+    9,
+    9,
+    8,
+    9
+   ],
+   "generic": 2,
+   "best": "The first screen: 'Your knife isn't worn out. Its edge has folded over.' above a steel knife with a close-up of the folded edge.",
+   "worst": "The long dark scroll on desktop, with much empty space and a stone cut off by a hard invisible edge as it moves away."
+  },
+  "B": {
+   "principles": [
+    7,
+    8,
+    7,
+    8,
+    8,
+    8,
+    6,
+    8,
+    8,
+    7,
+    8,
+    8,
+    7,
+    7,
+    7,
+    9
+   ],
+   "evidence": [
+    "One clear humanist face, readable at all sizes; the four-line desktop headline is long and plain and the step text is small.",
+    "Steady two-column grid with matching edges at 1440 and 390; no overflow at 320 px, even with 200% text.",
+    "Blue, navy and pale yellow blocks stay readable and coral marks the bad metal; the large flat blue areas feel cold.",
+    "Plain, specific words: 'Post your dull knives. Get them back cutting newspaper'; the button counts the blades.",
+    "Shortest page (5,525 px at 1440); the edge lesson fits one screen, though the empty box is large before any blade is added.",
+    "Selected steppers turn navy, the total itemises the discount, and each section has one job.",
+    "On the phone, a wrong email scrolls the focused field half under the header; the 404 button overlaps the newspaper drawing.",
+    "Promise, edge, post, guarantee, form, questions follow a buyer's doubts; tab order matches.",
+    "'Pull the knife' is a real drag control with four named buttons as another way in; 44 px or larger.",
+    "The hero cut and the pull both explain; very fast arrow presses returned the knife to the start, slower presses worked. Reduced motion shows the finished cut.",
+    "Live itemised box beside the form, 'Change something' after finishing, and a short route to the form.",
+    "Few sections and little repetition; the headline and newspaper make one point together.",
+    "The newspaper and guarded box are clear, but the flat knife and grey blade wedge look like stock vector work.",
+    "Touch drag, long names and 320 px worked; the header drops its main button at 320 px.",
+    "Range speaks 'Stone', 'Burr', 'Strop'; errors have icon, text and focus, but the phone field is partly hidden when it takes focus.",
+    "States before and after the button that nothing is sent and nothing is paid; the full message is shown."
+   ],
+   "craft": [
+    6,
+    8,
+    8,
+    8,
+    7
+   ],
+   "generic": 4,
+   "best": "Pulling the small knife along stone and strop while the enlarged edge changes above it.",
+   "worst": "The flat blue blocks and simple vector knife feel ordinary, and the wrong-email field lands half under the phone header."
+  },
+  "C": {
+   "principles": [
+    8,
+    7,
+    7,
+    8,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    7,
+    7
+   ],
+   "evidence": [
+    "Large tight sans headline is firm and legible, with good text sizes on phone; four short lines use much phone height.",
+    "Common left edge and tidy form columns; the newspaper bleeds off the left on purpose. No overflow at 320 px or at 200% text.",
+    "Whetstone green and leather brown fit the trade; the edge section is pale on pale and the disabled '+ 9 cr' looks faint.",
+    "First-person words build trust: 'the hands on your knife are mine'; error messages explain the fix.",
+    "Knife and glass fill the first screen well; the pinned edge section leaves half the desktop empty between short texts.",
+    "The close-up inside the glass needs its caption to be understood; the form and running total are very clear.",
+    "Fine steel and cardboard drawing; the 'Water stone' line crosses the stone, and the glass's focus box cuts through the caption.",
+    "Order is sound, but on the phone the maker's story comes between the strop and the newspaper test it leads to.",
+    "The glass shows arrows and drags well by touch; steppers are 48 px and turn brown when used.",
+    "Scroll shows both stones cutting and the burr leaving; the glass gives control. Reduced motion left nothing running.",
+    "Total and button stay beside the form on desktop; an empty form sends focus straight to adding a knife.",
+    "Calm, one action, no filler; the guarantee appears twice.",
+    "The glass, the torn edge against the clean cut and the cut-through box each show something words cannot.",
+    "Touch, long name, wrong email and 320 px all held; the header wraps to three rows at 200% text.",
+    "Good names, spoken glass states and moved focus, but one arrow press moves the glass one thousandth, so it seems stuck by keyboard.",
+    "The result says honestly that nothing was sent, but the note by the button speaks only of payment and leaves that for later."
+   ],
+   "craft": [
+    8,
+    8,
+    8,
+    8,
+    9
+   ],
+   "generic": 3,
+   "best": "The sheet torn along its top 'by a dull knife' and sliced below 'by a sharp one', with the promise printed on it.",
+   "worst": "The glass barely moves with arrow keys, and what it shows is hard to read without the caption."
+  },
+  "D": {
+   "principles": [
+    8,
+    8,
+    8,
+    9,
+    8,
+    8,
+    7,
+    8,
+    8,
+    8,
+    8,
+    7,
+    8,
+    7,
+    8,
+    7
+   ],
+   "evidence": [
+    "Warm serif with a clean sans; strong size steps and a readable real newspaper column; the footer line is oversized.",
+    "The edge drawing, timeline and order slip share firm margins at 1440; at 320 px with 200% text the headline is clipped.",
+    "Grey-blue with one deep red for action and burr; errors use a brighter red with icon and text.",
+    "'Your part is two small things' and You/Ines tags remove doubt; the button says 'Ask for a box for 6 blades'.",
+    "Text and newspaper share the first screen evenly; the edge lesson keeps drawing and all steps together.",
+    "The dull and sharp switch, highlighted step and itemised slip always show the current state.",
+    "Slip and labels align well; the parted headline shows its 'y' twice and the box and blade drawings are simple.",
+    "Result, method, post, promise, form, questions is a natural order; tabs follow it.",
+    "The dull/sharp pair looks pressable and shows its choice; steps can be pressed too; targets are 44 px or more.",
+    "The dull knife snags and tears where the sharp one makes a straight cut; reduced motion shows the finished cut at once.",
+    "One knife is preset, total and button sit beside the form, and the result offers 'Change something'.",
+    "Two versions of the test are justified, but there are many ruled lists and the promise block repeats later answers.",
+    "A real written newspaper that tears or slices is memorable; the open box is clear but plain.",
+    "Touch, wrong email and a long name worked; enlarged text at 320 px cuts 'newspaper.' at the screen edge.",
+    "Named steppers, spoken test result and moved focus; on desktop the first error's text falls below the screen after an empty send.",
+    "The result says 'ready, but not sent yet' and why; before the button it mentions payment but not that the form cannot send."
+   ],
+   "craft": [
+    8,
+    9,
+    8,
+    9,
+    8
+   ],
+   "generic": 3,
+   "best": "'Try it dull': the knife snags and rips the newspaper, then 'Try it sharp' draws one clean line.",
+   "worst": "On desktop, an empty send leaves the first field at the bottom edge with its error message out of sight."
+  }
+ },
+ "ranking": [
+  "A",
+  "D",
+  "C",
+  "B"
+ ],
+ "why": "A beats D because its first screen teaches the one fact that changes a cook's mind and proves it with the finest drawing of the four, then carries the same edge through stone, burr and strop. D has the better toy and a very clear slip, but its blade and box drawings are plainer and it tells the visitor less early that the form cannot send."
+}

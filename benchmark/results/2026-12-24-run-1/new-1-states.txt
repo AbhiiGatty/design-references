@@ -1,0 +1,5 @@
+
+16 kinds of controls on http://localhost:4202 at 390px. Pictures: <folder>
+Every state it tried looks different from the one before.
+
+NOT CHECKED  Whether a state feels like what it means, loading, empty, success and error messages, touch, and controls that appear later. Use --open for a menu or a pop-up.

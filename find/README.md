@@ -1,12 +1,12 @@
 # Find the exact recording
 
-For when an entry is not enough and you want to see it yourself: "I need a pricing choice", so open `choose`. 336 recordings, sorted by the job they do on a page. Each has one line on what it teaches, its picture and its video, both at a fixed commit of the owner's copy of [Open UI](https://github.com/21ar/open-ui).
+For when an entry is not enough and you want to see it yourself: "I need a pricing choice", so open `choose`. 338 recordings, sorted by the job they do on a page. Each has one line on what it teaches, its picture and its video, both at a fixed commit of the owner's copy of [Open UI](https://github.com/21ar/open-ui).
 
 | Job | Recordings | File |
 | --- | --- | --- |
 | [First screens](first-screen.md) | 33 | 17 KB |
 | [Explaining](explain.md) | 71 | 37 KB |
-| [Showing a product](show-product.md) | 33 | 17 KB |
+| [Showing a product](show-product.md) | 34 | 18 KB |
 | [Comparing](compare.md) | 17 | 9 KB |
 | [Choosing, and prices](choose.md) | 38 | 20 KB |
 | [Proof](prove.md) | 21 | 11 KB |
@@ -16,7 +16,7 @@ For when an entry is not enough and you want to see it yourself: "I need a prici
 | [Success, errors and undo](confirm.md) | 26 | 14 KB |
 | [From one page or view to the next](between-pages.md) | 9 | 5 KB |
 | [Footers](footer.md) | 2 | 1 KB |
-| [Character and brand](brand.md) | 11 | 5 KB |
+| [Character and brand](brand.md) | 12 | 6 KB |
 | [Things to play with](play.md) | 3 | 2 KB |
 | [Lists](list.md) | 11 | 6 KB |
 

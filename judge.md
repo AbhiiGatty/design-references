@@ -14,7 +14,7 @@ For anyone who must say whether a page works: the builder looking at the first v
 - Write down every other no as well, with what the visitor loses. Two or more: change the idea, or take it out. The playbook's own levels decide what holds a release.
 - A question that cannot apply is left out. "Not tested" is never a yes.
 
-## Ten questions for every page
+## Eleven questions for every page
 Yes is always the good answer.
 
 | | How to see it |
@@ -28,7 +28,8 @@ Yes is always the good answer.
 | 7. **Can every claim be traced?** | Each number, name and review has a source. If not, it goes |
 | 8. **Does each section add something new?** | Say in five words what each one adds. Two with the same answer become one |
 | 9. **Does the button say what happens?** | "Book Tuesday at 9", not "Submit" |
-| 10. **Is one idea carried through?** | The same object or shape comes back with the same meaning. It is not a sample book |
+| 10. **Is the main picture as good as the idea?** | Look at it alone, large. You can tell what it is made of, and where the light comes from. If it looks like an icon or a chart, it is not finished, unless the brand is flat on purpose |
+| 11. **Is one idea carried through?** | The same object or shape comes back with the same meaning. It is not a sample book |
 
 ## What not to mark down
 - A plain line between two sections. That is the normal choice.

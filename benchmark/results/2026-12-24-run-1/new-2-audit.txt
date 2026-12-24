@@ -1,0 +1,24 @@
+
+Playbook audit of http://localhost:4204/
+Read 3 of 3 pages at 320, 390, 768, 1440, 2560px in Chrome: / /design /privacy
+
+STEPS  do = work to do, check = looks done, confirm it, ask = the owner decides, skip = not needed
+ 1. Understand                  do     no docs/playbook.md found, so the audience and offer are not written down
+ 2. Identity and design guide   do     guide at /design
+ 3. Core pages and components   check  3 pages, 8 dialogs, 7 contact links, 5 downloads
+ 4. Blog                        ask    no blog found. Skip unless the owner has things to say every month
+ 5. Motion                      check  no page transitions, which is fine without a blog. Nothing travelled with reduced motion on
+ 6. Images                      check  2 link previews across 3 pages
+ 7. Policy pages                check  policy pages: /privacy. Saved in the browser: nothing seen. Other hosts: none
+ 8. Metrics and forms           do     1 forms. Bot check in code: unknown
+ 9. Search and answer engines   check  sitemap: yes. llms.txt: yes
+10. Reviews                     do     always, after the steps above
+11. Release                     ask    is this going live? version.json is there
+
+PAGES  found: 404, design, privacy
+       not found: about, accessibility, blog, credits, security, shots, terms. Step 3 says when a site needs each.
+
+FINDINGS  none
+
+NOT CHECKED  How it looks, whether the words are true, screen readers, real phones, Safari and Firefox, reduced motion after a press, real form delivery, load speed.
+Contrast was skipped for 4 pieces of text on pictures, gradients or see-through layers. No --project was given, so the code was not read.
