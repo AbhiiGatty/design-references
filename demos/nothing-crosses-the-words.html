@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: a lane for the picture, a place for the words</title>
+<!-- Our own demo with made-up balloon flights. Plain and grey on purpose: take the idea, not the look.
+     Two cures in one scene: the balloon rises in its own lane, and on a wide screen the cloud passes behind the solid card. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  .sky { position: relative; min-height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto minmax(270px, 1fr); gap: 20px; padding: 20px; background: linear-gradient(#cfcfcf, #ececec); }
+  .card { position: relative; z-index: 2; padding: 24px; border-radius: 16px; background: #fff; }
+  h1 { font-size: clamp(2rem, min(8vw, 12svh), 4.2rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+  p { margin: 12px 0 18px; max-width: 36ch; text-wrap: pretty; }
+  .do { display: flex; flex-wrap: wrap; gap: 10px; }
+  a, button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #222; border-radius: 24px; font: inherit; }
+  a { background: #222; color: #fff; text-decoration: none; }
+  button { background: none; color: inherit; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  /* The lane clips the balloon, so it can never reach the card, at any size. */
+  .lane { position: relative; z-index: 1; overflow: hidden; }
+  svg { fill: none; stroke: #222; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .balloon { position: absolute; left: 50%; top: 12px; height: min(240px, calc(100% - 24px)); width: 170px; margin-left: -85px; }
+  .cloud { position: absolute; left: 0; bottom: 14%; width: 150px; stroke: none; fill: #fafafa; }
+  .sky .cloud { transform: translateX(calc(100vw - 110px)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .balloon { animation-name: rise; animation-duration: 3s; animation-timing-function: cubic-bezier(.2, .5, .2, 1); }
+    .cloud { animation-name: drift; animation-duration: 4s; animation-timing-function: ease-out; }
+    .again .balloon { animation-name: rise-again; }
+    .again .cloud { animation-name: drift-again; }
+    @keyframes rise { from { transform: translateY(110%); } }
+    @keyframes rise-again { from { transform: translateY(110%); } }
+    @keyframes drift { from { transform: translateX(-150px); } }
+    @keyframes drift-again { from { transform: translateX(-150px); } }
+  }
+  @media (min-width: 760px) {
+    .sky { grid-template: 1fr / minmax(0, 1.2fr) minmax(260px, 1fr); align-items: center; padding: 32px max(32px, calc(50vw - 560px)); }
+    .card { padding: 36px; }
+    .lane { align-self: stretch; }
+    .balloon { top: 14%; height: min(420px, 66%); width: 300px; margin-left: -150px; }
+    .cloud { bottom: 42%; width: 230px; }
+    .sky .cloud { transform: translateX(calc(100vw - 260px)); }
+  }
+  @media (prefers-reduced-motion: reduce) { button { display: none; } }
+</style>
+<div class="sky">
+  <main class="card">
+    <h1>See your own roof from the air.</h1>
+    <p>One hour up, at sunrise, for four people. £140 each. If the wind is wrong, we choose another day.</p>
+    <div class="do"><a href="#book">Choose a morning</a><button type="button" onclick="document.querySelector('.sky').classList.toggle('again')">Fly again</button></div>
+  </main>
+  <div class="lane" role="img" aria-label="A balloon with a basket, high in the sky">
+    <svg class="balloon" viewBox="0 0 170 240"><path d="M85 8C36 8 10 44 10 82c0 44 40 68 56 98h38c16-30 56-54 56-98C160 44 134 8 85 8z" fill="#fff"/><path d="M85 8C62 30 54 56 54 84c0 40 14 66 20 96M85 8c23 22 31 48 31 76 0 40-14 66-20 96M70 180l4 26M100 180l-4 26"/><path d="M68 206h34v24q0 4-4 4H72q-4 0-4-4z" fill="#444"/></svg>
+  </div>
+  <svg class="cloud" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 56a18 18 0 0 1 4-36 30 30 0 0 1 54-6 24 24 0 0 1 38 12 16 16 0 0 1 14 30z"/></svg>
+</div>
+</html>

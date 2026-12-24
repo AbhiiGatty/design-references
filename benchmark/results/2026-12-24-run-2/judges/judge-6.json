@@ -1,0 +1,203 @@
+{
+ "sites": {
+  "A": {
+   "principles": [
+    8,
+    7,
+    8,
+    8,
+    6,
+    8,
+    6,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    7,
+    8,
+    9
+   ],
+   "evidence": [
+    "One rounded sans (Geologica) at confident sizes; hero sets in two clean lines at 1440 and four at 390, and still wraps at 200% text.",
+    "Shared left edge and no sideways overflow at 390 or 320; the promise section leaves a narrow right column with small text beside a huge sheet.",
+    "Stone green, paper white and leather brown with red errors that also carry an icon; the green stones on green ground are low in contrast.",
+    "First-person voice, 'Your request is written, but not sent.' and email errors that name the missing part.",
+    "The edge section leaves large empty green areas at 1440, with small text far from the drawing.",
+    "'Goes out dull. Comes back sharp.' plus one line and one button say it at once; prices and total sit beside the button.",
+    "The lens covers its own caption when dragged left ('The bright...' runs under the glass), and the 'Water stone' label line runs across the stone.",
+    "Edge, promise, post, price, questions; tab order follows it and errors move focus to the first bad control.",
+    "48px steppers, disabled minus, filled count when chosen, arrows on the lens; the lens is also a keyboard range input.",
+    "The edge changes as you scroll and the lens follows the pointer; with reduced motion no animation runs and every stage still shows.",
+    "Counts, live box, total and submit stay together at 1440; typed 999 is held to 20.",
+    "One main action, four short questions, little repetition.",
+    "The knife and lens are well drawn; the newspaper is grey bars and the cross-section is plain by comparison.",
+    "Works by touch and at 844 by 390, a long name wraps in the result; on a phone the summary box comes after the address fields.",
+    "Named steppers, visible 3px focus, errors tied to fields, menu closes on Escape and returns focus.",
+    "Says there is no server, that Ines has not seen it, and that nothing is stored; no invented proof."
+   ],
+   "craft": [
+    7,
+    8,
+    8,
+    8,
+    8
+   ],
+   "generic": 3,
+   "best": "Dragging the round glass along the hero knife and watching a folded edge turn straight.",
+   "worst": "Dragged to the handle, the glass sits on top of the caption that explains it."
+  },
+  "B": {
+   "principles": [
+    7,
+    8,
+    8,
+    8,
+    8,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    6,
+    7,
+    9
+   ],
+   "evidence": [
+    "Piazzolla with Rosario feels like a printed paper and reads well, but at 200% root text the phone headline is clipped at the right edge.",
+    "Offset hero, five even steps and a two-column form share edges; no overflow at 390 or 320 at normal size.",
+    "Safety yellow is kept for actions, guards and the current step, on stone grey and ink; errors have icon, text and tint.",
+    "'Next: cut a new edge' and 'One step left: send it to Ines' tell you exactly what a press does.",
+    "The knife gets a full-width stage and the edge drawing fills its panel; the page is the shortest of the four.",
+    "The headline explains the fault, but the hero copy only implies post, and desktop links hide behind a menu icon at 1440.",
+    "Cut paper angles, shadows, labels and joined steppers are tidy; the double focus ring is exact.",
+    "Edge, post, person, promise, box, questions; errors go to the first bad field in order.",
+    "Radio steps, a Next button, yellow plus buttons and a submit that counts blades; targets are 48px or more.",
+    "Stone cuts, curl appears and strop wipes it off when you press; reduced motion runs no animation.",
+    "Four presses show the whole process with no long scroll; the parcel and line-by-line price update at once.",
+    "One action repeated with care, and the header button leaves when the form is in view.",
+    "Hero knife, wet stone, strop and yellow guards are the most convincing set of drawn objects here.",
+    "Good by touch and in a long-name result; enlarged text is cut off on a phone and a phone in landscape loses the hero knife.",
+    "Native radios, named steppers, alert text and focus return work; text clipped at 200% is a real fault.",
+    "Plain about no server and no payment, shows the whole email first, and lets you go back and change it."
+   ],
+   "craft": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "generic": 3,
+   "best": "The hero knife lying in a clean cut through a sheet of newspaper whose lower edge is torn.",
+   "worst": "At 200% text on a phone the headline and lead run off the right edge and cannot be read in full."
+  },
+  "C": {
+   "principles": [
+    8,
+    7,
+    7,
+    8,
+    7,
+    8,
+    6,
+    7,
+    7,
+    8,
+    7,
+    7,
+    7,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Grenze headings have a blade-like cut and pair well with Schibsted Grotesk; the small captions are 13 to 14px.",
+    "Clear columns and no overflow at 390 or 320; the parcel is a very tall, mostly empty column beside the form.",
+    "Strong ink, green, yellow and leather bands with readable text; the full yellow form area is loud for a calm brief.",
+    "'Not sent yet. One more press.' is excellent, and each error says what to write.",
+    "The dark edge section and the giant parcel take much more room than their content needs at 1440.",
+    "The hero names the fault, the service, the price and the action; the inset shows the fold straight away.",
+    "The whole blade widens at the burr stage, so the steel seems to change size, and the 'Leather strop' tag touches the phone's right edge.",
+    "The order is logical, but prices and the form come last, after the questions, some 6,000px down on a phone.",
+    "48px steppers and clear focus rings; the main button is a plain dark box and the drawing gives no cue to scroll.",
+    "Stone and strop slide in as you read and the newspaper parts; reduced motion keeps each stage without animation.",
+    "One knife is already counted, so it is quick, but a visitor must notice that before adding their own.",
+    "The tools are shown again right after the edge section, and promise and questions repeat the same facts.",
+    "The knife and its reflection are good; stone, strop and parcel are flat and simpler than the hero.",
+    "Works by touch, at 844 by 390, at 200% text and with a long name.",
+    "Named controls, tied errors, status text for the result, visible focus and Escape on the menu.",
+    "Says the form cannot send yet before and after the press, and lists what happens next."
+   ],
+   "craft": [
+    7,
+    8,
+    8,
+    7,
+    7
+   ],
+   "generic": 4,
+   "best": "The newspaper sheet is sliced by the scroll, and the questions are printed on the lower half.",
+   "worst": "At the burr stage the blade itself grows wider, which muddles the one thing the drawing must explain."
+  },
+  "D": {
+   "principles": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    8,
+    8,
+    8,
+    9,
+    8,
+    7,
+    9,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Grenze and Commissioner are sharp and calm, with a strong size step and clean wrapping at 390 and at 200% text.",
+    "Shared edges, ruled lists and a sticky summary hold together; no overflow at 390 or 320.",
+    "Oxblood is kept for action and promise on wet-stone blue; errors use icon and text, though dimmed steps are faint.",
+    "The button reads 'Ask for a box: 1 blade, 14 cr' and the result says 'Written, but not sent yet.'",
+    "Hero knife, big edge drawing and form each get fitting room; some dark space is left between steps.",
+    "First screen gives fault, fix, post, price, time and promise with one clear button.",
+    "Bevels, shadows, the shared curved button shape and focus rings are careful; the big burr reads as a slightly ragged strip.",
+    "Fault, work, proof, post, form, questions follows a buyer's doubts, and focus lands on the first error.",
+    "Curved buttons match the logo, steppers are 46 by 48 and rows colour when chosen; plus and minus have no border between them.",
+    "Stone and strop travel along the edge, change its surface, and then it cuts newspaper; reduced motion shows each still stage.",
+    "Live itemised summary stays beside the form and typed 999 is held to 20; one knife is counted for you.",
+    "Focused, but price, five days and the promise appear in the hero cards and again below.",
+    "The edge is drawn as a solid piece of steel with a fold, scratches, burr and polish, and the torn and cut sheets prove the point.",
+    "Works by touch, at 844 by 390, at 200% text and with a long name; the enlarged header button wraps.",
+    "Steppers have full spoken names, errors are tied to fields, focus is visible and Escape returns to the menu button.",
+    "Says nothing leaves the page until you send it, shows the full text, and the privacy page even covers the clipboard."
+   ],
+   "craft": [
+    8,
+    9,
+    9,
+    9,
+    9
+   ],
+   "generic": 3,
+   "best": "The stone runs along the folded edge, the strop polishes it, and the same edge then drops through newspaper.",
+   "worst": "The three fact cards under the hero are a familiar layout and repeat what comes later."
+  }
+ },
+ "ranking": [
+  "D",
+  "B",
+  "A",
+  "C"
+ ],
+ "why": "D explains the work best: one solid-looking edge is folded, ground, stropped and then cuts newspaper as you scroll, and its first screen also answers price, time and risk. B has an equally strong hero and a neat press-through drawing, but its edge is a flatter diagram, its desktop links are hidden, and its phone headline is cut off at 200% text."
+}

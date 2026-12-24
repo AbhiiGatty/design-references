@@ -1,25 +1,38 @@
 # Design references
 
-Notes on websites and motion that work, written so an AI agent or a person can find the right one, learn from it, and make something of their own.
+Notes on websites and motion that work and that fail. **Our notes explain why something works, and each one leads to the exact screenshot and the exact video it comes from**, in a [copy of Open UI](https://github.com/AbhiiGatty/open-ui) that stays the same. An AI agent or a person can find the right one, look at it, learn from it, and make something of their own.
 
-**Status:** just started. The study is under way and the library is still empty.
+## Start here
+Read [`index.json`](https://raw.githubusercontent.com/AbhiiGatty/design-references/main/index.json). It is about 20 KB, and it is enough to choose from.
 
-## How it is used
+| You are | Do this |
+| --- | --- |
+| **Building** | Write down the hardest thing for a visitor to understand, believe or choose. Sketch your own idea. Then open one to three entries for the whole site |
+| **Judging** | Read [`judge.md`](judge.md). Match what you see with the `sign` lines in the index, and answer that entry's card |
+| **Looking for a recording** | Open the entry's page in [`sources`](sources), or [`find`](find/README.md) for all of them, sorted by job |
+| **Offline** | Carry on without it, and say so |
 
-Nothing here needs to be installed or copied into a project. An agent reads one small index over the internet, picks one to three entries, and reads only those.
+Nothing here needs to be installed or copied into a project. The [website playbook](https://github.com/gattyworks/website-playbook) works without this library too.
 
-1. Read `index.json`. It is small on purpose.
-2. Choose by the job on the page and the feeling it needs, not by company.
-3. Read the entries. Open a video or picture only when the words are not enough.
-4. Take the idea, never the look.
+## What is in it
 
-The [website playbook](https://github.com/gattyworks/website-playbook) tells an agent when to look here. It works without this library too.
+| Folder | What it holds |
+| --- | --- |
+| [`entries`](entries) | One idea each: what works, what fails, when not to use it, and a card of questions with visible answers |
+| [`demos`](demos) | One small page for each entry, with a made-up business. Grey and plain on purpose |
+| [`sources`](sources) | For each entry, the picture, the video and the seconds to look at |
+| [`find`](find/README.md) | Every recording we kept, by the job it does on a page |
+| [`ledger`](ledger) | One line for all 2,475 recordings: looked at or not, kept or not, and why |
+| [`benchmark`](benchmark) | A repeatable test: does the playbook make better websites with this library? |
+| [`docs`](docs) | How entries are written, the structures we considered, and what reviewers found |
+| [`for-the-playbook`](for-the-playbook) | The one page the playbook needs |
 
-## What is here and what is not
+**Take the idea, never the look.** Two sites that read the same entry should not look related.
 
-- **Here:** our own notes, links to the original sites, and small demos we made ourselves.
-- **Not here:** other companies' videos, pictures, code or text. Each entry links to where they can be seen.
+## What is not here
+Other companies' videos, pictures, code or text. We link to them. Every word, drawing and demo here is our own.
 
 ## Sources and thanks
+The study starts from [Open UI](https://github.com/21ar/open-ui) by 21ar, a large collection of recorded interactions. Everything shown there belongs to its makers. If something about your work is wrong here, please open an issue.
 
-The first study starts from [Open UI](https://github.com/21ar/open-ui) by 21ar, a large collection of recorded interactions. Everything shown there belongs to its makers. If something about your work is wrong here, please open an issue.
+To check the library: `node tools/check.mjs`

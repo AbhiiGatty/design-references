@@ -1,0 +1,13 @@
+
+15 kinds of controls on http://localhost:4203 at 390px. Pictures: <folder>
+
+[high] A field with a mistake looks like any other
+  - field “Move the glass along the edge”
+
+[medium] Disabled looks ready to use
+  - field “Move the glass along the edge”
+
+[medium] Nothing answers a pointer or a press
+  - button “One less: Kitchen knife”
+
+NOT CHECKED  Whether a state feels like what it means, loading, empty, success and error messages, touch, and controls that appear later. Use --open for a menu or a pop-up.

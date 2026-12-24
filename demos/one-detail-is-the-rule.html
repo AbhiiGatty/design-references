@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: one detail is the rule</title>
+<!-- Our own demo with a made-up barrel maker. Plain and grey on purpose: take the idea, not the look.
+     The detail: a barrel has a belly between flat ends, held by hoops. The rule: what you can press or look into has the belly.
+     A line on this page is a hoop. The one movement is the real one: hoops are driven toward the belly, and that closes the gaps. -->
+<style>
+  :root { --belly: url(#belly); --hoop: 5px; --ink: #262626; --wood: #cfcfcf; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: #efefef; }
+  header, main, footer { max-width: 1080px; margin: auto; padding: 20px 24px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; }
+  .name { font-weight: 700; padding: 8px 26px; clip-path: var(--belly); background: linear-gradient(90deg, var(--ink) 0 3px, #0000 0 calc(100% - 3px), var(--ink) 0) 13px 0 / calc(100% - 26px) no-repeat var(--wood); }
+  .first { display: grid; gap: 28px; align-items: center; }
+  h1 { font-size: clamp(2.2rem, min(9vw, 11svh), 4.6rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+  .first p { margin: 16px 0 24px; max-width: 36ch; }
+  /* The button: belly, flat ends, two hoops. On hover, focus and press the hoops are driven in. */
+  .press { display: inline-block; color: #fff; text-decoration: none; font-weight: 600; }
+  .press span { position: relative; display: grid; place-items: center; min-height: 60px; padding: 0 50px; clip-path: var(--belly); background: var(--ink); }
+  .press span::before, .press span::after { content: ""; position: absolute; inset: 0 auto 0 16px; width: var(--hoop); background: #a8a8a8;  transition: transform .22s cubic-bezier(.3, .7, .1, 1); }
+  .press span::after { inset: 0 16px 0 auto; }
+  .press:is(:hover, :focus-visible) span::before { transform: translateX(9px); }
+  .press:is(:hover, :focus-visible) span::after { transform: translateX(-9px); }
+  .press:active span::before { transform: translateX(13px); } .press:active span::after { transform: translateX(-13px); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .press span::before, .press span::after { transition: none; transform: none !important; } }
+  .cask { display: block; width: min(100%, 300px); max-height: 56svh; margin: auto; }
+  /* The divider: one hoop, seen from the front. */
+  .hoop { display: block; width: 100%; height: 22px; margin: 20px 0; fill: none; stroke: var(--ink); stroke-width: var(--hoop); }
+  ul { list-style: none; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  /* The frame: the same belly round what you look into. */
+  .into { height: 170px; display: grid; place-items: center; margin-bottom: 12px; clip-path: var(--belly); background: var(--wood); }
+  .into svg { width: 136px; height: 136px; }
+  h2 { font-size: 1.2rem; }
+  /* The pattern: staves side by side. */
+  .staves { height: 64px; margin-top: 24px; background: linear-gradient(var(--ink), var(--ink)) 0 12px / 100% var(--hoop) no-repeat, linear-gradient(var(--ink), var(--ink)) 0 47px / 100% var(--hoop) no-repeat, repeating-linear-gradient(90deg, var(--wood) 0 36px, #8e8e8e 36px 38px); }
+  @media (min-width: 760px) { .first { grid-template-columns: 1.35fr 1fr; padding: 12px 0; } }
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="belly" clipPathUnits="objectBoundingBox"><path d="M.05 0H.95Q1.05 .5 .95 1H.05Q-.05 .5 .05 0Z"/></clipPath></svg>
+<header><span class="name">Aldous Cooper</span><span>Workshop open Tuesday to Saturday</span></header>
+<main>
+  <section class="first">
+    <div>
+      <h1>Barrels made to hold, and mended when they don’t.</h1>
+      <p>Oak tubs and casks from 20 to 200 liters. No glue, no nails. Only hoops.</p>
+      <a class="press" href="#ask"><span>Ask for a price</span></a>
+    </div>
+    <svg class="cask" viewBox="0 0 240 280" role="img" aria-label="Drawing of an oak cask with a wide belly and four hoops">
+      <defs><clipPath id="b"><path d="M46 20H194C230 100 230 180 194 260H46C10 180 10 100 46 20Z"/></clipPath></defs>
+      <g clip-path="url(#b)">
+        <path fill="#cfcfcf" d="M0 0H240V280H0Z"/><path fill="#b2b2b2" d="M166 0H240V280H166Z"/>
+        <path fill="none" stroke="#8e8e8e" stroke-width="2" d="M72 20C48 100 48 180 72 260M97 20C86 100 86 180 97 260M120 20V260M143 20C154 100 154 180 143 260M168 20C192 100 192 180 168 260"/>
+        <path fill="none" stroke="#262626" stroke-width="13" d="M10 34Q120 48 230 34M10 82Q120 98 230 82M10 198Q120 214 230 198M10 246Q120 260 230 246"/>
+      </g>
+      <circle cx="120" cy="146" r="9" fill="#262626"/>
+    </svg>
+  </section>
+  <svg class="hoop" viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 4Q500 32 1000 4"/></svg>
+  <ul>
+    <li><div class="into"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#efefef" d="M22 30H78Q88 58 78 86H22Q12 58 22 30Z"/><path fill="none" stroke="#262626" stroke-width="6" d="M18 44Q50 50 82 44M18 73Q50 79 82 73"/></svg></div><h2>Garden tubs</h2><p>With holes in the floor, so roots stay dry.</p></li>
+    <li><div class="into"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#efefef" d="M14 26H86Q100 50 86 74H14Q0 50 14 26Z"/><path fill="none" stroke="#262626" stroke-width="6" d="M27 26Q20 50 27 74M73 26Q80 50 73 74"/><circle cx="50" cy="50" r="5" fill="#262626"/></svg></div><h2>Casks for cider</h2><p>Toasted inside, tested with water for a day.</p></li>
+    <li><div class="into"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="none" stroke="#262626" stroke-width="6" d="M12 50A38 15 0 1 0 88 50A38 15 0 1 0 12 50"/></svg></div><h2>New hoops</h2><p>A dry barrel leaks. Often a hoop is all it needs.</p></li>
+  </ul>
+</main>
+<div class="staves" aria-hidden="true"></div>
+<footer id="ask">Ask at the workshop, 4 Mill Lane, or call 555 0142.</footer>
+</html>

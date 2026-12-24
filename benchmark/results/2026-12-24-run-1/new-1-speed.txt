@@ -1,0 +1,23 @@
+
+Speed of http://localhost:4202
+390px phone, computer slowed 4 times, no saved files
+
+ok    First view                           206  limit 500 KB
+ok    Whole page after scrolling           206  limit 1500 KB
+ok    Scripts                             19.1  limit 100 KB
+ok    Largest picture                       64  limit 200 KB sheet.svg
+ok    Main thing shown                     420  limit 2500 ms IMG
+ok    Things that jump                       0  limit 0.1 
+ok    Page frozen while loading             82  limit 200 ms
+LOOK  Slowest frames while scrolling        21  limit 20 ms (usual 17ms, 600 frames)
+LOOK  Loaded twice                    mark.svg
+
+Heaviest files
+      64 KB  http://localhost:4202/assets/sheet.svg?v=ade1e7af08
+    32.5 KB  http://localhost:4202/assets/site.css?v=c772ff3d92
+    31.7 KB  http://localhost:4202/assets/fonts/piazzolla.woff2
+    29.1 KB  http://localhost:4202/assets/fonts/libre-franklin.woff2
+      27 KB  http://localhost:4202/
+    12.2 KB  http://localhost:4202/assets/ask.js?v=6e112e0ffe
+
+NOT CHECKED  Real phones, real mobile networks, heat and battery, and pages nobody asked about.

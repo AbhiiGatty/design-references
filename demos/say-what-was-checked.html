@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: say what was checked</title>
+<!-- Our own demo with a made-up seller of old pianos. Plain and grey on purpose: take the idea, not the look.
+     No stars and no badges. Each check says what, how, when and by whom. The limits stand beside it at the same size.
+     The answers use the browser's own details element, so they work without a script. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1080px; margin: auto; padding: clamp(20px, 5svh, 48px) 24px; display: grid; gap: 28px 56px; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { font-size: 1.25rem; margin-bottom: 8px; }
+  .top p { margin: 12px 0 20px; max-width: 40ch; }
+  a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; background: #222; color: #fff; text-decoration: none; }
+  .piano { display: block; width: 100%; max-width: min(430px, 48svh); height: auto; margin: 28px 0 0; font: 700 13px system-ui, sans-serif; }
+  details { border-top: 1px solid #aaa; } details:last-of-type { border-bottom: 1px solid #aaa; }
+  summary { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; min-height: 56px; cursor: pointer; list-style: none; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary b { width: 28px; height: 28px; border-radius: 50%; background: #222; color: #fff; display: grid; place-items: center; font-size: .85rem; }
+  summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; } [open] summary::after { content: "\2212"; }
+  details p { padding: 0 24px 16px 40px; }
+  .not { margin-top: 24px; padding: 20px; background: #fff; border-radius: 6px; }
+  .not ul { padding-left: 20px; }
+  small { display: block; margin-top: 14px; font-size: .95rem; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 820px) { main { grid-template-columns: 1fr 1fr; } }
+</style>
+<main>
+  <section class="top">
+    <h1>An old piano, checked before you see it.</h1>
+    <p>Upright from 1968, walnut, 88 keys. $1,400, carried to your ground floor. We are new here and have no reviews yet. So here is our work.</p>
+    <a href="#play">Come and play it</a>
+    <svg class="piano" viewBox="0 0 400 300" role="img" aria-label="Drawing of an upright piano. Number 1 is on the keys, 2 on the strings behind the panel, 3 on the pedals">
+      <path fill="#c9c9c9" d="M40 30h320v210H40z"/><path fill="#b0b0b0" d="M40 180h320v60H40z"/><path fill="#8b8b8b" d="M30 18h340v14H30z"/>
+      <path fill="#d8d8d8" d="M64 52h272v66H64z"/>
+      <path fill="#8b8b8b" d="M24 172h352v14H24zM40 240h320v14H40zM34 186h20v84H34zM346 186h20v84h-20z"/>
+      <path fill="#fff" stroke="#777" d="M56 140h288v32H56z"/><path id="k" stroke="#777"/><path id="s" stroke="#222" stroke-width="3.4"/>
+      <path fill="#222" d="M176 240h12v26h-12zM194 240h12v26h-12zM212 240h12v26h-12z"/>
+      <g fill="#222" stroke="#fff" stroke-width="2"><circle cx="104" cy="156" r="14"/><circle cx="300" cy="84" r="14"/><circle cx="248" cy="256" r="14"/></g>
+      <g fill="#fff" text-anchor="middle"><text x="104" y="161">1</text><text x="300" y="89">2</text><text x="248" y="261">3</text></g>
+    </svg>
+  </section>
+  <section>
+    <h2>What we checked</h2>
+    <details open><summary><b>1</b>All 88 keys</summary><p>Each one played soft and loud, ten times. Two were slow, and we freed them. Ilse Brandt, 12 March.</p></details>
+    <details><summary><b>2</b>The strings and the frame</summary><p>Panels off, looked at with a lamp. No cracks and no broken strings. Three strings are newer than the rest. Ilse Brandt, 12 March.</p></details>
+    <details><summary><b>3</b>The pedals</summary><p>Pressed and held for a minute each. The middle one squeaks a little. We left it. Tom Reyes, 13 March.</p></details>
+    <div class="not">
+      <h2>What we don’t promise</h2>
+      <ul><li>It will need tuning about three weeks after the move. That is not in the price.</li><li>We can’t say how it was kept before 2019.</li></ul>
+    </div>
+    <small id="play">Ask us for the full sheet, or call Ilse at 555 0119.</small>
+  </section>
+</main>
+<script>
+  // 52 white keys, and black ones in groups of two and three.
+  let k = "", s = "";
+  for (let i = 1; i < 52; i++) { const x = (56 + i * 288 / 52).toFixed(1); k += `M${x} 140v32`; if (![2, 5].includes(i % 7)) s += `M${x} 140v19`; }
+  document.querySelector("#k").setAttribute("d", k);
+  document.querySelector("#s").setAttribute("d", s);
+</script>
+</html>

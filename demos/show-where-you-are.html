@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: show where you are</title>
+<!-- Our own demo with a made-up walking guide. Plain and grey on purpose: take the idea, not the look.
+     The way through the page is the hill itself. Every stop has its name and is a link. The button never leaves. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-padding-top: 116px; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  h1, h2 { line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 7vw, 3.6rem); }
+  h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); }
+  .top, article { max-width: 900px; margin: auto; padding: 32px 24px; }
+  .top p { margin-top: 12px; max-width: 40ch; }
+  .way { position: sticky; top: 0; z-index: 1; background: #fff; border-block: 1px solid #ccc; }
+  .way > div { display: flex; align-items: center; gap: 28px; max-width: 900px; margin: auto; padding: 8px 24px; }
+  nav { position: relative; flex: 1; min-width: 0; height: 84px; }
+  nav svg { position: absolute; inset: 0 0 auto; width: 100%; height: 56px; pointer-events: none; fill: none; stroke-width: 3; stroke-linejoin: round; }
+  nav path { vector-effect: non-scaling-stroke; }
+  .done { stroke: #222; stroke-width: 6; clip-path: inset(0 calc(100% - var(--at) * 1%) 0 0); }
+  ol { display: grid; grid-template-columns: repeat(5, 1fr); height: 100%; padding: 0; list-style: none; }
+  nav a { display: flex; align-items: end; justify-content: center; height: 100%; color: #555; text-decoration: none; font-size: min(.9375rem, 4.4vw); }
+  nav a:hover { color: #222; text-decoration: underline; }
+  nav a[aria-current] { color: #222; font-weight: 700; }
+  .book { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 22px; border-radius: 24px; background: #222; color: #fff; text-align: center; text-decoration: none; }
+  article { display: grid; gap: 20px 40px; align-content: center; min-height: 64svh; }
+  article svg { width: 100%; max-height: 38svh; background: #ddd; border-radius: 16px; fill: #fff; stroke: #222; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  article p { margin-top: 10px; max-width: 36ch; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { .done { transition: clip-path .25s ease-out; } }
+  @media (max-width: 699px) { .way .book { position: fixed; inset: auto 16px 12px; box-shadow: 0 0 0 16px #eee; } body { padding-bottom: 80px; } }
+  @media (min-width: 700px) { article { grid-template-columns: 1.2fr 1fr; align-items: center; } article svg { max-height: 56svh; } }
+  .demo-end { max-width: 960px; margin: 0 auto; padding: 0 24px 90px; }
+</style>
+<div class="top">
+  <h1>One hill, five stops, home by dark</h1>
+  <p>A guided walk of 9 km, every Saturday. 24 crowns, soup at the inn included.</p>
+</div>
+<div class="way"><div>
+  <nav aria-label="Stops of the walk">
+    <svg viewBox="0 0 500 56" preserveAspectRatio="none" aria-hidden="true"><path stroke="#bbb" d="M0 46 50 42 100 47 150 48 200 36 250 26 300 20 350 6 400 22 450 42 500 46"/><path class="done" d="M0 46 50 42 100 47 150 48 200 36 250 26 300 20 350 6 400 22 450 42 500 46"/></svg>
+    <ol><li><a href="#mill">Mill</a><li><a href="#ford">Ford</a><li><a href="#chapel">Chapel</a><li><a href="#top">Top</a><li><a href="#inn">Inn</a></ol>
+  </nav>
+  <a class="book" href="#book">Book Saturday</a>
+</div></div>
+<article id="mill"><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M150 150V70l40-30 40 30v80Z"/><circle cx="140" cy="112" r="36" fill="#bbb"/><path d="M140 76v72M104 112h72M115 87l50 50M165 87l-50 50M20 150H280"/></svg><div><h2>The mill</h2><p>We meet at the wheel at 9. Boots are checked, bags are weighed, and heavy ones stay here.</p></div></article>
+<article id="ford"><svg viewBox="0 0 300 180" aria-hidden="true"><path fill="none" d="M10 80q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0M10 140q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0"/><path d="M50 118q6-24 34-20t26 20ZM126 114q8-22 32-18t22 18ZM198 118q8-24 32-20t24 20Z"/></svg><div><h2>The ford</h2><p>2 km. Three flat stones over the stream. In a wet week we take the bridge, 10 minutes more.</p></div></article>
+<article id="chapel"><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M110 150V92l50-34 50 34v58Z"/><path d="M92 150V60l18-34 18 34v90Z"/><path fill="#bbb" d="M148 150v-30q12-16 24 0v30Z"/><path d="M30 150H270"/></svg><div><h2>The chapel</h2><p>4 km. Half an hour to eat under the roof. The last tap for water before the top.</p></div></article>
+<article id="top"><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M20 160 120 60l22 18 28-40 110 122Z"/><path fill="#bbb" d="M160 52l8-14 14 14-8 4Z"/><path fill="none" d="M170 38V12l24 8-24 8"/></svg><div><h2>The top</h2><p>6 km and 412 m up. On a clear day you see the sea. In fog we stop at the wall below.</p></div></article>
+<article id="inn"><svg viewBox="0 0 300 180" aria-hidden="true"><path d="M80 150V88h140v62ZM66 88l28-40h112l28 40Z"/><path fill="#bbb" d="M138 150v-36h24v36ZM98 104h22v20H98ZM180 104h22v20h-22Z"/><path fill="none" d="M190 48V30M190 30q-8-8 0-16M30 150H270"/></svg><div><h2>The inn</h2><p>9 km, about 4 in the afternoon. Soup, dry socks, and a bus back to the mill every half hour.</p></div></article>
+<p id="book" class="demo-end">Call 555 0100 to book. This is a demo.</p>
+<script>
+  const done = document.querySelector(".done"), links = [...document.querySelectorAll("nav a")];
+  // The stop that lies across the middle of the screen is where you are.
+  const seen = new IntersectionObserver((all) => {
+    const now = all.find((e) => e.isIntersecting);
+    if (!now) return;
+    links.forEach((a, i) => {
+      if (a.hash !== "#" + now.target.id) return a.removeAttribute("aria-current");
+      a.setAttribute("aria-current", "step");
+      done.style.setProperty("--at", i === 4 ? 100 : i * 20 + 10);
+    });
+  }, { rootMargin: "-55% 0px -45% 0px" });
+  done.style.setProperty("--at", 0);
+  document.querySelectorAll("article").forEach((a) => seen.observe(a));
+</script>
+</html>

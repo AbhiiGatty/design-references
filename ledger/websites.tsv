@@ -1,0 +1,100 @@
+id	code	name	seen	decision	job	why
+001	3495615181	Lando Norris	frames	keep	play	A labelled button swaps between touch play and page scroll, so the portrait effect never traps the thumb
+002	3883806761	Superlocal	frames	maybe	footer	Flickable event words fly under the header and end upside down; date and place stop being readable
+003	3810510405	Ribbit	frames	keep	between-pages	A drawn process booklet opens into the process chapter, but the turn leaves a blank white screen midway
+004	3474951791	Skiper UI	frames	keep	explain	The opened row breaks away as its own card while closed rows stay joined, so place is never lost
+005	3640305257	Stripe Press	frames	maybe	show-product	Turning book shows spine, page edge and back; the same idea as 017 without its clear start and exit
+006	3021288414	Stripe Press	frames	keep	navigate	The chosen spine in the pile lifts and turns into the cover on the detail screen, then goes back
+007	3256296579	Stripe Press	frames	keep	list	One fixed layout for every book; only cover, page colour and a small rail marker change
+008	3008428869	Dropbox Brand Guidelines	frames	keep	navigate	The menu button travels into an empty slot in the tile menu and becomes its close button
+009	3796786302	Nothing to Watch	frames	skip	list	Fisheye wall of film posters shrinks everything to dots; needs a huge library, too heavy for small business
+010	3613687469	Wildy Riftian	frames	maybe	first-screen	Handwritten services write into a ruled slot; full words hold under a second and 013 teaches the same
+011	3725261252	Collins	frames	keep	list	Same client work as picture cards or logo strips with one switch; the change empties the screen briefly
+012	3116337264	Inkwell	frames	maybe	first-screen	Photos fan into a ring before the only sentence shows near three seconds; ring is cut by phone edges
+013	3822594452	Rube	frames	keep	first-screen	Second headline line and partner name change together while the first line and ask box stay put
+014	3141988644	Sequence	frames	keep	prove	A small pile of team photos opens to captioned pictures over blurred text, then closes to the same spot
+015	3409462009	Super Random Studio	frames	keep	wait	The spinner sits exactly where the picture will land, while the choices that caused it stay readable
+016	3609711044	Air	frames	keep	footer	Scroll moves sky down to grass and the corner logo turns into the large footer sign above plain links
+017	3186723102	Alter	frames	keep	show-product	A turning book inside an article starts only after a labelled double tap and shows a close button
+018	3693817377	Dub	frames	keep	compare	Two real screens share one frame with a labelled drag handle, and tabs change the topic compared
+019	3984005438	Evervault	frames	keep	explain	A card crosses a light line and comes out as code, showing the service while the headline rests
+020	3711165966	Evervault	frames	keep	explain	Failure: the scramble also hits the paragraph and the button label, so the offer is unreadable most of the loop
+021	3115075445	Evervault	frames	maybe	first-screen	Cards fan out from the centre over still copy, then only drift; decorative, says cards but not security
+022	3186999531	Atlas Card	frames	skip	brand	Glass card fades in above the Earth; mood only, and 026 shows the same card idea better
+023	3315509334	Pool	frames	keep	explain	One picture frame stays pinned while three short lines scroll by and change what the picture shows
+024	3049619419	Sunflower	frames	maybe	footer	Flower opens once in about four seconds then nearly rests, but footer links and field are very dim
+025	3035380924	Apple	frames	keep	show-product	Second watch slides out from behind the first, so two safety screens arrive as one connected thought
+026	3935819933	Atlas Card	frames	keep	first-screen	Failure: about nineteen seconds of card film play in the recording before the headline starts to appear
+027	3075326343	Framer	frames	maybe	first-screen	Coin turns below complete still copy and buttons; good restraint, though the coin itself only decorates
+028	3222658872	Shopify Winter 26	frames	maybe	between-pages	Light burst burns one painting into the next on scroll; headline and list sit on busy art and suffer
+029	3699268235	Charmin Kumar Vemula	frames	keep	list	Each thrown card changes the headline above, so the stack and its explanation always match
+030	3087329480	Rivian	frames	keep	choose	Each drive mode changes scene, words and four small meters together inside one unmoving panel
+031	3868620622	Framer	frames	keep	first-screen	Failure: turning banknotes cover the K, so a ten thousand dollar prize often reads as ten dollars
+032	3862826177	Net	frames	keep	first-screen	Three grey lines wake in turn, each with its own small illustration, ending with marks around the button
+033	3197234573	Cash App	frames	skip	brand	Loose drag wall of brand pieces with no labels; tiles pass behind header words and make them unreadable
+034	3275713340	Todd Hamilton	frames	keep	between-pages	The project picture on a small screen grows into the project page, and close returns to the same item
+035	3487210426	Cursor	frames	keep	explain	Each personal number gets its own screen, one red bar, one Continue button; but typed text makes it slow
+036	3145895453	Apple	frames	keep	show-product	Hand reaches in and pinches the turning phone, so the thin claim is proved by a known size
+037	3213771819	Cash App	frames	maybe	show-product	Centre card snaps flat while neighbours fold thin; good focus, but the header sits on passing cards
+038	3557941466	Linear	frames	skip	first-screen	Turning compass is so dark and small on the phone that its labels cannot be read
+039	3936224135	Atlas Card	frames	maybe	first-screen	City window becomes a card in a hand, but the headline only starts to show after about four seconds
+040	3875683105	Super Random Studio	frames	skip	play	Receipt printer look; the paper only scrolls and one word differs, so nothing explains the studio
+041	3799672752	Shopify Winter 26	frames	keep	first-screen	Title moves up and becomes the heading of a contents list; thin white text fails on the pale dress
+042	3880990910	Shopify Winter 26	frames	maybe	list	Pulled record lifts over the stack and blurs the rest; good focus, but heavier than needed, near 064
+043	3972163748	Desktop FM	frames	skip	first-screen	Endless spinning disc and green beams never say what the product does; beams compete with the join button
+044	3495347633	Uncommon	frames	keep	wait	Labelled boxes stay while pictures go soft, then sharpen one by one, so change never moves the layout
+045	3925722292	Interface Craft	frames	keep	choose	Swiped card goes out, then slips behind the pile, so visitors see that nothing was lost
+046	3769060802	Visitors	frames	keep	show-product	One panel grows from three summary rows into a full list while its bottom bar never moves
+047	3568748736	Linear	frames	maybe	brand	Logo is lit slowly while headline and link are readable from the first frame; a good quiet entrance
+049	3389742517	Apple	frames	keep	show-product	One computer turns side-on, uncovers all colours, and the headline letters become the same thin computers
+050	3912296678	Agentic UI	frames	skip	first-screen	Glitching solid runs under the location text and covers the coming-soon line; decoration without meaning
+051	3776165833	Aave	frames	keep	compare	Selected tab widens and its text appears under that tab; blank gap and page jump are the cost
+052	3782346455	Real Food	frames	keep	explain	Pieces from the whole picture become each chapter's picture, then all join again at the end
+053	3248833128	Stripe Sessions	frames	maybe	prove	Speaker cards stand like room walls with side peeks and arrows; clear, but the same lesson as 045
+054	3402375733	Dropbox Dash	frames	keep	explain	One wide car drawing colours in only near the open file, so swiping ties each file to a part
+055	3395662415	Dropbox Dash	frames	maybe	between-pages	Checked tiles scatter with scroll from white to dark; numbers stay plain, but it is a section transition
+056	3706077884	Shop	frames	keep	first-screen	Search box stays still while product groups change around it, and the dot fills to show time left
+057	3881444642	Notion	frames	keep	first-screen	Only eyes, mouths and brows move, in short bursts with rests, while words and buttons stay still
+058	3832711057	Cosmos	frames	keep	explain	One sentence per screen and small pictures act out the words, but it takes eight screens to finish
+059	3780109292	Fundable	frames	keep	prove	Headline and button are ready first; client marks fan out from one badge in under half a second
+060	3320822172	Jesko Jets	frames	keep	first-screen	Window zoom into sky ties to scroll, but a black intro delays the offer about three seconds
+061	3460395425	Jesko Jets	frames	keep	show-product	Clear failure: the jet crosses over the heading and the specification while the visitor tries to read
+062	3068990068	ui.sh	frames	keep	first-screen	Typed endings change only half a sentence, keep the space, and finish on one ending with a full stop
+063	3356728670	The Steve Jobs Archive	frames	keep	navigate	Long page shrinks into a map with chapters beside it, then grows back at the chosen picture
+064	3764183039	Shoe Finder	frames	keep	choose	Filter regroups the shoes, tap zooms to one, and a small map says where you are; targets are tiny
+065	3620163438	Diem	frames	keep	explain	A typed search lights the matching files around it, showing the product at work in the first screen
+066	3984465446	WebHaptics	frames	skip	play	Emoji bursts cover the heading, tabs and buttons, and linger over the code after the tab changes
+067	3325970406	Ferrari Luce	frames	keep	compare	Dial changes inside a fixed frame with buttons under it, but fade-out then fade-in takes 1.5 seconds
+068	3054029935	Ryuki Place	frames	keep	confirm	Tapped tape flies into the player slot and page takes its colour; small grey labels then nearly vanish on blue.
+069	3818276127	Avara	frames	keep	choose	Tapped sticker grows to the top, others fade, text sheet rises; closing takes about half as long as opening.
+070	3404295549	Jace	frames	keep	between-pages	List thumbnail grows into the page header in 0.3 s, but body text waits about 1.4 s on blank paper.
+071	3419956835	Moonfire	frames	keep	first-screen	Radar beam under a still headline lights labelled business types, so the drawing explains an investor's search.
+072	3009228742	Cora Computer	frames	keep	explain	Scroll drops loose messages into an envelope, seals it, then shows one short brief: mess to order in one story.
+073	3706072162	[untitled]	frames	maybe	first-screen	Huge disc turns slowly below untouched text; calm and cheap, but says only 'music'. 071 teaches more.
+074	3397542101	Antimetal	frames	maybe	first-screen	Black screen with sparks before headline starts near 1.5 s; same waiting fault as 077, less extreme.
+075	3267399674	Subframe	frames	keep	explain	Small device stays pinned while its screen changes and each caption is added below, leaving earlier captions readable.
+076	3291901830	Bread	frames	maybe	play	Scratch card reveals +50 while the offer text stays readable below; its own scratch hint is almost invisible.
+077	3451160567	Taste Labs	frames	keep	first-screen	Failure: cards spin through a viewfinder for about 4.6 s before name, menu or any words begin to show.
+078	3753565459	Mintlify	frames	keep	first-screen	Headline and buttons are there in the first frame; thin lines draw in afterwards and bend around them.
+079	3674018822	Shader	frames	keep	between-pages	Page feeds through a paper shredder on scroll, a joke that belongs to its boring-office theme; text gets cut up.
+080	3162257272	Melius	frames	maybe	first-screen	Picture ring opens to make room for the headline within about a second; menu stays; decorative, black shapes flash first.
+081	3637010134	Dia	frames	keep	footer	Plain link columns stay quiet while one stepped colour arch grows from the bottom edge as scrolling ends.
+082	3888902502	System	frames	maybe	show-product	Sideways project strip bends only at the screen edges; middle stays clear, but edge text becomes unreadable green scribble.
+083	3109309627	Lightspark	frames	maybe	show-product	Drifting product cards above a still headline; tapping one enlarges it with a link, but blurred card text is unreadable.
+084	3322050537	Zero	frames	keep	explain	Failure: 100 second scroll story hides the offer until late; its fixed join button and progress line rescue it.
+085	3469774452	Wabi	frames	keep	first-screen	Props, screen, avatar and one phrase change together for each kind of user; phrase is garbled during swaps.
+086	3798036480	Vercel	frames	skip	play	Logos dragged into a grey box just stay there; no bounce seen, nothing is explained, box starts empty.
+087	3294980213	X Money	frames	maybe	show-product	Black box spins open to show a card; good unboxing, but below the headline is empty 1.5 s and button waits.
+088	3815375427	Mia	frames	maybe	navigate	Arrow and plain words point at a face that opens into a menu; links drift, overlap and touch the edge.
+089	3237013852	Hermeus	frames	keep	first-screen	Failure: roaming blur keeps parts of the only headline unreadable in every frame, for no message.
+090	3523010820	Apple	frames	keep	show-product	Hand sets the product under its own name, showing true size, leaves, then price and button arrive.
+091	3817714693	Mike Barton	frames	maybe	play	Ticket swipe gate with clear reading and accepted states plus a Skip link; still a door before all content.
+092	3432678482	OpenAI	frames	maybe	brand	Furry characters change and blink above fixed text; one small moving thing, but costly 3D and loops without a pause button.
+093	3974087381	Graphical	frames	keep	explain	Tappable words inside one sentence swap the offer; the longest word runs off the phone screen.
+094	3835798664	Apple	frames	keep	show-product	Scroll turns the device, then moves close to the speaker just before the paragraph about sound appears.
+095	3109192285	Apple	frames	keep	first-screen	Headline swaps one word four times, needle swings along, then everything stops on the short lasting line.
+096	3083886282	Apple	frames	keep	show-product	One full-screen photo shrinks to show it was a device screen, then one of many choices around it.
+097	3879972764	Paper	frames	maybe	show-product	Printed specimen turns its own pages below a still title; good look inside, but pages pass too fast to read.
+098	3864642428	Apple	frames	keep	show-product	Pencil turns like a clock hand and its edge colours the line drawing: the tool itself does the reveal.
+099	3763711617	Apple	frames	keep	explain	App icons gather and sink into a cloud, which says 'stored here' without words; a pause button is visible.
+100	3429453705	Melike Turgut	frames	maybe	play	Finger wipes sugar off sweets, delightful, but the only message is also covered and stays faint until wiped.

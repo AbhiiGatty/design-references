@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: play has a door</title>
+<!-- Our own demo with a made-up globe maker. Plain and grey on purpose: take the idea, not the look.
+     The fact is written in words. Turning is extra. It starts and ends with a named button. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1000px; margin: auto; padding: 28px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 40px; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.04; text-wrap: balance; }
+  .say p { margin: 14px 0 18px; max-width: 38ch; }
+  .play { padding: 20px; border-radius: 16px; background: #fff; }
+  svg { display: block; width: 100%; height: min(330px, 56svh); }
+  .door { display: grid; margin-top: 16px; }
+  .door > * { grid-area: 1 / 1; }
+  .shut { justify-self: center; align-self: center; }
+  .open { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; visibility: hidden; }
+  .on .open { visibility: visible; } .on .shut { visibility: hidden; }
+  button, a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; border: 1px solid #222; background: none; color: inherit; font: inherit; }
+  a { background: #222; color: #fff; text-decoration: none; }
+  input { flex: 1 1 180px; min-width: 0; height: 48px; margin: 0; touch-action: pan-y; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  @media (min-width: 700px) { main { min-height: 100svh; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; } }
+</style>
+<main>
+  <div class="say">
+    <h1>Twelve paper strips make one round world.</h1>
+    <p>We lay every strip by hand, from pole to pole. The Pacific side has the most room, so our star is there. From £140, in six weeks.</p>
+    <a href="#order">Order a globe</a>
+  </div>
+  <div class="play">
+    <svg viewBox="0 0 300 330" role="img" aria-label="A globe on a stand.">
+      <path d="M150 282v26" stroke="#444" stroke-width="9"/><path d="M92 326q4-20 58-20t58 20z" fill="#444"/>
+      <g transform="translate(150 146) rotate(20)">
+        <path d="M0-134A134 134 0 0 1 0 134" fill="none" stroke="#444" stroke-width="8"/><path d="M0-138V138" stroke="#444" stroke-width="7" stroke-linecap="round"/>
+        <circle r="120" fill="#e6e6e6"/><path id="land" fill="#8a8a8a" stroke="#666"/><path id="joins" fill="none" stroke="#fff" stroke-width="1.6"/><text id="star" y="11" font-size="34" text-anchor="middle" fill="#222">★</text>
+        <path d="M34-115A120 120 0 0 1 34 115A150 150 0 0 0 34-115" fill="#000" opacity=".1"/><circle r="120" fill="none" stroke="#444" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="door">
+      <button class="shut" type="button">Turn the globe</button>
+      <div class="open"><input type="range" min="0" max="360" value="0" aria-label="Turn the globe"><button type="button">Done, turn it back</button></div>
+    </div>
+  </div>
+</main>
+<script>
+  // Coasts as longitude and latitude, by us.
+  const lands = "-168 66 -156 71 -128 70 -95 69 -85 68 -94 59 -82 55 -79 52 -77 62 -65 59 -56 52 -66 49 -61 46 -70 43 -76 35 -81 31 -80 25 -84 30 -97 27 -97 20 -91 18 -87 21 -88 16 -83 10 -78 8 -85 10 -95 16 -105 20 -115 31 -124 41 -124 48 -132 55 -145 60 -163 55 -158 59 -166 62/-77 8 -72 12 -62 10 -51 4 -44 -2 -35 -6 -39 -15 -41 -22 -48 -27 -53 -34 -58 -38 -65 -42 -69 -53 -74 -52 -73 -36 -70 -18 -76 -14 -81 -5 -79 2/-6 35 10 37 11 33 20 31 32 31 37 21 43 12 51 12 47 4 40 -4 40 -15 35 -20 32 -28 26 -34 18 -34 12 -16 13 -7 9 0 8 4 -9 5 -15 11 -17 16 -16 22 -10 30/-9 37 -9 43 -1 44 -4 48 8 54 10 57 12 54 20 55 24 59 29 60 22 61 17 61 15 56 11 59 6 59 14 68 26 71 70 73 105 77 114 74 142 73 160 70 180 68 180 65 163 59 156 51 156 57 163 62 142 59 136 55 141 52 138 46 128 39 129 35 126 35 125 39 119 38 122 30 110 21 106 19 109 12 105 9 101 13 104 1 98 9 98 16 94 16 91 22 87 21 80 15 77 8 72 21 67 25 57 26 49 30 51 25 60 22 55 17 44 13 35 28 35 36 28 36 26 40 23 37 13 45 18 40 16 38 11 43 3 43 -2 37/114 -22 122 -18 130 -12 136 -12 136 -16 140 -17 142 -11 146 -19 153 -26 151 -34 147 -38 140 -38 131 -31 124 -33 115 -34/-45 60 -53 67 -58 75 -68 77 -60 82 -35 83 -20 80 -22 72 -32 68/-5 50 1 52 -3 59 -6 57/44 -25 47 -25 50 -15 44 -20/130 32 140 35 144 44 140 43 137 37/109 1 116 -4 117 7/131 -1 146 -6 150 -10 138 -8/173 -35 178 -38 168 -46/95 5 106 -6 100 0"
+    .split("/").map((l) => l.match(/\S+ \S+/g).map((p) => p.split(" ").map(Number)));
+  const $ = (q) => document.querySelector(q), play = $(".play"), input = $("input"), [start, done] = play.querySelectorAll("button"), rad = Math.PI / 180;
+  // One point on the ball. Points behind it go to its rim.
+  const at = ([lon, lat]) => {
+    const a = (lon - 15 + turned) * rad, b = lat * rad, c = Math.cos(b) * Math.cos(a), t = 12 * rad;
+    const x = Math.cos(b) * Math.sin(a), y = Math.sin(b) * Math.cos(t) - c * Math.sin(t), z = Math.sin(b) * Math.sin(t) + c * Math.cos(t), k = 119 / (z < 0 ? Math.hypot(x, y) : 1);
+    return { s: `${(x * k).toFixed(1)} ${(-y * k).toFixed(1)}`, z };
+  };
+  let turned = 0, run;
+  const draw = () => {
+    $("#land").setAttribute("d", lands.map((l) => {
+      const all = l.flatMap(([x, y], i) => { const [u, v] = l[(i + 1) % l.length]; return [0, .25, .5, .75].map((f) => at([x + (u - x) * f, y + (v - y) * f])); });
+      return all.some((p) => p.z > 0) ? `M${all.map((p) => p.s)}z` : "";
+    }).join(""));
+    let d = "";
+    for (let lon = 0; lon < 360; lon += 30) { let pen = "M"; for (let lat = -90; lat <= 90; lat += 6) { const p = at([lon, lat]); d += p.z > 0 ? pen + p.s : ""; pen = p.z > 0 ? "L" : "M"; } }
+    $("#joins").setAttribute("d", d);
+    const star = at([-140, -8]);
+    $("#star").setAttribute("transform", `translate(${star.s}) scale(${Math.sqrt(Math.max(0, star.z))})`);
+  };
+  const turn = () => {
+    turned = +input.value;
+    input.setAttribute("aria-valuetext", ["Africa", "The Atlantic", "The Americas", "The Pacific, with our star", "Australia", "Asia", "Africa"][Math.round(turned / 60)]);
+    draw();
+  };
+  const close = () => {
+    const from = turned > 180 ? turned - 360 : turned, t0 = performance.now(), less = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    play.classList.remove("on"); start.focus(); input.value = 0; turn();
+    const step = (now) => { const f = less ? 1 : Math.min(1, (now - t0) / 400); turned = from * (1 - f) ** 3; draw(); if (f < 1) run = requestAnimationFrame(step); };
+    step(t0);
+  };
+  start.addEventListener("click", () => { cancelAnimationFrame(run); turn(); play.classList.add("on"); input.focus(); });
+  done.addEventListener("click", close);
+  play.addEventListener("keydown", (e) => { if (e.key === "Escape" && play.classList.contains("on")) close(); });
+  input.addEventListener("input", turn);
+  draw();
+</script>
+</html>

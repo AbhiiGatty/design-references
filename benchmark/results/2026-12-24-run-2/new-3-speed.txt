@@ -1,0 +1,23 @@
+
+Speed of http://localhost:4205
+390px phone, computer slowed 4 times, no saved files
+
+ok    First view                         322.2  limit 500 KB
+ok    Whole page after scrolling         819.1  limit 1500 KB
+ok    Scripts                               19  limit 100 KB
+ok    Largest picture                    108.5  limit 200 KB edge-paper.webp
+ok    Main thing shown                     236  limit 2500 ms IMG hero-knife
+ok    Things that jump                   0.002  limit 0.1 
+ok    Page frozen while loading             15  limit 200 ms
+ok    Slowest frames while scrolling        18  limit 20 ms (usual 17ms, 601 frames)
+LOOK  Loaded twice                    mark.svg
+
+Heaviest files
+   108.5 KB  http://localhost:4205/assets/art/edge-paper.webp?v=1c8e39ae8e
+    91.9 KB  http://localhost:4205/assets/art/edge-stone.webp?v=20fa25728a
+      80 KB  http://localhost:4205/assets/art/edge-dull.webp?v=5b87f073c0
+    76.7 KB  http://localhost:4205/assets/art/torn.webp?v=ced079210b
+    66.3 KB  http://localhost:4205/assets/art/edge-strop.webp?v=e39700f352
+    55.1 KB  http://localhost:4205/assets/art/news.webp
+
+NOT CHECKED  Real phones, real mobile networks, heat and battery, and pages nobody asked about.

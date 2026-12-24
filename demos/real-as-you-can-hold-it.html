@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: the main thing looks like what it is made of</title>
+<!-- Our own demo with a made-up pottery. Take the method, not the look.
+     20 units are 1 cm. Light from the upper left. .full, the layers, lies on .flat and fades. -->
+<style>
+* { box-sizing:border-box; margin:0 }
+body { font:1.05rem/1.5 system-ui, sans-serif; color:#222; background:linear-gradient(100deg, #efeeeb, #dcdad5) }
+main { max-width:1240px; min-height:100svh; margin:auto; padding:20px 24px; display:grid; gap:14px 40px; align-content:center; justify-items:start }
+h1 { font-size:clamp(2rem, min(6.2vw, 11svh), 4.6rem); line-height:1; letter-spacing:-.035em; text-wrap:balance }
+p { max-width:34ch }
+figure { position:relative; width:100% }
+svg { display:block; width:100%; height:min(46svh, 84vw); overflow:visible }
+.full { position:absolute; inset:0; transition:opacity .3s }
+.off .full { opacity:0 }
+a, button { min-height:48px; padding:0 22px; font:inherit; font-weight:600; border-radius:24px; color:inherit }
+a { display:flex; align-items:center; background:#222; color:#fff; text-decoration:none }
+.switch { display:flex; width:max-content; margin:6px auto 0; border:1px solid #777; border-radius:25px }
+button { border:0; background:none }
+[aria-pressed=true] { background:#fff; box-shadow:0 0 0 2px #222 }
+:focus-visible { outline:3px solid #222; outline-offset:4px }
+@media (min-width:760px) { main { grid-template:1fr auto auto 1fr / 5fr 7fr } h1 { align-self:end } figure { grid-area:1/2/5; align-self:center } svg { height:min(76svh, 660px) } }
+</style>
+<main>
+  <h1>A teapot for the next thirty years.</h1>
+  <figure>
+<svg class="flat" viewBox="50 74 520 460" role="img" aria-label="Drawing: a glazed teapot with a cane handle">
+<defs>
+<path id="b" d="M262 260C192 274 158 324 158 374C158 432 204 470 248 482Q330 500 412 482C456 470 502 432 502 374C502 324 468 274 398 260Z"/>
+<path id="s" d="M206 444C132 430 124 340 82 284Q82 266 104 262C136 306 162 322 214 304Z"/>
+<path id="l" d="M266 262C270 234 300 222 330 222S390 234 394 262Q330 284 266 262Z"/>
+<path id="k" d="M316 226C320 212 304 210 306 196C308 182 352 182 354 196C356 210 340 212 344 226Q330 232 316 226Z"/>
+<path id="f" d="M250 474L254 496Q330 514 406 496L410 474Z"/>
+<path id="h" d="M230 272C190 56 470 56 430 272"/>
+<path id="o" d="M217 286Q214 258 230 257T244 278M416 278Q414 258 430 257T444 286" stroke-width="8" stroke-linecap="round"/>
+<clipPath id="c"><use href="#b"/><use href="#s"/><use href="#l"/><use href="#k"/></clipPath>
+<radialGradient id="g" cx=".32" cy=".24" r=".86"><stop stop-color="#d5dccf"/><stop offset=".2" stop-color="#b3beae"/><stop offset=".52" stop-color="#84927f"/><stop offset=".78" stop-color="#4d5b4e"/><stop offset=".92" stop-color="#38443b"/><stop offset="1" stop-color="#68766a"/></radialGradient>
+<linearGradient id="t" gradientUnits="userSpaceOnUse" x1="176" y1="306" x2="116" y2="366"><stop stop-color="#8f9d8b"/><stop offset=".3" stop-color="#d5dccf"/><stop offset=".6" stop-color="#84927f"/><stop offset="1" stop-color="#38443b"/></linearGradient>
+<linearGradient id="j" x1=".58" x2=".8"><stop stop-color="#fff"/><stop offset="1"/></linearGradient>
+<mask id="m"><path fill="url(#j)" d="M50 200h200v280H50"/></mask>
+<linearGradient id="e"><stop stop-color="#865"/><stop offset=".25" stop-color="#b39680"/><stop offset=".7" stop-color="#6a5242"/><stop offset="1" stop-color="#432"/></linearGradient>
+<linearGradient id="w" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+<filter id="soft" x="-1" y="-4" width="3" height="9"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="near" y="-1" height="3"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="dots"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .13 0 0 0 0 .1 9 0 0 0 -6.1"/></filter>
+</defs>
+<g fill="#84927f"><g fill="none"><use href="#h" stroke="#a5835a" stroke-width="16"/><use href="#o" stroke="#84927f"/></g><use href="#f" fill="#957a66"/><use href="#b"/><use href="#s"/><use href="#l"/><use href="#k"/></g>
+</svg>
+<svg class="full" viewBox="50 74 520 460" fill="none" aria-hidden="true">
+<!-- shadows -->
+<g fill="#000"><ellipse cx="390" cy="502" rx="150" ry="15" opacity=".42" filter="url(#soft)"/><use href="#f" y="5" opacity=".8" filter="url(#near)"/></g>
+<!-- form light --><use href="#f" fill="url(#e)"/><use href="#b" fill="url(#g)"/>
+<g clip-path="url(#c)">
+<!-- wheel marks, lid shade, glaze edge -->
+<path d="M150 346Q330 374 510 338M150 372Q330 402 510 366M150 403Q330 437 510 399" stroke="#222" opacity=".12" stroke-width="2.5"/>
+<path d="M300 268L410 256L434 292Q380 312 320 288Z" fill="#222" opacity=".6" filter="url(#soft)"/>
+<path d="M150 448Q196 462 230 464C256 465 262 476 284 477S330 470 372 471S430 466 510 436V520H150Z" fill="url(#e)" stroke="#2c382f" stroke-width="5"/>
+<path d="M168 448Q200 457 232 459C258 460 264 471 286 472S330 465 368 466" stroke="#eee" stroke-width="1.6" opacity=".7"/>
+</g>
+<use href="#s" fill="url(#t)" mask="url(#m)"/>
+<ellipse cx="93" cy="273" rx="14" ry="5" transform="rotate(-45 93 273)" fill="#222" stroke="#d5dccf" stroke-width="2"/>
+<use href="#l" fill="url(#g)"/><use href="#k" fill="url(#g)"/>
+<!-- joins: dark, bare, bright --><g stroke-width="2"><path d="M264 263Q330 287 396 263" stroke="#222" stroke-width="3"/><path d="M270 258Q330 279 390 258" stroke="#a08467"/><path d="M262 266Q330 290 372 275" stroke="#eee"/></g>
+<!-- spots, window light --><path fill="#000" d="M60 180h450v330H60" clip-path="url(#c)" filter="url(#dots)" opacity=".6"/>
+<path fill="url(#w)" d="M214 336Q222 312 240 298L250 314Q236 326 231 345ZM245 295Q258 286 274 282L279 300Q266 303 255 311ZM290 240Q298 232 312 230L311 238Q302 240 296 247ZM313 194Q316 189 324 189L322 196Z"/>
+<!-- cane: gaps, wraps, dark, bright --><use href="#h" stroke="#543" stroke-width="16"/><use href="#h" stroke="#b9966a" stroke-width="15" stroke-dasharray="6 1.5 5 1.2 7 1.8"/><use href="#h" stroke="#321" stroke-width="5" opacity=".4" transform="translate(4.5 2)"/><use href="#h" stroke="#fed" stroke-width="3" opacity=".5" transform="translate(-3 -2.5)"/>
+<use href="#o" stroke="#66756a"/><path d="M215 280Q214 257 228 255M414 272Q415 257 427 255" stroke="#d5dccf" stroke-width="2"/>
+</svg>
+    <div class="switch"><button aria-pressed="false">Flat</button><button aria-pressed="true">Finished</button></div>
+  </figure>
+  <p>Thrown on the wheel, glazed by hand, fired twice. Holds four cups. A drawing, not a photo.</p>
+  <a href="tel:5550142">Order the teapot, $140</a>
+</main>
+<script>
+  const figure = document.querySelector("figure"), all = document.querySelectorAll("button");
+  all.forEach((b, i) => b.onclick = () => {
+    figure.className = i ? "" : "off";
+    all.forEach((x) => x.ariaPressed = x === b);
+  });
+</script>
+</html>

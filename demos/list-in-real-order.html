@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: the list in its real order</title>
+<!-- Our own demo with a made-up path layer. Plain and grey on purpose: take the idea, not the look.
+     It is a real list. "reversed" makes the numbers follow the work, from the soil up. Each line is as thick as its layer. Nothing moves. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.35 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1000px; margin: auto; padding: 24px; display: grid; gap: 24px; align-content: center; min-height: 100svh; }
+  h1 { font-size: clamp(1.7rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  p { margin: 12px 0 20px; max-width: 38ch; }
+  a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 24px; background: #222; color: #fff; text-decoration: none; }
+  a:hover { background: #444; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  ol { list-style: none; padding: 0; counter-reset: layer 6; }
+  /* --cm is the true depth. The words set the least height, so nothing is cut at large text. */
+  li { counter-increment: layer -1; min-height: calc(var(--cm) * clamp(7px, 1.7svh, 13px)); padding: 7px 14px; display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; }
+  li::before { content: counter(layer); font-weight: 700; width: 1ch; }
+  li b { flex: 1 1 7em; }
+  .slab { --cm: 5; background: linear-gradient(90deg, #555 64%, #eee 0 65.5%, #555 0); color: #fff; border-radius: 4px 4px 0 0; }
+  .sand { --cm: 4; background: radial-gradient(#c4c4c4 1px, transparent 1.5px) 0 0 / 7px 7px #e4e4e4; }
+  .grit { --cm: 15; background: radial-gradient(circle at 30% 35%, #c9c9c9 5px, transparent 6px) 0 0 / 23px 19px, radial-gradient(circle, #a3a3a3 6px, transparent 7px) 9px 8px / 23px 19px #b4b4b4; }
+  .felt { --cm: 1; background: #fff; border-block: 3px dashed #444; }
+  .soil { --cm: 12; background: #3a3a3a; color: #fff; border-radius: 0 0 40px 40px / 0 0 24px 24px; padding-inline: 14px 24px; }
+  .grit b, .grit span { flex: 0 1 auto; background: #eee; padding: 2px 8px; border-radius: 6px; } .grit b { margin-right: auto; }
+  @media (min-width: 760px) { main { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; } }
+</style>
+<main>
+  <div>
+    <h1>A path that stays flat, from the soil up.</h1>
+    <p>You walk on layer 5. You pay for the four below it. That is why it does not sink after the first winter.</p>
+    <a href="#visit">Ask for a visit</a>
+  </div>
+  <ol reversed>
+    <li class="slab"><b>Stone slabs</b><span>5 cm</span></li>
+    <li class="sand"><b>Sand, pulled level</b><span>4 cm</span></li>
+    <li class="grit"><b>Pressed gravel</b><span>15 cm</span></li>
+    <li class="felt"><b>Felt, against weeds</b><span>thin</span></li>
+    <li class="soil"><b>Your soil, dug out and flat</b><span>day one</span></li>
+  </ol>
+</main>
+</html>

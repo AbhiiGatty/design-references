@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: one hand draws everything</title>
+<!-- Our own demo with a made-up chimney sweep. Plain and grey on purpose: take the idea, not the look.
+     One line weight (4), one light (from the left, so the right side is grey), one middle grey as highlight.
+     The highlight is only on the thing that matters, the nest, the brush, the fire, and never on a button. The house is one drawing, used three times. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #2a2a2a; background: #f0f0f0; }
+  main { max-width: 1100px; margin: auto; padding: clamp(20px, 4svh, 44px) 24px; }
+  h1 { font-size: clamp(2rem, min(7vw, 9svh), 4rem); line-height: 1.02; letter-spacing: -.03em; max-width: 15ch; text-wrap: balance; }
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 14px 0 28px; }
+  .say p { max-width: 38ch; }
+  a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #2a2a2a; color: #fff; text-decoration: none; font-weight: 600; }
+  :focus-visible { outline: 3px solid #2a2a2a; outline-offset: 3px; }
+  ol { list-style: none; padding: 0; display: grid; gap: 32px 0; }
+  svg { display: block; width: 100%; height: auto; fill: none; stroke: #2a2a2a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .white { fill: #fff; } .shade { fill: #d2d2d2; stroke: none; } .mark { fill: #8f8f8f; }
+  h2 { font-size: 1.2rem; margin-top: 14px; }
+  li p { max-width: 30ch; }
+  @media (min-width: 720px) { ol { grid-template-columns: repeat(3, 1fr); } li > :not(svg) { padding: 0 24px 0 6%; } }
+</style>
+<!-- The house, cut open: wall, roof, flue, hearth. The ground line runs from edge to edge, so the three pictures join. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="house">
+  <path class="white" d="M60 292V142L118 99V36H182V99L240 142V292"/>
+  <path class="shade" d="M171 38H180V100L238 143V290H214V152L171 120Z"/>
+  <path d="M46 152L118 99M182 99L254 152M110 36H190"/>
+  <path class="white" d="M130 36V206L106 230V292H194V230L170 206V36"/>
+  <path d="M96 230H204"/>
+  <path class="white" d="M76 176h18v30h-18zM206 176h18v30h-18z"/>
+  <path d="M0 292H300"/>
+</g></defs></svg>
+<main>
+  <h1>A clear chimney before the first cold night.</h1>
+  <div class="say"><a href="#book">Book a sweep, $85</a><p>One visit, about an hour. We cover the floor and leave with the soot.</p></div>
+  <ol>
+    <li>
+      <svg viewBox="0 0 300 300" role="img" aria-label="A house cut open. A bird’s nest blocks the top of the chimney">
+        <use href="#house"/>
+        <path class="white" d="M136 20a8 10 0 0 1 16 0v8h-16zM150 20a8 10 0 0 1 16 0v8h-16z"/><path class="mark" d="M122 20Q150 32 178 20Q174 44 150 44T122 20Z"/><path d="M118 28l-8-4M182 28l8-4M124 38l-9 3M176 38l9 3"/>
+        <path d="M116 284h68M126 276h48"/>
+      </svg>
+      <h2>1. We look up</h2><p>A nest or old soot stops the smoke. A small camera finds it.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 300 300" role="img" aria-label="The same house. A round brush on a long rod is pushed up the chimney">
+        <use href="#house"/>
+        <path d="M150 122V262Q150 282 128 284"/>
+        <path class="mark" d="M137 104Q150 90 163 104V122Q150 132 137 122Z"/>
+      </svg>
+      <h2>2. We sweep from below</h2><p>The brush goes up from the hearth, so nobody walks on your roof.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 300 300" role="img" aria-label="The same house. A fire burns in the hearth and smoke leaves the chimney">
+        <use href="#house"/>
+        <path class="mark" d="M150 238C154 252 170 256 168 270C167 280 158 282 150 282S133 280 132 270C131 262 139 260 140 250C145 254 149 248 150 238Z"/>
+        <path d="M116 286h68M150 26C138 18 162 12 150 3"/>
+      </svg>
+      <h2>3. You light it</h2><p>We stay for the first fire and watch the smoke go up.</p>
+    </li>
+  </ol>
+  <p id="book" style="margin-top:28px">Call 555 0177. We answer from 8 to 6. The pictures are drawings, not your house.</p>
+</main>
+</html>

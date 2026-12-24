@@ -1,0 +1,203 @@
+{
+ "sites": {
+  "A": {
+   "principles": [
+    8,
+    7,
+    8,
+    8,
+    6,
+    8,
+    7,
+    8,
+    8,
+    8,
+    8,
+    7,
+    7,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Grenze headlines with Schibsted Grotesk body give a cut, tool-like voice; 200% text at 390 stays inside the page.",
+    "Left edges hold from hero to footer and nothing overflows at 320, but the dark section leaves its lower left empty for screens.",
+    "Sage, near-black, stone yellow and leather brown each mean something; the yellow form section is unmistakable.",
+    "Errors explain recovery ('needs an @ and an ending') and the finish says 'Not sent yet. One more press.'",
+    "The edge story takes four tall dark screens, and one knife sits in a very tall, nearly empty box at the form.",
+    "First screen names the fault, shows it in a round inset and gives price and action; one knife is already counted.",
+    "Drawing is clean, but on the phone the stone panel slides over the 'Stone' heading and the 'Leather strop' tag touches the screen edge.",
+    "Edge, person, post, test, form follow the visitor's worries; wrong submit moves focus to the name field.",
+    "48px steppers, dimmed minus at zero, 3px focus ring on every tab stop.",
+    "Stone meets the blade as you scroll and leaves the old edge dashed; reduced motion keeps the still states with nothing running.",
+    "Kitchen knife preset to 1, live total and automatic 10%; five blades came to 76.50 cr correctly.",
+    "Few devices, though stone, strop and newspaper are drawn and explained a second time under 'Eleven years'.",
+    "Good steel knife and clear cross-section; the flat stone, strop and paper icons look simpler than the hero.",
+    "320px, touch, long name and 200% text all worked; the long name is only cut inside its field.",
+    "Labelled fields, error icon plus text, linked error messages, Escape returns focus to the menu button.",
+    "Says plainly that Ines has not seen the request, shows the email first, and privacy matches the behaviour."
+   ],
+   "craft": [
+    7,
+    9,
+    8,
+    8,
+    8
+   ],
+   "generic": 3,
+   "best": "The stone comes in, the blade turns straight and the old folded edge stays behind as a dashed outline.",
+   "worst": "The newspaper test, the central proof, is a flat white panel of text with one slanted gap, and dark empty space surrounds the edge story."
+  },
+  "B": {
+   "principles": [
+    8,
+    8,
+    7,
+    9,
+    7,
+    9,
+    7,
+    8,
+    8,
+    9,
+    8,
+    7,
+    9,
+    8,
+    8,
+    9
+   ],
+   "evidence": [
+    "Grenze headlines with Commissioner body are characterful and legible; 200% text wraps without loss, though supporting text is small on desktop.",
+    "Hero, paper strip, facts and sections share margins; no overflow at 320, sticky box summary stays aligned.",
+    "Slate, dark green and deep red are calm and exact, but the long lower half stays one grey-blue tone and dimmed step text is faint until active.",
+    "Button reads 'Ask for a box: 1 blade, 14 cr'; errors say what to write; finish reads 'Written, but not sent yet.'",
+    "The blade gets the space it deserves; five scroll steps are long and the phone leaves empty dark below each one.",
+    "First screen gives fault, remedy, price, time and guarantee; the edge drawing labels fold, burr and new edge.",
+    "Drawing detail is very fine, but on the phone the header briefly squeezes to 'Burrow & ...' with a two-line button while changing.",
+    "Edge, proof, person, post, form, questions is a persuasive order; wrong submit focuses the name field.",
+    "Steppers are 46 by 48, the red blade-shaped button is consistent, focus rings show on every stop.",
+    "Stone draws scratches and a burr along the blade, the strop wipes them to a bright bevel, then it cuts paper; reduced motion gives still states.",
+    "One knife preset, itemised box and discount line; five blades gave 76.50 cr, and 'Change something' returns to the form.",
+    "Mostly quiet, though the three-fact strip repeats price and promise that appear again below.",
+    "The solid blade seen in depth, torn against cut newsprint, and guarded knives in the box are all drawn with real detail.",
+    "320px, touch, long name and 200% text all worked without clipping.",
+    "Linked hints and errors with icons, named steppers, visible focus and Escape back to the menu button.",
+    "States that nothing leaves the page until you send it, shows the text, and privacy even mentions the clipboard."
+   ],
+   "craft": [
+    9,
+    9,
+    10,
+    9,
+    9
+   ],
+   "generic": 2,
+   "best": "The stone and then the strop travel along a solid blade, leaving scratches, a burr and finally a bright edge that cuts newspaper.",
+   "worst": "The order form is a pale, plain grey-blue area with tiny silhouettes in the box, far below the quality of the edge story."
+  },
+  "C": {
+   "principles": [
+    7,
+    7,
+    6,
+    8,
+    6,
+    7,
+    6,
+    8,
+    8,
+    7,
+    7,
+    8,
+    7,
+    7,
+    8,
+    9
+   ],
+   "evidence": [
+    "Geologica is large, clear and well spaced, but it is a familiar friendly sans with less link to the craft.",
+    "Strong margins and a good two-column form; the newspaper panel and side note make an awkward narrow right column.",
+    "Sage on sage with green stones is calm but flat, and the edge drawing has little contrast with its ground.",
+    "First person voice is warm; 'Your box is empty. Add at least one blade.' and 'written, but not sent' are clear.",
+    "Large knife and lens earn their space, but the edge story leaves half of each desktop screen empty.",
+    "Headline is quick, but the lens picture 'Half done' needs its caption to be understood and the fold is hard to read there.",
+    "The water stone label line runs over the stone, and at the left end the lens covers its own caption.",
+    "Edge, test, post, price, questions is sensible; empty submit takes focus to the first plus button.",
+    "Lens has arrows and works by drag and arrow keys; chosen counts fill brown; plus for repair stays disabled until a blade exists.",
+    "Scroll states follow the text, but both stones stand beside a blade that still looks uncut, so the key change is a swap.",
+    "Itemised total was right at 63.90 cr; box starts empty, and on phone the box and total come after the address.",
+    "One action, few colours, short copy and only four questions.",
+    "The box cut across is a smart, useful drawing; the knife, stones and newspaper lines are plainer.",
+    "320px and touch worked; at 200% text the header breaks to two rows and drawing labels pass the right edge.",
+    "Labelled lens slider, linked errors, clear focus; the lens focus box is a large off-screen rectangle.",
+    "Says there is no server and Ines has not seen it, and that the text is gone when you leave."
+   ],
+   "craft": [
+    6,
+    7,
+    7,
+    7,
+    7
+   ],
+   "generic": 4,
+   "best": "The box cut across, showing cardboard, padding and the guarded knife, answers the fear of posting a blade at a glance.",
+   "worst": "At the stone step two green slabs stand beside a still rounded blade, so the most important moment does not show cutting."
+  },
+  "D": {
+   "principles": [
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7,
+    8,
+    8,
+    7,
+    8,
+    7,
+    9,
+    6,
+    7,
+    9
+   ],
+   "evidence": [
+    "Piazzolla and Rosario feel like print and suit the newspaper, but at 200% text the headline and intro are cut at the right edge.",
+    "Hero columns, step panel, five-step strip and form card line up well; no overflow at 320.",
+    "Yellow marks action, chosen step and blade guards with strong contrast against sage and dark green.",
+    "'Next: cut a new edge' names what will happen; 'One step left: send it to Ines' is honest and clear.",
+    "The whole explanation fits one panel and the page is the shortest, so the form is always near.",
+    "Fault, remedy and price are on the first screen; desktop navigation is hidden behind a two-line icon.",
+    "Fine shadows and cuts, but labels name the 'new edge' before the blade has changed and the success badge '1' is unexplained.",
+    "Edge, post, person, promise, box, questions; wrong submit goes to the first empty count.",
+    "Large 50px steppers and clear radio steps; plus is yellow only when usable and focus wraps the whole control.",
+    "The knife slices the newspaper on load and stone or strop changes the edge on a press; it needs four presses and scrolling alone shows only 'dull'.",
+    "Live box, total and discount gave 63.90 cr; box starts empty and 'Change something' keeps the answers.",
+    "Compact, but 'Ask for a box' is repeated in the footer beside 'Ask Ines something' and the hero newsprint is busy.",
+    "Detailed knife, wet stone, strop and five small scenes match each other, and guarded blades fill the box.",
+    "320px, touch and long names worked, but enlarged text loses words at 390.",
+    "Radios, names, errors and focus work by keyboard; clipped enlarged text is a real barrier.",
+    "Says it has not been sent and why, shows the itemised email, and takes no payment."
+   ],
+   "craft": [
+    8,
+    8,
+    8,
+    7,
+    8
+   ],
+   "generic": 3,
+   "best": "Each blade you count drops into the drawn box in a yellow guard, with a 'repair' tag and the paid label beneath.",
+   "worst": "The edge story does not move until pressed, so a visitor who only scrolls sees a dull blade and never the sharp one."
+  }
+ },
+ "ranking": [
+  "B",
+  "A",
+  "D",
+  "C"
+ ],
+ "why": "B beats A because its solid blade shows the stone, burr, strop and newspaper cut happening along a real edge as you scroll, while A shows a flatter cross-section and only talks about the newspaper test. A has the bolder order form, but B explains the work more fully and its drawings earn more trust; A and D are nearly equal behind it."
+}

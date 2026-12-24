@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: a no that helps</title>
+<!-- Our own demo with a made-up firewood yard. Plain and grey on purpose: take the idea, not the look.
+     The no stands under the field, gives the reason and offers the number that works. What was typed stays. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { display: grid; gap: 24px 48px; max-width: 960px; margin: auto; padding: 32px 24px; }
+  h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  h1 + p { margin: 10px 0 20px; max-width: 38ch; }
+  label { display: block; font-weight: 700; }
+  .rule { color: #555; }
+  input { width: 100%; height: 60px; margin: 8px 0 12px; padding: 0 16px; border: 2px solid #777; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 1.6rem; }
+  input[aria-invalid="true"] { border: 4px solid #222; padding: 0 14px; }
+  /* Every answer lies in one cell, so the tallest holds the space and the button stays put. */
+  .says { display: grid; margin-bottom: 16px; }
+  .says > div { grid-area: 1 / 1; visibility: hidden; padding-left: 14px; border-left: 4px solid #222; }
+  .says > .ok { border-color: #bbb; }
+  .says > .on { visibility: visible; }
+  button { min-height: 48px; padding: 6px 20px; border: 1px solid #222; border-radius: 24px; background: none; color: inherit; font: inherit; }
+  .says button { margin: 8px 8px 0 0; background: #fff; }
+  form > button { width: 100%; min-height: 54px; border-radius: 27px; background: #222; color: #fff; }
+  .sent { min-height: 3em; margin-top: 12px; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  .van { width: 100%; align-self: center; fill: #ddd; stroke: #222; stroke-width: 2; stroke-linejoin: round; }
+  .van .log { fill: #fff; stroke: #aaa; }
+  .van .in { fill: #555; stroke: #222; }
+  @media (min-width: 760px) { main { grid-template-columns: 1fr 1fr; min-height: 100svh; align-content: center; } }
+</style>
+<main>
+  <div>
+    <h1>Dry firewood, brought on Friday</h1>
+    <p>Split beech, two years dry. 9 crowns a sack, carried to your door.</p>
+    <form novalidate>
+      <label for="n">How many sacks?</label>
+      <span class="rule" id="rule">From 5 to 40 on one van.</span>
+      <input id="n" inputmode="numeric" autocomplete="off" value="60" aria-describedby="rule">
+      <div class="says" role="status">
+        <div class="ok"><p></p></div>
+        <div class="many"><p><strong>The van carries 40 sacks.</strong> <span></span></p><button type="button" data-to="40">Make it 40</button><button type="button" class="two">Send two vans</button></div>
+        <div class="few"><p><strong>The van leaves with 5 sacks or more.</strong> Fewer do not pay for the trip.</p><button type="button" data-to="5">Make it 5</button></div>
+        <div class="what"><p><strong>We need a whole number here.</strong> A small stove burns about 12 sacks in a winter.</p><button type="button" data-to="12">Start with 12</button></div>
+      </div>
+      <button></button>
+      <p class="sent" role="status"></p>
+    </form>
+  </div>
+  <svg class="van" viewBox="0 0 400 200" aria-hidden="true"><path d="M282 60h52l44 50v50h-96Z"/><path fill="#fff" d="M298 74h30l28 34h-58Z"/><path d="M14 20h268v140H14Z"/><g></g><circle cx="80" cy="164" r="22"/><circle cx="326" cy="164" r="22"/></svg>
+</main>
+<script>
+  const form = document.querySelector("form"), input = form.querySelector("input"), says = form.querySelector(".says"), order = form.lastElementChild.previousElementSibling, sent = form.querySelector(".sent"), load = document.querySelector(".van g");
+  load.innerHTML = Array.from({ length: 40 }, (_, i) => `<circle class="log" cx="${32 + (i % 10) * 25.8}" cy="${122 - Math.floor(i / 10) * 27}" r="11"/>`).join("");
+  let vans = 1;
+  const check = () => {
+    const text = input.value.trim(), n = /^\d+$/.test(text) ? Number(text) : NaN;
+    const kind = !(n > 0) ? "what" : n < 5 ? "few" : n > 40 * vans ? "many" : "ok";
+    return { n, kind };
+  };
+  const show = () => {
+    const { n, kind } = check();
+    for (const part of says.children) part.classList.toggle("on", part.classList.contains(kind));
+    input.setAttribute("aria-invalid", kind !== "ok");
+    says.querySelector(".ok p").textContent = `${n} sacks fit on ${vans === 1 ? "one van" : "two vans. The picture shows the first"}. ${n * 9} crowns.`;
+    says.querySelector(".many span").textContent = `You asked for ${n}.`;
+    says.querySelector(".two").hidden = n > 80;
+    order.textContent = kind === "ok" ? `Order ${n} sacks for ${n * 9} crowns` : "Order firewood";
+    [...load.children].forEach((log, i) => log.classList.toggle("in", i < n));
+  };
+  // While someone types, a good number is welcomed at once. A no waits until they stop.
+  let later;
+  input.addEventListener("input", () => { vans = 1; sent.textContent = ""; clearTimeout(later); if (check().kind === "ok") show(); else { order.textContent = "Order firewood"; later = setTimeout(show, 700); } });
+  says.addEventListener("click", (e) => {
+    if (e.target.dataset.to) input.value = e.target.dataset.to; else if (e.target.className === "two") vans = 2; else return;
+    show();
+    order.focus();
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    show();
+    if (check().kind !== "ok") return input.focus();
+    sent.textContent = `${input.value.trim()} sacks, this Friday. This is a demo, so nothing was ordered.`;
+  });
+  show();
+</script>
+</html>

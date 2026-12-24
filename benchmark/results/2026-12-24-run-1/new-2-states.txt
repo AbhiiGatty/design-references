@@ -1,0 +1,7 @@
+
+17 kinds of controls on http://localhost:4204 at 390px. Pictures: <folder>
+
+[medium] Nothing answers a pointer or a press
+  - button “One less: Kitchen knife”
+
+NOT CHECKED  Whether a state feels like what it means, loading, empty, success and error messages, touch, and controls that appear later. Use --open for a menu or a pop-up.

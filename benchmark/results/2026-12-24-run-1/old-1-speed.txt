@@ -1,0 +1,22 @@
+
+Speed of http://localhost:4201
+390px phone, computer slowed 4 times, no saved files
+
+ok    First view                         200.9  limit 500 KB
+ok    Whole page after scrolling         200.9  limit 1500 KB
+ok    Scripts                             18.4  limit 100 KB
+ok    Largest picture                      0.7  limit 200 KB mark.svg
+ok    Main thing shown                     188  limit 2500 ms H1
+ok    Things that jump                       0  limit 0.1 
+ok    Page frozen while loading              0  limit 200 ms
+ok    Slowest frames while scrolling        18  limit 20 ms (usual 17ms, 601 frames)
+
+Heaviest files
+    62.2 KB  http://localhost:4201/
+    46.2 KB  http://localhost:4201/assets/fonts/schibsted.woff2?v=4c8b93f431
+    37.7 KB  http://localhost:4201/assets/fonts/grenze.woff2?v=2f76a162fd
+    20.8 KB  http://localhost:4201/assets/home.css?v=be2a377c8a
+      13 KB  http://localhost:4201/assets/site.css?v=316ea31d65
+    11.4 KB  http://localhost:4201/assets/order.js?v=2f0cbe4c04
+
+NOT CHECKED  Real phones, real mobile networks, heat and battery, and pages nobody asked about.

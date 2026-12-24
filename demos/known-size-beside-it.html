@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: something of known size beside it</title>
+<!-- Our own demo with a made-up storage house. Plain and grey on purpose: take the idea, not the look.
+     One unit in the drawing is one centimeter, for the person, the room and the things alike. Only the wall and the things change. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #eee; }
+  main { max-width: 1040px; margin: auto; padding: 28px 24px; }
+  h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+  .lead { margin: 10px 0 20px; max-width: 44ch; }
+  svg { display: block; width: 100%; padding: 12px; border-radius: 12px; background: #fff; }
+  .wall { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .things { opacity: 0; transition: opacity .12s; }
+  [data-size="1"] .t1, [data-size="2"] .t2, [data-size="3"] .t3 { opacity: 1; transition: opacity .2s .15s; }
+  [data-size="1"] .wall { transform: translateX(-200px); }
+  [data-size="2"] .wall { transform: translateX(-100px); }
+  fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; font-weight: 600; }
+  label { position: relative; display: grid; place-content: center; min-height: 52px; padding: 4px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #888; text-align: center; }
+  label:has(:checked) { background: #222; color: #fff; }
+  label:has(:focus-visible) { outline: 3px solid #222; outline-offset: 3px; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .says { display: grid; }
+  .says p { grid-area: 1 / 1; visibility: hidden; }
+  [data-size="1"] .s1, [data-size="2"] .s2, [data-size="3"] .s3 { visibility: visible; }
+  @media (min-width: 800px), (min-width: 640px) and (max-height: 480px) {
+    main { display: grid; grid-template-columns: 2fr 3fr; gap: 0 40px; align-items: start; }
+    .room { grid-area: 1 / 2 / 4 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wall { transition: none; } }
+</style>
+<main data-size="2">
+  <h1>A storage room, next to you</h1>
+  <p class="lead">Every room is 2.4 m high and 1.5 m deep. You choose how wide. The person is 1.7 m tall.</p>
+  <svg class="room" viewBox="0 0 410 268" role="img" aria-label="A person 1.7 m tall stands beside the open room. Person, room and things are drawn to one scale.">
+    <path d="M0 262H410" stroke="#222" stroke-width="3"/>
+    <g fill="#222"><circle cx="38" cy="104" r="12"/><path d="M22 136q0-16 16-16t16 16v50h-6v74H40v-66h-4v66H28v-74h-6z"/></g>
+    <clipPath id="open"><path class="wall" d="M-300 0H400V268H-300z"/></clipPath>
+    <path d="M100 20H400V260H100z" fill="#e4e4e4" clip-path="url(#open)"/>
+    <path d="M100 262V20H400" fill="none" stroke="#222" stroke-width="5" clip-path="url(#open)"/>
+    <path class="wall" d="M400 17.500V262" stroke="#222" stroke-width="5"/>
+    <g fill="#bbb" stroke="#222" stroke-width="2.500">
+      <g class="things t1"><path id="b" d="M110 220h40v40h-40zM125 220v12h10v-12"/><use href="#b" x="42"/><use href="#b" y="-42"/><use href="#b" x="42" y="-42"/><use href="#b" y="-84"/></g>
+      <g class="things t2"><g fill="none" stroke-width="4"><circle cx="147" cy="226" r="33"/><circle cx="250" cy="226" r="33"/><path d="M147 226l30-48h50l-30 48zM177 178l20 48M171 166h14M177 178l-4-12M250 226l-28-64h14"/></g><use href="#b" x="4" y="-86"/><path d="M106 173h64" stroke-width="4"/></g>
+      <g class="things t3"><path d="M112 208q0-10 10-10h10v-28q0-10 10-10h120q10 0 10 10v28h10q10 0 10 10v46H112zM132 198v28h140v-28M202 160v66"/><use href="#b" x="194"/><use href="#b" x="236"/><use href="#b" x="194" y="-42"/><use href="#b" x="236" y="-42"/><use href="#b" x="194" y="-84"/><use href="#b" x="236" y="-84"/></g>
+    </g>
+  </svg>
+  <div>
+    <fieldset>
+      <legend>How wide?</legend>
+      <label><input type="radio" name="wide" value="1">1 m</label>
+      <label><input type="radio" name="wide" value="2" checked>2 m</label>
+      <label><input type="radio" name="wide" value="3">3 m</label>
+    </fieldset>
+    <div class="says" role="status">
+      <p class="s1"><strong>1 m wide.</strong> Moving boxes, in two stacks.</p>
+      <p class="s2"><strong>2 m wide.</strong> A bicycle, and a shelf above it.</p>
+      <p class="s3"><strong>3 m wide.</strong> A sofa for two, and six boxes.</p>
+    </div>
+  </div>
+</main>
+<script>
+  const main = document.querySelector("main");
+  main.addEventListener("change", (e) => { main.dataset.size = e.target.value; });
+</script>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: a letter from the owner</title>
+<!-- Our own demo with a made-up dog walker. Plain and grey on purpose: take the idea, not the look.
+     The letter is the pitch. It is real text at reading size. The name at the end runs on into the lead of a dog,
+     so the signature belongs to this trade. The offer and the button stand still from the first frame. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 1.125rem/1.6 Georgia, serif; color: #222; background: #e6e6e6; }
+  main { max-width: 1040px; margin: auto; padding: clamp(20px, 5svh, 48px) 20px; display: grid; gap: 24px 56px; }
+  h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+  .offer p { margin: 12px 0 20px; }
+  a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 4px; background: #222; color: #fff; text-decoration: none; }
+  :focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  .letter { padding: clamp(22px, 5vw, 44px); background: #fff; }
+  .letter p { max-width: 54ch; } .letter p + p { margin-top: .8em; }
+  .sign { display: block; width: 100%; max-width: 460px; height: auto; margin-top: 12px; fill: none; stroke: #222; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .sign .dog { fill: #222; }
+  @media (min-width: 860px) { main { grid-template-columns: 1fr 1.45fr; } .offer { position: sticky; top: 5svh; align-self: start; } }
+</style>
+<main>
+  <div class="offer">
+    <h1>I walk your dog like it is mine.</h1>
+    <p>One hour, $22, Monday to Friday. Riverside and Oak Hill.</p>
+    <a href="#meet">Meet me first, free</a>
+  </div>
+  <article class="letter">
+    <p>Dear neighbor,</p>
+    <p>I drove a bus for nineteen years. My dog Pim waited at home, and I hated that. So I stopped, and now I walk the dogs of people who are still at work.</p>
+    <p>I never take more than four at once. That is how many leads I can hold and still open a gate. If I am ill, I call you before seven. I don’t send somebody you have not met.</p>
+    <p>I don’t take dogs that fight. I am not a trainer, and I would tell you if you need one.</p>
+    <p>Come to the bench by the river any day at noon. Bring your dog. We walk once round, and then you decide.</p>
+    <svg class="sign" viewBox="0 0 460 130" role="img" aria-label="Signed: Jo. The last line of the name becomes a lead, with a small dog at its end">
+      <path d="M22 30H70M54 30C56 64 58 104 34 106C16 107 14 88 30 80C52 70 74 74 82 66C90 54 108 52 112 66C115 82 92 92 84 78C80 66 94 56 108 60C140 72 176 112 232 92C276 76 288 30 334 61"/>
+      <path class="dog" stroke-width="3" d="M334 60L338 46L346 38L349 28L356 38L372 42L373 49L357 54L354 68V108H347L345 84H308L304 108H297L296 76L284 58L300 66Z"/>
+      <path stroke="#fff" d="M337 58L355 62"/>
+    </svg>
+    <p id="meet">Jo Marsh, 555 0160. I answer after two, when the dogs are home.</p>
+  </article>
+</main>
+</html>
